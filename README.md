@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prátyca
 
-## Getting Started
+CRM para clínicas de psicologia, fonoaudiologia, terapia ocupacional e psiquiatria.
+Uma única instalação atende várias clínicas: cada clínica só enxerga os próprios dados.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Postgres, Auth, Storage).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## O que já funciona (etapas 1 e 2)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Login, criação de conta e cadastro da clínica (quem cria vira administrador).
+- Menu lateral recolhível (a preferência fica salva).
+- Pacientes: cadastro completo com responsável, busca, consentimento LGPD.
+- Prontuário: anamnese, evolução e plano terapêutico com modelos por especialidade,
+  histórico em uma única tela, assinatura que torna o registro imutável.
+- Agenda do dia por profissional ou por sala, agendamento com bloqueio de conflito
+  de horário e status (confirmada, realizada, falta, cancelada).
+- Configurações: profissionais (com % de repasse) e salas.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Financeiro, documentos clínicos e agente de WhatsApp já têm tabelas no banco e entram
+nas próximas etapas.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Segurança e LGPD
 
-## Learn More
+- Isolamento por clínica com Row Level Security em todas as tabelas.
+- Perfis: `admin`, `profissional`, `recepcao`, `financeiro`.
+  Recepção não lê prontuário nem documentos; só admin e financeiro veem o financeiro.
+- Registro clínico assinado não pode ser alterado nem excluído (só complementado por adendo).
+- Trilha de auditoria (`audit_log`) para pacientes, prontuário, documentos e financeiro.
+- Crie o projeto Supabase na região **South America (São Paulo)**.
 
-To learn more about Next.js, take a look at the following resources:
+## Como rodar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crie um projeto em [supabase.com](https://supabase.com) (região São Paulo).
+2. No Supabase, abra **SQL Editor** e rode o conteúdo de
+   `supabase/migrations/20261210000000_init.sql`.
+   (Ou, com a Supabase CLI: `supabase link` e `supabase db push`.)
+3. Em **Authentication > URL Configuration**, adicione `http://localhost:3000/auth/confirm`
+   (e depois a URL de produção) às URLs de redirecionamento.
+4. Copie `.env.example` para `.env.local` e preencha com a URL e a chave `anon`
+   (Project Settings > API).
+5. `npm install` e `npm run dev`. Abra http://localhost:3000, crie a conta e a clínica.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Para publicar: importe o repositório na Vercel e configure as mesmas duas variáveis.
 
-## Deploy on Vercel
+## Testes do banco
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`./scripts/test-db.sh` sobe um Postgres temporário, aplica a migração e verifica:
+isolamento entre clínicas, permissões da recepção, conflito de agenda, imutabilidade
+do prontuário assinado e auditoria. Precisa do Postgres 16 instalado (não roda como root).

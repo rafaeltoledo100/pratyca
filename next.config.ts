@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// Todas as telas dependem do usuário logado e da clínica dele, então são dinâmicas.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
