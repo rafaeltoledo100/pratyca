@@ -140,7 +140,7 @@ create index on public.appointments (professional_id, starts_at);
 
 -- Impede dois atendimentos ativos no mesmo horário para o mesmo profissional ou a mesma sala.
 create or replace function public.check_appointment_conflict()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   if new.status in ('cancelada') then
     return new;
@@ -197,7 +197,7 @@ create index on public.clinical_records (patient_id, created_at desc);
 
 -- Registro assinado não pode ser alterado nem apagado (apenas complementado com adendo).
 create or replace function public.protect_signed_records()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   if tg_op = 'DELETE' then
     if old.signed_at is not null then
@@ -446,8 +446,8 @@ insert into public.clinical_templates (clinic_id, specialty, kind, name, fields)
 
 insert into public.document_templates (clinic_id, kind, name, body) values
 (null, 'atestado', 'Atestado de comparecimento', 'Atesto que {PACIENTE} esteve em atendimento nesta clínica em {DATA}, das {HORA_INICIO} às {HORA_FIM}.'),
-(null, 'laudo', 'Laudo de avaliação', 'Declaro, para os devidos fins, que {PACIENTE}, nascido(a) em {NASCIMENTO}, foi submetido(a) a avaliação em {DATA}.\n\nResultados: \n\nConclusão: '),
-(null, 'pedido_exame', 'Solicitação de exame', 'Solicito para {PACIENTE} a realização de: \n\nIndicação clínica: '),
-(null, 'relatorio', 'Relatório de acompanhamento', '{PACIENTE} está em acompanhamento nesta clínica desde {INICIO}.\n\nObjetivos atuais: \n\nEvolução observada: \n\nOrientações: '),
-(null, 'receituario', 'Receituário simples', 'Para: {PACIENTE}\n\nUso oral:\n'),
+(null, 'laudo', 'Laudo de avaliação', E'Declaro, para os devidos fins, que {PACIENTE}, nascido(a) em {NASCIMENTO}, foi submetido(a) a avaliação em {DATA}.\n\nResultados: \n\nConclusão: '),
+(null, 'pedido_exame', 'Solicitação de exame', E'Solicito para {PACIENTE} a realização de: \n\nIndicação clínica: '),
+(null, 'relatorio', 'Relatório de acompanhamento', E'{PACIENTE} está em acompanhamento nesta clínica desde {INICIO}.\n\nObjetivos atuais: \n\nEvolução observada: \n\nOrientações: '),
+(null, 'receituario', 'Receituário simples', E'Para: {PACIENTE}\n\nUso oral:\n'),
 (null, 'termo', 'Termo de consentimento LGPD', 'Eu, {RESPONSAVEL}, autorizo {CLINICA} a tratar os dados pessoais e de saúde de {PACIENTE} exclusivamente para fins de atendimento, conforme a Lei 13.709/2018 (LGPD).');
