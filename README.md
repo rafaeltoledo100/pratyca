@@ -5,7 +5,7 @@ Uma única instalação atende várias clínicas: cada clínica só enxerga os p
 
 **Stack:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Postgres, Auth, Storage).
 
-## O que já funciona (etapas 1 e 2)
+## O que já funciona (etapas 1 a 4)
 
 - Login, criação de conta e cadastro da clínica (quem cria vira administrador).
 - Menu lateral recolhível (a preferência fica salva).
@@ -16,8 +16,15 @@ Uma única instalação atende várias clínicas: cada clínica só enxerga os p
   de horário e status (confirmada, realizada, falta, cancelada).
 - Configurações: profissionais (com % de repasse) e salas.
 
-Financeiro, documentos clínicos e agente de WhatsApp já têm tabelas no banco e entram
-nas próximas etapas.
+- Documentos clínicos: modelos prontos (laudo, atestado, pedido de exame, relatório,
+  receituário, termo LGPD) e modelos próprios da clínica, preenchimento automático com
+  dados do paciente, versão para imprimir/salvar em PDF e histórico no perfil do paciente.
+- Financeiro: entradas, saídas fixas e pontuais, repasses; filtros semanal, mensal e por
+  período; gráfico de fluxo de caixa; saídas por categoria; cálculo de repasse por
+  profissional sobre as sessões realizadas; cópia das despesas fixas do mês anterior.
+  Sessão marcada como realizada com valor gera a entrada a receber automaticamente.
+
+O agente de WhatsApp é a etapa 5 e depende de conta Meta Business e WhatsApp Business API.
 
 ## Segurança e LGPD
 
@@ -31,8 +38,8 @@ nas próximas etapas.
 ## Como rodar
 
 1. Crie um projeto em [supabase.com](https://supabase.com) (região São Paulo).
-2. No Supabase, abra **SQL Editor** e rode o conteúdo de
-   `supabase/migrations/20261210000000_init.sql`.
+2. No Supabase, abra **SQL Editor** e rode, na ordem, os arquivos de
+   `supabase/migrations/`.
    (Ou, com a Supabase CLI: `supabase link` e `supabase db push`.)
 3. Em **Authentication > URL Configuration**, adicione `http://localhost:3000/auth/confirm`
    (e depois a URL de produção) às URLs de redirecionamento.

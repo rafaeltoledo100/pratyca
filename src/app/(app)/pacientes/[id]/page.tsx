@@ -14,7 +14,7 @@ export default async function PatientPage({ params }: PageProps<"/pacientes/[id]
   const supabase = await createClient();
   const clinical = canSeeClinical(ctx.role);
 
-  const [{ data: patient }, { data: guardians }, { data: appts }, records, templates] = await Promise.all([
+  const [{ data: patient }, { data: guardians }, { data: appts }, records, templates, docs] = await Promise.all([
     supabase.from("patients").select("*").eq("id", id).eq("clinic_id", ctx.clinicId).maybeSingle(),
     supabase.from("guardians").select("*").eq("patient_id", id),
     supabase
@@ -32,6 +32,9 @@ export default async function PatientPage({ params }: PageProps<"/pacientes/[id]
       : Promise.resolve({ data: [] }),
     clinical
       ? supabase.from("clinical_templates").select("id, name, kind, specialty, fields").or(`clinic_id.is.null,clinic_id.eq.${ctx.clinicId}`).order("name")
+      : Promise.resolve({ data: [] }),
+    clinical
+      ? supabase.from("documents").select("id, title, issued_at").eq("patient_id", id).order("issued_at", { ascending: false })
       : Promise.resolve({ data: [] }),
   ]);
 
@@ -57,7 +60,10 @@ export default async function PatientPage({ params }: PageProps<"/pacientes/[id]
             {!patient.lgpd_consent_at && <span className="chip bg-[#FFF4E5] text-[#8A4B00]">Termo LGPD pendente</span>}
           </span>
         </div>
-        <Link href={`/agenda?novo=1&paciente=${patient.id}`} className="btn-dark">Agendar</Link>
+        <div className="flex flex-wrap gap-2.5">
+          {clinical && <Link href={`/documentos?paciente=${patient.id}`} className="btn-ghost">Emitir documento</Link>}
+          <Link href={`/agenda?novo=1&paciente=${patient.id}`} className="btn-dark">Agendar</Link>
+        </div>
       </section>
 
       <div className="flex flex-wrap items-start gap-4">
@@ -135,6 +141,18 @@ export default async function PatientPage({ params }: PageProps<"/pacientes/[id]
               patientId={patient.id}
               templates={(templates.data ?? []).map((t) => ({ id: t.id, name: t.name, kind: t.kind as RecordKind, specialty: t.specialty as Specialty, fields: t.fields as TemplateField[] }))}
             />
+          )}
+          {clinical && (
+            <section className="card flex flex-col gap-3" aria-label="Documentos do paciente">
+              <h2 className="text-base font-bold">Documentos</h2>
+              {(docs.data ?? []).length === 0 && <p className="text-sm text-muted">Nenhum documento emitido.</p>}
+              {(docs.data ?? []).map((d) => (
+                <Link key={d.id} href={`/documentos/${d.id}`} className="flex justify-between gap-3 rounded-2xl bg-subtle px-3.5 py-2.5 text-[13px] hover:bg-surface">
+                  <span className="truncate font-semibold">{d.title}</span>
+                  <span className="text-muted">{fmtDate(d.issued_at)}</span>
+                </Link>
+              ))}
+            </section>
           )}
           <section className="card flex flex-col gap-3" aria-label="Responsáveis">
             <h2 className="text-base font-bold">Responsáveis</h2>

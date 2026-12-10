@@ -93,5 +93,15 @@ do $$ begin
   assert (select count(*) from public.clinical_templates where clinic_id is null) = 12, 'modelos padrão ausentes';
 end $$;
 
+-- Sessão realizada com valor gera entrada no financeiro (visível ao admin)
+update public.appointments set price = 200, status = 'realizada';
+do $$ begin
+  assert (select count(*) from public.financial_entries where type = 'entrada' and amount = 200) = 1, 'entrada automática não criada';
+end $$;
+update public.appointments set status = 'falta';
+do $$ begin
+  assert (select count(*) from public.financial_entries where type = 'entrada') = 0, 'entrada não removida ao desfazer';
+end $$;
+
 reset role;
 \echo 'TODOS OS TESTES DE BANCO PASSARAM'
