@@ -103,5 +103,20 @@ do $$ begin
   assert (select count(*) from public.financial_entries where type = 'entrada') = 0, 'entrada não removida ao desfazer';
 end $$;
 
+-- Assistente Vi: conversas do WhatsApp (gravadas pelo servidor) visíveis só à própria clínica
+reset role;
+insert into public.wa_conversations (clinic_id, phone) values (:'clinic_a', '5511999990000') returning id as conv_a \gset
+insert into public.wa_messages (clinic_id, conversation_id, direction, body) values (:'clinic_a', :'conv_a', 'in', 'Oi');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+do $$ begin
+  assert (select count(*) from public.wa_messages) = 1, 'recepção deveria ver conversas da Vi';
+  assert (select business_hours ? '1' from public.clinics limit 1), 'horário de funcionamento padrão ausente';
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+do $$ begin
+  assert (select count(*) from public.wa_conversations) = 0, 'B viu conversa de A';
+end $$;
+
 reset role;
 \echo 'TODOS OS TESTES DE BANCO PASSARAM'
