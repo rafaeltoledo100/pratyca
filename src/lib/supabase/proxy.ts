@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+// /api/whatsapp: webhook da Meta, protegido pela assinatura da própria Meta.
+const PUBLIC_PATHS = ["/login", "/auth", "/api/whatsapp"];
 
 // Renova a sessão do Supabase a cada requisição e manda para /login quem não está autenticado.
 export async function updateSession(request: NextRequest) {
