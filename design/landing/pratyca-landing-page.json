@@ -353,6 +353,13 @@
         "controls": "setas anterior/próxima (voltam ao início no fim)",
         "scroll": "rolagem lateral com encaixe (scroll-snap), arrastar no celular",
         "cardWidth": "220–270px"
+      },
+      "delight": {
+        "thesis": "a conversa no WhatsApp vira agendamento sozinha: o card da agenda aparece exatamente quando o agente confirma no vídeo",
+        "trigger": "video.currentTime >= 39.3 s (mensagem final do agente); some quando o vídeo recomeça",
+        "detail": "card surge com desfoque→nítido e o ✓ da etiqueta se desenha",
+        "performance": "vídeo pausa fora da tela",
+        "reducedMotion": "vídeo parado no fim da conversa (41 s), card sempre visível"
       }
     },
     {

@@ -92,7 +92,7 @@ details[open] .plus{transform:rotate(45deg)}
 .ag-phone-wrap{display:flex;justify-content:flex-end}
 .ag-phone{position:relative;width:300px;background:#0E0E10;border-radius:46px;padding:10px;box-shadow:0 30px 60px rgba(8,20,70,.35)}
 .ag-screen{border-radius:36px;overflow:hidden;aspect-ratio:9/16;background:#E9EEEA}
-.ag-float{position:absolute;left:-84px;top:150px;background:#fff;color:#0E0E10;border-radius:18px;padding:12px 14px;width:178px;box-shadow:0 20px 40px rgba(8,20,70,.25)}
+.ag-float{position:absolute;left:-84px;top:150px;background:#fff;color:#0E0E10;border-radius:18px;padding:12px 14px;width:max-content;min-width:178px;box-shadow:0 20px 40px rgba(8,20,70,.25)}
 @media (max-width:900px){.ag-grid{grid-template-columns:1fr}.ag-phone-wrap{justify-content:center}}
 @media (max-width:560px){.ag-steps .ag-card{flex-basis:78%}}
 @media (prefers-reduced-motion:reduce){.ag-card,.ag-card *{transition:none!important}.ag-steps{scroll-behavior:auto}}
@@ -138,6 +138,13 @@ details[open] .plus{transform:rotate(45deg)}
 .vg-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:620px){.vg-price{font-size:48px}.vg-inner{padding:24px}}
 @media (prefers-reduced-motion:reduce){.vg-water span{animation:none}.vg-card{transform:none!important;transition:none}.odo-strip{transition:none}}
+
+.ag-float{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),filter .45s ease}
+.ag-float.ag-wait{opacity:0;transform:translate(14px,10px) scale(.94);filter:blur(4px)}
+.ag-float-tag{display:inline-flex;white-space:nowrap;align-items:center;gap:5px;background:#E5F7EA;color:#14532D;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500}
+.ag-tick path{stroke-dasharray:24;stroke-dashoffset:0;transition:stroke-dashoffset .5s cubic-bezier(.16,1,.3,1) .35s}
+.ag-float.ag-wait .ag-tick path{stroke-dashoffset:24;transition:none}
+@media (prefers-reduced-motion:reduce){.ag-float,.ag-tick path{transition:none}}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:hidden">
 
@@ -339,10 +346,10 @@ details[open] .plus{transform:rotate(45deg)}
 <div class="ag-phone-wrap">
 <div class="ag-phone">
 <div class="ag-screen"><video src="/_blob/11f921addb5369cf099a6468ab1eaaa6" poster="/_blob/4888dadea53f974313dc3bfce4420538" autoplay muted loop playsinline preload="auto" aria-label="Simulação de um atendimento pelo WhatsApp: a mãe pede uma consulta de fono para o filho e o agente agenda sozinho" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
-<div class="ag-float hide-sm">
+<div class="ag-float hide-sm {{agFloatCls}}" aria-live="polite">
 <p style="margin:0;font-size:12px;color:#3F4558">Agenda · qui 10h</p>
 <p style="margin:3px 0 8px;font-size:15px;font-weight:500">Sessão de fono</p>
-<span style="display:inline-block;background:#E5F7EA;color:#14532D;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500">Pré-agendada pelo agente</span>
+<span class="ag-float-tag"><svg class="ag-tick" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>Pré-agendada pelo agente</span>
 </div>
 </div>
 </div>
@@ -524,7 +531,7 @@ details[open] .plus{transform:rotate(45deg)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"whatsapp":{"editor":"text","default":"5500000000000"},"$preview":{"width":1440,"height":7400}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "", odoCls: "odo-on" }; }
+  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "", odoCls: "odo-on", agFloatCls: "" }; }
   componentDidMount() {
     this.reveal = () => {
       const el = document.getElementById('problema-frase');
@@ -565,6 +572,24 @@ class Component extends DCLogic {
     this.untilt = (e) => { const c = e.currentTarget; c.classList.remove('is-tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
     this.vgCards = motionOk ? Array.from(document.querySelectorAll('#planos .vg-card')) : [];
     this.vgCards.forEach((c) => { c.addEventListener('pointermove', this.tilt); c.addEventListener('pointerleave', this.untilt); });
+    // O card da agenda aparece no momento em que o agente confirma no vídeo (~39 s): a conversa vira agendamento.
+    this.agVid = document.querySelector('#whatsapp video');
+    const AG_AT = 39.3;
+    if (this.agVid) {
+      if (motionOk) {
+        this.setState({ agFloatCls: 'ag-wait' });
+        this.agTime = () => { const cls = this.agVid.currentTime >= AG_AT ? '' : 'ag-wait'; if (cls !== this.state.agFloatCls) this.setState({ agFloatCls: cls }); };
+        this.agVid.addEventListener('timeupdate', this.agTime);
+        if ('IntersectionObserver' in window) {
+          this.agIO = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v) { const pr = this.agVid.play(); if (pr && pr.catch) pr.catch(() => {}); } else this.agVid.pause(); }, { threshold: 0.15 });
+          this.agIO.observe(this.agVid);
+        }
+      } else {
+        this.agVid.removeAttribute('autoplay'); this.agVid.loop = false;
+        const still = () => { try { this.agVid.pause(); this.agVid.currentTime = 41; } catch (e) {} };
+        if (this.agVid.readyState >= 1) still(); else this.agVid.addEventListener('loadedmetadata', still, { once: true });
+      }
+    }
     this.onScroll = () => { cancelAnimationFrame(this.rv); this.rv = requestAnimationFrame(() => { this.reveal(); this.pqCheck(); this.odoCheck(); }); };
     window.addEventListener('scroll', this.onScroll, true);
     window.addEventListener('resize', this.onScroll);
@@ -595,7 +620,7 @@ class Component extends DCLogic {
   copy() { return ['Cuidar da sua clínica é um desafio. ', 'Na Pratyca é mais fácil!', 'Um sistema completo', ' para o gerenciamento da sua clínica ', 'com tudo que você precisa.']; }
   start() { clearInterval(this.t); this.t = setInterval(() => this.go(this.state.i + 1), 6000); this.setState({ running: true }); }
   halt() { clearInterval(this.t); if (this.state.running) this.setState({ running: false }); }
-  componentWillUnmount() { clearTimeout(this.odoFallback); (this.vgCards || []).forEach((c) => { c.removeEventListener('pointermove', this.tilt); c.removeEventListener('pointerleave', this.untilt); }); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rv); cancelAnimationFrame(this.pqRaf); if (this.pqIO) this.pqIO.disconnect(); clearInterval(this.t); clearInterval(this.typer); cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { if (this.agVid && this.agTime) this.agVid.removeEventListener('timeupdate', this.agTime); if (this.agIO) this.agIO.disconnect(); clearTimeout(this.odoFallback); (this.vgCards || []).forEach((c) => { c.removeEventListener('pointermove', this.tilt); c.removeEventListener('pointerleave', this.untilt); }); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rv); cancelAnimationFrame(this.pqRaf); if (this.pqIO) this.pqIO.disconnect(); clearInterval(this.t); clearInterval(this.typer); cancelAnimationFrame(this.raf); }
   per() { return (typeof window !== 'undefined' && window.innerWidth <= 900) ? 1 : 3; }
   go(n) { const max = 5 - this.per(); this.setState({ i: n > max ? 0 : (n < 0 ? max : n) }); }
   agScroll(dir) {
@@ -619,7 +644,7 @@ class Component extends DCLogic {
       tA: c[0], tB: c[1], sA: c[2], sB: c[3], sC: c[4],
       h1a: cut[0], h1b: cut[1], s1: cut[2], s2: cut[3], s3: cut[4],
       caretA: typing && !done[0], caretB: typing && done[0] && !done[1], caretS: typing && done[1],
-      q1: (2.5 * this.state.pq).toFixed(1).replace('.', ','), q2: Math.round(70 * this.state.pq), q3: Math.round(24 * this.state.pq), q4: Math.round(1 * this.state.pq), pqCls: this.state.pqCls, odoCls: this.state.odoCls,
+      q1: (2.5 * this.state.pq).toFixed(1).replace('.', ','), q2: Math.round(70 * this.state.pq), q3: Math.round(24 * this.state.pq), q4: Math.round(1 * this.state.pq), pqCls: this.state.pqCls, odoCls: this.state.odoCls, agFloatCls: this.state.agFloatCls,
       n1: 'R$ ' + (2.5 * k).toFixed(1).replace('.', ',') + 'k',
       n2: '-' + Math.round(70 * k) + '%',
       n3: Math.round(24 * k) + 'h'
