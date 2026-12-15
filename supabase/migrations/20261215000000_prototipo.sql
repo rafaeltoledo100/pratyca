@@ -126,6 +126,7 @@ alter table public.appointments
   add column if not exists payment_method text check (payment_method in ('pix', 'pix_parcelado', 'cartao')),
   add column if not exists installments int check (installments between 1 and 24),
   add column if not exists installment_due_day int check (installment_due_day between 1 and 31),
+  add column if not exists first_due_date date,           -- Pix parcelado: vencimento da 1ª parcela
   add column if not exists paid_at timestamptz;
 create index if not exists appointments_series on public.appointments (series_id);
 
