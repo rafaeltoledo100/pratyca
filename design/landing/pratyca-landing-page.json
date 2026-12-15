@@ -398,8 +398,8 @@
         "footnote": "NA PRÁTICA: menos tempo no WhatsApp, mais tempo com o paciente"
       },
       "animation": {
-        "tags": "pílulas surgem do transparente, uma após a outra, quando a seção entra na tela",
-        "stats": "números contam do zero até o valor (1,8 s, mesma curva da hero) quando a seção entra na tela",
+        "tags": "pílulas surgem do transparente conforme a rolagem (uma após a outra)",
+        "stats": "números sobem conforme a rolagem: zero quando a seção entra na tela, valor final quando o topo da seção chega a ~20% da altura da tela; voltam ao rolar para cima",
         "reducedMotion": "sem animação"
       }
     },
