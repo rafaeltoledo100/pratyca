@@ -295,6 +295,20 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,91,255,.1
 .vg-badge{font-size:11px;padding:5px 10px}
 section[id]{scroll-margin-top:80px}
 }
+/* ===== MOBILE: títulos centralizados (Graci, 2026-12-15) ===== */
+@media (max-width:620px){
+section[id] h1,section[id] h2{text-align:center}
+section[id] p:has(> span[aria-hidden="true"]:first-child[style*="56px"]){display:flex;justify-content:center;text-align:center}
+section[id] p:has(> span[aria-hidden="true"]:first-child[style*="56px"]):not(:has(> span ~ span))::after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.35}
+section[id] h2 ~ p{text-align:center;margin-left:auto !important;margin-right:auto !important}
+section[id] h2 ~ div[style*="wrap"],#para-quem div[style*="wrap"]{justify-content:center}
+section[id] div[style*="space-between"][style*="wrap"]{justify-content:center !important;text-align:center}
+section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
+#funcionalidades div[style*="text-align"][style*="right"]{text-align:center !important;max-width:none !important}
+.hero .hero-left{text-align:center}
+.hero .hero-left p{margin-left:auto !important;margin-right:auto !important}
+.pq-left > div[style*="z-index"]{text-align:center}
+}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
 
