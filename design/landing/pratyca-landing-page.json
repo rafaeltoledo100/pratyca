@@ -417,7 +417,7 @@
       "id": "como-funciona",
       "type": "steps",
       "title": "A gente implanta com você",
-      "label": "(Como funciona)",
+      "label": "Como funciona (acima do título)",
       "items": [
         {
           "num": "01",
@@ -436,7 +436,8 @@
           "text": "Sua clínica começa a usar",
           "style": "primary"
         }
-      ]
+      ],
+      "align": "título centralizado"
     },
     {
       "id": "depoimentos",
