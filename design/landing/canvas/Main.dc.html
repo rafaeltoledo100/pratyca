@@ -309,6 +309,27 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 .hero .hero-left p{margin-left:auto !important;margin-right:auto !important}
 .pq-left > div[style*="z-index"]{text-align:center}
 }
+/* ===== MOBILE: hero no modelo da referência (Graci, 2026-12-15) ===== */
+@media (max-width:620px){
+.hero{display:grid !important;grid-template-columns:minmax(0,1fr);grid-template-areas:"tt" "st" "stage" "rt" "pf";row-gap:22px !important;padding:96px 16px 16px !important;background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FF 100%) !important}
+.hero .hero-left{display:contents}
+.hero .hero-left > h1{grid-area:tt;text-align:center;font-size:clamp(34px,10vw,44px) !important;line-height:.98 !important}
+.hero .hero-stats{grid-area:st;background:transparent !important;box-shadow:none !important;padding:0 !important}
+.hero .hero-stats > div > div:first-child{justify-content:center !important}
+.hero .hero-stats > div > div:first-child > span{display:none}
+.hero .hero-stats div[style*="repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important;text-align:center}
+.hero .hero-stats div[style*="repeat(3"] > div:first-child{grid-column:auto}
+.hero .hero-stats div[style*="repeat(3"] p:first-child{font-size:26px !important}
+.hero .hero-stats div[style*="repeat(3"] p + p{font-size:12px !important}
+.hero .hero-blue,.hero .hero-photo,.hero .hero-left > p,.hero .hero-left > a{grid-area:stage}
+.hero .hero-blue{display:block !important;justify-self:end;align-self:stretch;width:64% !important;margin:0 -16px 0 0;border-radius:32px 0 0 0 !important;min-height:470px}
+.hero .hero-photo{align-self:end;justify-self:end;height:440px !important;margin-right:-56px !important;width:auto !important;max-width:none !important;margin:0 0 -16px 0;object-fit:contain !important;object-position:50% 100% !important}
+.hero .hero-left > p{align-self:start;justify-self:start;z-index:3;margin:20px 0 0 !important;max-width:37% !important;font-size:14px !important;text-align:left !important;text-shadow:0 0 12px #fff}
+.hero .hero-left > a{align-self:end;justify-self:center;z-index:4;margin:0 0 14px !important;width:calc(100% - 24px);box-sizing:border-box;justify-content:space-between;gap:12px !important;padding:6px 6px 6px 24px !important;font-size:17px !important;white-space:nowrap;box-shadow:0 10px 30px rgba(31,91,255,.3),0 0 0 3px rgba(255,255,255,.6) !important}
+.hero .hero-left > a > span{flex:none;width:52px !important;height:52px !important}
+.hero .hero-right{grid-area:rt}
+.hero .hero-proof{grid-area:pf}
+}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
 
@@ -517,7 +538,7 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 <div class="pq-left">
 <div class="pq-blue" aria-hidden="true"></div>
 <div style="position:relative;z-index:1;padding:clamp(28px,4vw,56px);color:#fff">
-<p style="margin:0 0 18px;font-size:14px;letter-spacing:.02em;color:#F3F6FF"><b style="font-weight:600">FEITO PARA:</b> <span style="font-weight:300">Terapias</span></p>
+<p style="margin:0 0 18px;font-size:14px;letter-spacing:.02em;color:#F3F6FF"><span style="font-weight: 300">O que muda no seu negócio</span></p>
 <h2 style="margin:0;font-size:clamp(44px,5vw,76px);line-height:.92;font-weight:400;letter-spacing:-.035em">Por que<br>a Prátyca?</h2>
 </div>
 <img loading="lazy" decoding="async" class="pq-photo" src="/_blob/dba46f61e44ec9418ad9200ff5c8aea4" alt="Dois profissionais de saúde de jaleco sorrindo" style="left: 190px; bottom: 0px; position: absolute">
