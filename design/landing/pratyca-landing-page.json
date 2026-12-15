@@ -622,39 +622,48 @@
     },
     {
       "id": "rodape",
-      "type": "footer",
-      "logo": "Prátyca",
-      "links": [
+      "nome": "Rodapé",
+      "modelo": "WordmarkFooter (adaptado ao canvas, sem React)",
+      "marca": "Prátyca",
+      "descricao": "Sistema completo para clínicas de terapias, com atendimento automático no WhatsApp que agenda, confirma e organiza tudo para a sua equipe.",
+      "status": "Atendimento 24h pelo WhatsApp (ponto verde pulsando)",
+      "colunas": [
         {
-          "label": "WhatsApp",
-          "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca."
+          "titulo": "Produto",
+          "links": [
+            "Funcionalidades",
+            "Atendimento 24h",
+            "Planos",
+            "Dúvidas frequentes"
+          ]
         },
         {
-          "label": "contato@pratyca.com.br",
-          "href": "mailto:contato@pratyca.com.br",
-          "placeholder": true
+          "titulo": "Contato",
+          "links": [
+            "WhatsApp",
+            "contato@pratyca.com.br",
+            "Instagram",
+            "Entrar na plataforma (/login)"
+          ]
         },
         {
-          "label": "Instagram",
-          "href": "#",
-          "placeholder": true
-        },
-        {
-          "label": "Entrar",
-          "href": "/login"
-        },
-        {
-          "label": "Política de privacidade",
-          "href": "#",
-          "placeholder": true
-        },
-        {
-          "label": "Termos de uso",
-          "href": "#",
-          "placeholder": true
+          "titulo": "Legal",
+          "links": [
+            "Política de privacidade",
+            "Termos de uso"
+          ]
         }
       ],
-      "copyright": "© 2026 Prátyca"
+      "celular": "colunas viram acordeões (details) com + que gira 45°",
+      "linha_final": [
+        "© 2026 Prátyca. Todos os direitos reservados.",
+        "Feito para clínicas de terapias no Brasil"
+      ],
+      "nome_gigante": "Prátyca, peso 340, clamp(96px,22vw,340px), degradê azul #1F5BFF sumindo no fundo",
+      "pendente": [
+        "e-mail real",
+        "links de Instagram, privacidade e termos"
+      ]
     }
   ],
   "pending": [
