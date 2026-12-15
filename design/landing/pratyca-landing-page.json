@@ -326,7 +326,7 @@
         }
       ],
       "layout": {
-        "left": "texto, pílulas e etapas (grade 3x2)",
+        "left": "texto, pílulas e etapas em carrossel com rolagem lateral",
         "right": "celular com borda preta, alinhado à direita"
       },
       "phoneVideo": {
@@ -347,6 +347,12 @@
         "style": "mesma regra das Funcionalidades: card branco, número grande claro, título e texto",
         "heightPx": 190,
         "hover": "card fica preto (#0E0E10), título maior, texto branco"
+      },
+      "stepsCarousel": {
+        "label": "Como o agente trabalha",
+        "controls": "setas anterior/próxima (voltam ao início no fim)",
+        "scroll": "rolagem lateral com encaixe (scroll-snap), arrastar no celular",
+        "cardWidth": "220–270px"
       }
     },
     {
