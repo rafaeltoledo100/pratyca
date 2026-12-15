@@ -108,7 +108,25 @@
           "variant": "primary",
           "icon": "arrow-up-right"
         }
-      ]
+      ],
+      "menu": {
+        "modelo": "glow-menu (adaptado ao canvas, sem React/framer-motion)",
+        "comportamento": "barra de vidro fixa no topo; acompanha a rolagem e marca a seção atual; clique rola suave até a seção",
+        "itens": [
+          "Desafio #problema",
+          "Para quem #para-quem",
+          "Recursos #funcionalidades",
+          "Agente #whatsapp",
+          "Por quê #por-que",
+          "Como funciona #como-funciona",
+          "Depoimentos #depoimentos",
+          "Planos #planos",
+          "Dúvidas #duvidas",
+          "Contato #contato"
+        ],
+        "responsivo": "rótulos visíveis a partir de 1400px; abaixo, só ícones (com dica ao passar o mouse)",
+        "acesso": "Acesse o seu Painel -> /login"
+      }
     },
     {
       "id": "hero",
