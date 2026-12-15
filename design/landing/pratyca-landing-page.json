@@ -442,7 +442,7 @@
       "id": "depoimentos",
       "type": "testimonialCarousel",
       "title": "Quem usa, conta",
-      "label": "(Depoimentos)",
+      "label": "Depoimentos (acima do título, com linha, como nas outras seções)",
       "perView": {
         "desktop": 3,
         "mobile": 1
