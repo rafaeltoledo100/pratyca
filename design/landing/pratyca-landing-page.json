@@ -603,22 +603,12 @@
     },
     {
       "id": "chamada-final",
-      "type": "finalCta",
-      "title": "A organização começa no sistema, mas o cuidado começa na confiança",
-      "bold": [
-        "começa no sistema",
-        "começa na confiança"
-      ],
-      "inlineImage": {
-        "slot": "Foto pequena dentro do texto"
-      },
-      "cta": {
-        "type": "button",
-        "label": "Agende sua demonstração pelo WhatsApp",
-        "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
-        "variant": "primary",
-        "icon": "arrow-up-right"
-      }
+      "nome": "Chamada final (unificada com o rodapé)",
+      "layout": "bloco azul-claro #EBF0FE no topo do card do rodapé, referência Behance; sem foto no fim da frase",
+      "titulo": "A organização começa no sistema, mas o cuidado começa na confiança (trechos em negrito preto, resto cinza leve)",
+      "assinatura": "—— Prátyca (à esquerda do botão)",
+      "botao": "Agende sua demonstração (degradê azul, círculo branco com ícone do WhatsApp)",
+      "decoracao": "quadrados de vidro translúcidos nas laterais (somem abaixo de 1280px)"
     },
     {
       "id": "rodape",
@@ -663,7 +653,8 @@
       "pendente": [
         "e-mail real",
         "links de Instagram, privacidade e termos"
-      ]
+      ],
+      "unificado_com": "chamada-final"
     }
   ],
   "pending": [
