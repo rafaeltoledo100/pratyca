@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Financeiro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+.bar{transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.hbar{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.fx{animation:none}.bar,.hbar{transition:none}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="financeiro" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5F636B">{{periodLabel}}</span>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Financeiro</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <div role="group" aria-label="Período" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA">
+          <sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{isCustom}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 13px">
+            <input type="date" aria-label="Data inicial" value="2026-10-01" style="height: 40px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 13px">
+            <span>até</span>
+            <input type="date" aria-label="Data final" value="2026-12-10" style="height: 40px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 13px">
+          </div>
+        </sc-if>
+        <button type="button" onClick="{{exportar}}" style="height: 44px; padding: 0 18px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Exportar relatório</button>
+        <button type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo lançamento</button>
+      </div>
+    </header>
+
+    <section aria-label="Resumo" style="display: flex; flex-wrap: wrap; gap: 16px">
+      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+        <div class="fx" style="{{k.box}}">
+          <span style="font-size: 13px; font-weight: 600; color: {{k.muted}}">{{k.label}}</span>
+          <span style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em">{{k.value}}</span>
+          <span style="font-size: 12px; color: {{k.muted}}">{{k.note}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section class="fx" aria-label="Entradas x despesas" style="animation-delay: .1s; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">Entradas x despesas</h2>
+          <span style="font-size: 12px; color: #5F636B">Despesas = saídas + repasses. A área entre as linhas é o resultado.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #3E4148">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; border-radius: 2px; background: #1F5BFF"></span>Entradas <b style="color: #0E0E10">{{lnInTotal}}</b></span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; border-radius: 2px; background: #E8590C"></span>Despesas <b style="color: #0E0E10">{{lnOutTotal}}</b></span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(31,91,255,0.12)"></span>Resultado <b style="color: #0E0E10">{{lnResult}}</b></span>
+        </div>
+      </div>
+      <svg viewBox="0 0 720 240" role="img" aria-label="{{lnAria}}" style="width: 100%; height: auto; display: block; overflow: visible">
+        <sc-for list="{{lnGrid}}" as="g" hint-placeholder-count="4">
+          <line x1="56" x2="704" y1="{{g.y}}" y2="{{g.y}}" stroke="#EEF0F3" stroke-width="1"></line>
+          <text x="48" y="{{g.ty}}" text-anchor="end" font-size="11" fill="#5F636B" font-family="Plus Jakarta Sans, system-ui, sans-serif">{{g.label}}</text>
+        </sc-for>
+        <path d="{{lnBand}}" fill="rgba(31,91,255,0.10)" stroke="none"></path>
+        <path d="{{lnOut}}" fill="none" stroke="#E8590C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="{{lnDash}}"></path>
+        <path d="{{lnIn}}" fill="none" stroke="#1F5BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="{{lnDash}}"></path>
+        <sc-for list="{{lnPts}}" as="pt" hint-placeholder-count="6">
+          <g>
+            <title>{{pt.tip}}</title>
+            <circle cx="{{pt.x}}" cy="{{pt.yi}}" r="4.5" fill="#FFFFFF" stroke="#1F5BFF" stroke-width="2" opacity="{{pt.op}}"></circle>
+            <circle cx="{{pt.x}}" cy="{{pt.yo}}" r="4.5" fill="#FFFFFF" stroke="#E8590C" stroke-width="2" opacity="{{pt.op}}"></circle>
+            <text x="{{pt.x}}" y="{{pt.lyi}}" text-anchor="middle" font-size="11" font-weight="700" fill="#1F4FE0" opacity="{{pt.op}}" font-family="Plus Jakarta Sans, system-ui, sans-serif">{{pt.vi}}</text>
+            <text x="{{pt.x}}" y="232" text-anchor="middle" font-size="12" fill="#5F636B" font-family="Plus Jakarta Sans, system-ui, sans-serif">{{pt.label}}</text>
+          </g>
+        </sc-for>
+      </svg>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section class="fx" aria-label="Fluxo de caixa" style="animation-delay: .15s; flex: 2 1 460px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">Fluxo de caixa</h2>
+          <div style="display: flex; gap: 14px; font-size: 12px; color: #3E4148">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #1F5BFF"></span>Entradas</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0E0E10"></span>Saídas</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #A9C4FF"></span>Repasses</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 12px; height: 200px; border-bottom: 1px solid #E3E5EA; padding-bottom: 4px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+            <div style="flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px">
+              <div class="bar" style="width: 28%; max-width: 20px; height: {{b.a}}; background: #1F5BFF; border-radius: 6px 6px 3px 3px"></div>
+              <div class="bar" style="width: 28%; max-width: 20px; height: {{b.b}}; background: #0E0E10; border-radius: 6px 6px 3px 3px"></div>
+              <div class="bar" style="width: 28%; max-width: 20px; height: {{b.c}}; background: #A9C4FF; border-radius: 6px 6px 3px 3px"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: -8px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+            <span style="flex: 1 1 0; text-align: center; font-size: 12px; color: #5F636B">{{b.label}}</span>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="fx" aria-label="Saídas por categoria" style="animation-delay: .25s; flex: 1 1 280px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Saídas por categoria</h2>
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span><b>{{c.name}}</b> <span style="color: #5F636B">· {{c.kind}}</span></span><span>{{c.value}}</span></div>
+            <div style="height: 8px; border-radius: 999px; background: #EEF0F3; overflow: hidden"><div class="hbar" style="height: 100%; width: {{c.w}}; background: {{c.color}}; border-radius: 999px"></div></div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+
+    <section aria-label="Valores das sessões" style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">Sessões agendadas: em aberto e recebidas</h2>
+          <span style="font-size: 12px; color: #5F636B">Cada sessão agendada gera um valor em aberto. Quando o Agente IA confirma o pagamento no WhatsApp, a sessão é confirmada e o valor passa para recebido, com a origem.</span>
+        </div>
+        <div role="group" aria-label="Situação" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F4F5F7">
+          <sc-for list="{{rxTabs}}" as="t" hint-placeholder-count="2">
+            <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="flex: 1 1 180px; padding: 14px 16px; border-radius: 16px; background: #FFF4E5; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: #8A4B00">Em aberto</span><span style="font-size: 22px; font-weight: 800; color: #0E0E10">{{openTotal}}</span><span style="font-size: 12px; color: #8A4B00">{{openCount}}</span></div>
+        <div style="flex: 1 1 180px; padding: 14px 16px; border-radius: 16px; background: #EEF8EE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: #1E6B2A">Recebido</span><span style="font-size: 22px; font-weight: 800; color: #0E0E10">{{recTotal}}</span><span style="font-size: 12px; color: #1E6B2A">{{recCount}}</span></div>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 13px">
+          <thead><tr>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Paciente</th>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Sessão</th>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Profissional</th>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Forma de pagamento</th>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA; text-align: right">Valor</th>
+            <th scope="col" style="text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">{{lastCol}}</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{rxRows}}" as="r" hint-placeholder-count="4">
+              <tr>
+                <th scope="row" style="text-align: left; padding: 12px; border-bottom: 1px solid #EEF0F3; font-weight: 700">{{r.patient}}</th>
+                <td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">{{r.when}}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">{{r.pro}}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">{{r.methodLabel}}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700; white-space: nowrap">{{r.valueLabel}}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #EEF0F3">
+                  <sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{r.confirm}}" title="Simula o Agente IA confirmando o pagamento no WhatsApp" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap">Simular pagamento</button>
+                  </sc-if>
+                  <sc-if value="{{r.paid}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; color: #1E6B2A">{{r.origem}}</span>
+                  </sc-if>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <sc-if value="{{rxEmpty}}" hint-placeholder-val="{{ false }}"><span style="padding: 14px; border-radius: 14px; background: #F7F8FA; font-size: 13px; color: #5F636B; text-align: center">Nada por aqui.</span></sc-if>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Lançamentos" style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Últimos lançamentos</h2>
+        <sc-for list="{{added}}" as="n" hint-placeholder-count="0">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #E6EDFF; font-size: 13px">
+            <span><b>{{n.desc}}</b> · {{n.kind}} · lançado agora</span><b style="white-space: nowrap">{{n.value}}</b>
+          </div>
+        </sc-for>
+        <div style="overflow-x: auto">
+          <table class="t" style="width: 100%; min-width: 560px; font-size: 13px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 14%; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Data</th>
+                <th scope="col" style="width: 40%; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Descrição</th>
+                <th scope="col" style="width: 22%; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Tipo</th>
+                <th scope="col" style="width: 24%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">10/12</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3">Sessão · Beatriz Souza (Pix)</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3"><span style="padding: 4px 8px; border-radius: 8px; background: #E6EDFF; color: #1F4FE0; font-size: 11px; font-weight: 600">Entrada</span></td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700; color: #1F4FE0">+ R$ 220,00</td></tr>
+              <tr><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">09/12</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3">Unimed · lote novembro</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3"><span style="padding: 4px 8px; border-radius: 8px; background: #E6EDFF; color: #1F4FE0; font-size: 11px; font-weight: 600">Entrada</span></td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700; color: #1F4FE0">+ R$ 6.840,00</td></tr>
+              <tr><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">05/12</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3">Aluguel do imóvel</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3"><span style="padding: 4px 8px; border-radius: 8px; background: #EEF0F3; color: #3E4148; font-size: 11px; font-weight: 600">Saída fixa</span></td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">− R$ 7.500,00</td></tr>
+              <tr><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">04/12</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3">Materiais lúdicos · sala sensorial</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3"><span style="padding: 4px 8px; border-radius: 8px; background: #EEF0F3; color: #3E4148; font-size: 11px; font-weight: 600">Saída pontual</span></td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">− R$ 1.180,00</td></tr>
+              <tr><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; color: #3E4148">01/12</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3">Repasse · Paulo Mendes (nov)</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3"><span style="padding: 4px 8px; border-radius: 8px; background: #0E0E10; color: #FFFFFF; font-size: 11px; font-weight: 600">Repasse</span></td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">− R$ 3.960,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="Repasses aos profissionais" style="flex: 2 1 360px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Repasses de dezembro</h2>
+        <div style="overflow-x: auto">
+          <table class="t" style="width: 100%; min-width: 340px; font-size: 13px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 44%; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Profissional</th>
+                <th scope="col" style="width: 16%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Sessões</th>
+                <th scope="col" style="width: 12%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">%</th>
+                <th scope="col" style="width: 28%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">A repassar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" style="text-align: left; padding: 12px; border-bottom: 1px solid #EEF0F3; font-weight: 600">Paulo Mendes<br><span style="font-size: 11px; font-weight: 400; color: #5F636B">Psicologia</span></th><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">36</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">50%</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">R$ 3.960</td></tr>
+              <tr><th scope="row" style="text-align: left; padding: 12px; border-bottom: 1px solid #EEF0F3; font-weight: 600">Ana Lima<br><span style="font-size: 11px; font-weight: 400; color: #5F636B">Fonoaudiologia</span></th><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">32</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">50%</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">R$ 3.200</td></tr>
+              <tr><th scope="row" style="text-align: left; padding: 12px; border-bottom: 1px solid #EEF0F3; font-weight: 600">Carla Dias<br><span style="font-size: 11px; font-weight: 400; color: #5F636B">Terapia ocupacional</span></th><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">28</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">45%</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">R$ 2.520</td></tr>
+              <tr><th scope="row" style="text-align: left; padding: 12px; border-bottom: 1px solid #EEF0F3; font-weight: 600">Dra. Júlia Prado<br><span style="font-size: 11px; font-weight: 400; color: #5F636B">Psiquiatria</span></th><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">18</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right">60%</td><td style="padding: 12px; border-bottom: 1px solid #EEF0F3; text-align: right; font-weight: 700">R$ 4.700</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" onClick="{{gerarRepasses}}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Gerar repasses e recibos</button>
+      </section>
+    </div>
+    <sc-if value="{{showNew}}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 50; background: rgba(14,14,16,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto">
+        <div role="dialog" aria-modal="true" aria-label="Novo lançamento" style="width: 100%; max-width: 640px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Novo lançamento</h2>
+            <button type="button" onClick="{{closeNew}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <div role="group" aria-label="Tipo" style="display: flex; gap: 6px">
+            <sc-for list="{{types}}" as="t" hint-placeholder-count="3">
+              <button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Descrição<input value="{{draftDesc}}" onChange="{{setDesc}}" placeholder="Ex.: Aluguel, sessão de Beatriz…" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Valor (R$)<input value="{{draftValue}}" onChange="{{setValue}}" placeholder="0,00" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Data<input type="date" value="2026-12-10" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Recorrência<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Pontual</option><option>Fixa (todo mês)</option></select></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Categoria<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Sessão</option><option>Convênio</option><option>Aluguel</option><option>Equipe administrativa</option><option>Materiais terapêuticos</option><option>Software e internet</option><option>Manutenção</option><option>Repasse</option></select></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Forma de pagamento<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Pix</option><option>Cartão</option><option>Dinheiro</option><option>Boleto</option><option>Transferência</option></select></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Profissional (repasses)<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>—</option><option>Paulo Mendes</option><option>Ana Lima</option><option>Carla Dias</option><option>Dra. Júlia Prado</option></select></label>
+          </div>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #1F5BFF">Já foi pago / recebido</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+            <button type="button" onClick="{{closeNew}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancelar</button>
+            <button type="button" onClick="{{saveNew}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Lançar</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+const FIN = 'pratyca_vitta_fin_v1';
+const AGX = 'pratyca_vitta_agenda_v1';
+const FIN_SEED = [
+  { sessionId: '10-0-8', patient: 'Igor Santos', pro: 'Paulo Mendes', when: '10/12 · 16:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'aberto', origem: '' },
+  { sessionId: '10-2-2', patient: 'Helena Martins', pro: 'Carla Dias', when: '10/12 · 10:00', value: 200, method: 'cartao', methodLabel: 'Cartão de crédito · 3x', status: 'aberto', origem: '' },
+  { sessionId: '10-3-8', patient: 'Retorno · João V.', pro: 'Dra. Júlia Prado', when: '10/12 · 16:00', value: 350, method: 'pixp', methodLabel: 'Pix parcelado · 2x · venc. dia 15', status: 'aberto', origem: '' },
+  { sessionId: '10-0-1', patient: 'Beatriz Souza', pro: 'Paulo Mendes', when: '10/12 · 09:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'recebido', origem: 'Pix · comprovante validado pelo Agente IA (WhatsApp) em 09/12' },
+  { sessionId: '10-1-2', patient: 'Sofia Ramos', pro: 'Ana Lima', when: '10/12 · 10:00', value: 160, method: 'cartao', methodLabel: 'Cartão de crédito · 1x', status: 'recebido', origem: 'Cartão de crédito · link pago via Agente IA (WhatsApp) em 08/12' }
+];
+function loadFin() { try { const r = window.localStorage.getItem(FIN); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return FIN_SEED.slice(); }
+function saveFin(d) { try { window.localStorage.setItem(FIN, JSON.stringify(d)); } catch (e) {} }
+function loadAgx() { try { const r = window.localStorage.getItem(AGX); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return []; }
+function saveAgx(d) { try { window.localStorage.setItem(AGX, JSON.stringify(d)); } catch (e) {} }
+const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ORIGEM = { pix: 'Pix · comprovante validado pelo Agente IA (WhatsApp)', pixp: 'Pix parcelado · parcela paga e validada pelo Agente IA (WhatsApp)', cartao: 'Cartão de crédito · link de pagamento pago via Agente IA (WhatsApp)' };
+
+function installA11y() {
+  if (window.__pratycaA11y) return;
+  window.__pratycaA11y = true;
+  const FOC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const topDialog = () => { const d = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); return d.length ? d[d.length - 1] : null; };
+  let opener = null, current = null;
+  const sync = () => {
+    const d = topDialog();
+    if (d && d !== current) {
+      if (!current) opener = document.activeElement;
+      current = d;
+      if (!d.contains(document.activeElement)) { const f = d.querySelector('input:not([type="hidden"]),select,textarea') || d.querySelector(FOC); if (f) setTimeout(() => f.focus(), 0); }
+    } else if (!d && current) {
+      current = null;
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => {
+    const d = topDialog();
+    if (!d) return;
+    if (e.key === 'Escape') {
+      const b = d.querySelector('button[aria-label="Fechar"]') || Array.from(d.querySelectorAll('button')).find((x) => /^(Cancelar|Fechar)$/.test(x.textContent.trim()));
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'Tab') {
+      const els = Array.from(d.querySelectorAll(FOC)).filter((x) => x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+class Component extends DCLogic {
+  flash(msg, extra) {
+    this.setState(Object.assign({ toast: msg }, extra || {}));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentDidMount() {
+    installA11y(); this.play(); }
+  play() {
+    cancelAnimationFrame(this._raf);
+    const t0 = Date.now(), dur = 1100;
+    const step = () => {
+      const k = Math.min(1, (Date.now() - t0) / dur);
+      this.setState({ t: 1 - Math.pow(1 - k, 3) });
+      if (k < 1) this._raf = requestAnimationFrame(step);
+    };
+    this.setState({ t: 0 });
+    this._raf = requestAnimationFrame(step);
+  }
+  componentWillUnmount() { clearTimeout(this._t); cancelAnimationFrame(this._raf); }
+  renderVals() {
+    const st = this.state || {};
+    const p = st.p || 'mensal';
+    const ntype = st.ntype || 'Entrada';
+    const data = {
+      semanal: { label: 'Semana de 07 a 13 de dezembro', k: ['R$ 11.640', 'R$ 4.210', 'R$ 3.480', 'R$ 3.950'], bars: [['Seg', 2.4, 0.9, 0.7], ['Ter', 2.1, 0.4, 0.6], ['Qua', 2.6, 1.8, 0.8], ['Qui', 2.2, 0.6, 0.7], ['Sex', 2.3, 0.5, 0.7], ['Sáb', 0.8, 0.1, 0.2]], max: 3 },
+      mensal: { label: 'Dezembro de 2026 · até hoje', k: ['R$ 48.250', 'R$ 13.020', 'R$ 14.380', 'R$ 20.850'], bars: [['Jul', 38.2, 12.1, 12.0], ['Ago', 40.5, 12.6, 12.7], ['Set', 39.8, 11.9, 12.0], ['Out', 43.1, 13.0, 13.2], ['Nov', 42.9, 12.4, 13.4], ['Dez', 48.25, 13.0, 14.4]], max: 50 },
+      periodo: { label: '01/10 a 10/12 · período personalizado', k: ['R$ 134.250', 'R$ 38.420', 'R$ 41.000', 'R$ 54.830'], bars: [['Out', 43.1, 13.0, 13.2], ['Nov', 42.9, 12.4, 13.4], ['Dez', 48.25, 13.0, 14.4]], max: 50 }
+    }[p];
+    const T = typeof st.t === 'number' ? st.t : 1;
+    const pct = (v) => Math.round(v / data.max * 100 * T) + '%';
+    const num = (str) => Number(String(str).replace(/[^0-9]/g, '')) || 0;
+    const money = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+    // line chart
+    const X0 = 100, X1 = 680, Y0 = 200, Y1 = 28;
+    const ins = data.bars.map((b) => b[1]), outs = data.bars.map((b) => b[2] + b[3]);
+    const lmax = Math.max.apply(null, ins.concat(outs)) * 1.15;
+    const nP = data.bars.length;
+    const xAt = (i) => nP === 1 ? (X0 + X1) / 2 : X0 + (X1 - X0) * i / (nP - 1);
+    const yAt = (v) => Y0 - (Y0 - Y1) * (v / lmax) * T;
+    const pathOf = (vals) => vals.map((v, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
+    const band = pathOf(ins) + ' ' + outs.map((v, i) => 'L' + xAt(nP - 1 - i).toFixed(1) + ' ' + yAt(outs[nP - 1 - i]).toFixed(1)).join(' ') + ' Z';
+    const unit = p === 'semanal' ? 1000 : 1000;
+    const kfmt = (v) => 'R$ ' + (v >= 10 ? Math.round(v) : v.toFixed(1).replace('.', ',')) + ' mil';
+    const sumIn = ins.reduce((a, b) => a + b, 0), sumOut = outs.reduce((a, b) => a + b, 0);
+    const card = (dark) => 'flex: 1 1 200px; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: ' + (dark ? '#0E0E10' : '#FFFFFF') + '; color: ' + (dark ? '#FFFFFF' : '#0E0E10');
+    const finList = loadFin();
+    const rx = st.rx || 'aberto';
+    const opens = finList.filter((f) => f.status === 'aberto'), recs = finList.filter((f) => f.status === 'recebido');
+    const sum = (l) => l.reduce((a, f) => a + Number(f.value || 0), 0);
+    const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+    return {
+      lnIn: pathOf(ins), lnOut: pathOf(outs), lnBand: band,
+      lnDash: String((1 - T).toFixed(3)),
+      lnGrid: [0, 0.25, 0.5, 0.75, 1].map((f) => { const y = Y0 - (Y0 - Y1) * f; return { y: y.toFixed(1), ty: (y + 4).toFixed(1), label: f ? kfmt(lmax * f) : '0' }; }),
+      lnPts: data.bars.map((b, i) => ({ x: xAt(i).toFixed(1), yi: yAt(ins[i]).toFixed(1), yo: yAt(outs[i]).toFixed(1), lyi: (yAt(ins[i]) - 12).toFixed(1), vi: kfmt(ins[i]), label: b[0], op: String(Math.max(0, (T - 0.6) / 0.4).toFixed(2)), tip: b[0] + ': entradas ' + kfmt(ins[i]) + ' · despesas ' + kfmt(outs[i]) + ' · resultado ' + kfmt(ins[i] - outs[i]) })),
+      lnInTotal: kfmt(sumIn), lnOutTotal: kfmt(sumOut), lnResult: kfmt(sumIn - sumOut),
+      lnAria: 'Gráfico de linhas: entradas ' + kfmt(sumIn) + ' e despesas ' + kfmt(sumOut) + ' no período',
+      rxTabs: [['aberto', 'Em aberto'], ['recebido', 'Recebidos']].map(([k, label]) => ({ label, on: rx === k ? 'true' : 'false', pick: () => this.setState({ rx: k }), style: 'height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (rx === k ? '#0E0E10' : 'transparent') + '; color: ' + (rx === k ? '#FFFFFF' : '#3E4148') })),
+      openTotal: brl(sum(opens)), openCount: plural(opens.length, 'sessão aguardando pagamento', 'sessões aguardando pagamento'),
+      recTotal: brl(sum(recs)), recCount: plural(recs.length, 'sessão paga', 'sessões pagas'),
+      lastCol: rx === 'aberto' ? 'Ação' : 'Origem do valor',
+      rxRows: (rx === 'aberto' ? opens : recs).map((f) => ({
+        patient: f.patient, when: f.when, pro: f.pro, methodLabel: f.methodLabel, valueLabel: brl(f.value), origem: f.origem,
+        open: f.status === 'aberto', paid: f.status === 'recebido',
+        confirm: () => {
+          saveFin(loadFin().map((x) => x.sessionId === f.sessionId ? Object.assign({}, x, { status: 'recebido', origem: (ORIGEM[x.method] || 'Pagamento confirmado') + ' em 10/12' }) : x));
+          this.flash('Pagamento de ' + f.patient + ' confirmado · sessão confirmada na agenda', { tick: Date.now() });
+        }
+      })),
+      rxEmpty: (rx === 'aberto' ? opens : recs).length === 0,
+      showNew: !!st.showNew,
+      openNew: () => this.setState({ showNew: true }),
+      closeNew: () => this.setState({ showNew: false }),
+      types: ['Entrada', 'Saída', 'Repasse'].map((label) => ({ label, pick: () => this.setState({ ntype: label }), style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (label === ntype ? '#0E0E10' : '#E3E5EA') + '; background: ' + (label === ntype ? '#0E0E10' : '#FFFFFF') + '; color: ' + (label === ntype ? '#FFFFFF' : '#3E4148') })),
+      draftDesc: st.draftDesc || '',
+      draftValue: st.draftValue || '',
+      setDesc: (e) => this.setState({ draftDesc: e.target.value }),
+      setValue: (e) => this.setState({ draftValue: e.target.value }),
+      saveNew: () => {
+        const desc = (st.draftDesc || '').trim();
+        if (!desc) { this.flash('Informe a descrição'); return; }
+        const value = (ntype === 'Entrada' ? '+ ' : '− ') + 'R$ ' + (st.draftValue || '0,00');
+        this.flash('Lançamento registrado', { showNew: false, draftDesc: '', draftValue: '', added: [{ desc, kind: ntype, value }].concat(st.added || []) });
+      },
+      added: st.added || [],
+      exportar: () => this.flash('Relatório em PDF e planilha gerado'),
+      gerarRepasses: () => this.flash('Repasses lançados e recibos gerados para 4 profissionais'),
+      toast: st.toast || '',
+      periodLabel: data.label,
+      isCustom: p === 'periodo',
+      periods: [['semanal', 'Semanal'], ['mensal', 'Mensal'], ['periodo', 'Personalizado']].map(([id, label]) => ({ label, pick: () => { this.setState({ p: id }); this.play(); }, style: 'height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (id === p ? '#0E0E10' : 'transparent') + '; color: ' + (id === p ? '#FFFFFF' : '#3E4148') })),
+      kpis: [
+        { label: 'Entradas', value: money(num(data.k[0]) * T), note: 'sessões, convênios e pacotes', box: card(false), muted: '#5F636B' },
+        { label: 'Saídas', value: money(num(data.k[1]) * T), note: 'fixas + pontuais', box: card(false), muted: '#5F636B' },
+        { label: 'Repasses', value: money(num(data.k[2]) * T), note: 'aos profissionais', box: card(false), muted: '#5F636B' },
+        { label: 'Resultado', value: money(num(data.k[3]) * T), note: 'entradas − saídas − repasses', box: card(true), muted: '#C9CBD1' }
+      ],
+      bars: data.bars.map(([label, a, b, c]) => ({ label, a: pct(a), b: pct(b), c: pct(c) })),
+      cats: [
+        { name: 'Aluguel', kind: 'fixa', value: 'R$ 7.500', pct: '58%', color: '#0E0E10' },
+        { name: 'Equipe administrativa', kind: 'fixa', value: 'R$ 2.900', pct: '22%', color: '#0E0E10' },
+        { name: 'Materiais terapêuticos', kind: 'pontual', value: 'R$ 1.180', pct: '9%', color: '#1F5BFF' },
+        { name: 'Software e internet', kind: 'fixa', value: 'R$ 640', pct: '5%', color: '#0E0E10' },
+        { name: 'Manutenção', kind: 'pontual', value: 'R$ 800', pct: '6%', color: '#1F5BFF' }
+      ].map((c) => Object.assign({}, c, { w: Math.round(parseInt(c.pct, 10) * T) + '%' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

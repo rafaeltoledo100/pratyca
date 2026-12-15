@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Documentos clínicos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="documentos" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5F636B">Modelos da clínica e documentos emitidos</span>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Documentos clínicos</h1>
+      </div>
+      <button type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Criar modelo</button>
+    </header>
+
+    <section aria-label="Modelos" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">Modelos prontos</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <sc-for list="{{templates}}" as="t" hint-placeholder-count="6">
+          <button type="button" onClick="{{t.pick}}" style="{{t.style}}">
+            <span style="width: 40px; height: 40px; border-radius: 12px; background: {{t.iconBg}}; display: flex; align-items: center; justify-content: center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.iconFg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg>
+            </span>
+            <span style="font-size: 15px; font-weight: 700">{{t.name}}</span>
+            <span style="font-size: 12px; line-height: 1.45; opacity: 0.8">{{t.desc}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Pré-visualização" style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{selName}} · Lucas Andrade</h2>
+          <div style="display: flex; gap: 8px">
+            <button type="button" onClick="{{baixar}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Baixar PDF</button>
+            <button type="button" onClick="{{assinar}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Assinar e salvar no perfil</button>
+          </div>
+        </div>
+        <div style="border: 1px solid #E3E5EA; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; background: #FCFCFD">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E3E5EA; padding-bottom: 14px">
+            <span style="font-size: 16px; font-weight: 800">Clínica Vitta Equilibrium</span>
+            <span style="font-size: 11px; color: #5F636B">[LOGO E DADOS DA CLÍNICA]</span>
+          </div>
+          <span style="font-size: 18px; font-weight: 800; text-align: center; letter-spacing: 0.02em">{{selTitle}}</span>
+          <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #3E4148">{{selBody}}</p>
+          <div style="margin-top: 18px; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <span style="width: 220px; border-top: 1px solid #0E0E10"></span>
+            <span style="font-size: 12px; font-weight: 600">Ana Lima · Fonoaudióloga · CRFa [NÚMERO]</span>
+          </div>
+        </div>
+        <span style="font-size: 12px; color: #5F636B">Campos entre chaves são preenchidos sozinhos a partir do cadastro do paciente e do profissional.</span>
+      </section>
+
+      <section aria-label="Emitidos recentemente" style="flex: 2 1 300px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Emitidos recentemente</h2>
+        <sc-for list="{{recent}}" as="r" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #F7F8FA">
+            <span style="width: 36px; height: 36px; border-radius: 10px; background: #E6EDFF; color: #1F4FE0; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center">PDF</span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 13px; font-weight: 700">{{r.doc}}</span>
+              <span style="font-size: 12px; color: #5F636B">{{r.meta}}</span>
+            </span>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+    <sc-if value="{{showNew}}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 50; background: rgba(14,14,16,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto">
+        <div role="dialog" aria-modal="true" aria-label="Criar modelo" style="width: 100%; max-width: 640px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Criar modelo</h2>
+            <button type="button" onClick="{{closeNew}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome do modelo<input value="{{draftName}}" onChange="{{setName}}" placeholder="Ex.: Declaração escolar" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Tipo<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Laudo</option><option>Atestado</option><option>Pedido de exame</option><option>Relatório</option><option>Receituário</option><option>Termo</option><option>Outro</option></select></label>
+            <label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Texto do modelo
+              <textarea rows="6" style="border: 1px solid #E3E5EA; border-radius: 12px; padding: 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.6; resize: vertical">Declaro que {PACIENTE} está em acompanhamento nesta clínica desde {INICIO}…</textarea>
+            </label>
+          </div>
+          <span style="font-size: 12px; color: #5F636B">Campos automáticos: {PACIENTE}, {NASCIMENTO}, {RESPONSAVEL}, {DATA}, {INICIO}, {CLINICA}.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+            <button type="button" onClick="{{closeNew}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancelar</button>
+            <button type="button" onClick="{{saveNew}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Salvar modelo</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+function installA11y() {
+  if (window.__pratycaA11y) return;
+  window.__pratycaA11y = true;
+  const FOC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const topDialog = () => { const d = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); return d.length ? d[d.length - 1] : null; };
+  let opener = null, current = null;
+  const sync = () => {
+    const d = topDialog();
+    if (d && d !== current) {
+      if (!current) opener = document.activeElement;
+      current = d;
+      if (!d.contains(document.activeElement)) { const f = d.querySelector('input:not([type="hidden"]),select,textarea') || d.querySelector(FOC); if (f) setTimeout(() => f.focus(), 0); }
+    } else if (!d && current) {
+      current = null;
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => {
+    const d = topDialog();
+    if (!d) return;
+    if (e.key === 'Escape') {
+      const b = d.querySelector('button[aria-label="Fechar"]') || Array.from(d.querySelectorAll('button')).find((x) => /^(Cancelar|Fechar)$/.test(x.textContent.trim()));
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'Tab') {
+      const els = Array.from(d.querySelectorAll(FOC)).filter((x) => x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+class Component extends DCLogic {
+  componentDidMount() { installA11y(); }
+  flash(msg, extra) {
+    this.setState(Object.assign({ toast: msg }, extra || {}));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const sel = st.sel || 'relatorio';
+    const T = [
+      { id: 'laudo', name: 'Laudo', desc: 'Avaliação, hipótese diagnóstica e conclusão.', title: 'LAUDO DE AVALIAÇÃO', body: 'Declaro, para os devidos fins, que {PACIENTE}, nascido(a) em {NASCIMENTO}, foi submetido(a) a avaliação em {DATA}. [RESULTADOS DA AVALIAÇÃO]. Conclusão: [CONCLUSÃO E CID, SE APLICÁVEL].' },
+      { id: 'atestado', name: 'Atestado', desc: 'Comparecimento ou afastamento, com período.', title: 'ATESTADO', body: 'Atesto que {PACIENTE} esteve em atendimento nesta clínica em {DATA}, das {HORA_INICIO} às {HORA_FIM}, necessitando de [PERÍODO] de afastamento de suas atividades.' },
+      { id: 'exame', name: 'Pedido de exame', desc: 'Solicitação com indicação clínica.', title: 'SOLICITAÇÃO DE EXAME', body: 'Solicito para {PACIENTE} a realização de: [EXAMES]. Indicação clínica: [INDICAÇÃO].' },
+      { id: 'relatorio', name: 'Relatório escolar', desc: 'Acompanhamento para escola ou outro profissional.', title: 'RELATÓRIO DE ACOMPANHAMENTO', body: '{PACIENTE}, 8 anos, está em acompanhamento fonoaudiológico nesta clínica desde março de 2025, com sessões semanais. Os objetivos atuais envolvem a produção do fonema /r/ e a organização da narrativa oral. Observa-se evolução consistente, com 70% de acerto em palavras isoladas. Sugere-se à escola [ORIENTAÇÕES].' },
+      { id: 'receita', name: 'Receituário', desc: 'Psiquiatria: simples ou controle especial.', title: 'RECEITUÁRIO', body: 'Para: {PACIENTE}. Uso oral: [MEDICAMENTO, DOSE E POSOLOGIA].' },
+      { id: 'contrato', name: 'Contrato e termo LGPD', desc: 'Termo de consentimento para tratamento de dados.', title: 'TERMO DE CONSENTIMENTO', body: 'Eu, {RESPONSÁVEL}, autorizo a Clínica Vitta Equilibrium a tratar os dados pessoais e de saúde de {PACIENTE} para fins de atendimento, conforme a Lei 13.709/2018 (LGPD).' }
+    ];
+    (st.custom || []).forEach((c) => T.push(c));
+    const cur = T.find((t) => t.id === sel);
+    return {
+      templates: T.map((t) => {
+        const on = t.id === sel;
+        return { ...t, pick: () => this.setState({ sel: t.id }), iconBg: on ? 'rgba(255,255,255,0.18)' : '#E6EDFF', iconFg: on ? '#FFFFFF' : '#1F4FE0',
+          style: 'flex: 1 1 180px; min-height: 150px; text-align: left; border: 0; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font: inherit; cursor: pointer; background: ' + (on ? '#1F5BFF' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E0E10') };
+      }),
+      showNew: !!st.showNew,
+      openNew: () => this.setState({ showNew: true }),
+      closeNew: () => this.setState({ showNew: false }),
+      draftName: st.draftName || '',
+      setName: (e) => this.setState({ draftName: e.target.value }),
+      saveNew: () => {
+        const name = (st.draftName || '').trim();
+        if (!name) { this.flash('Dê um nome ao modelo'); return; }
+        const id = 'c' + ((st.custom || []).length + 1);
+        this.flash('Modelo criado', { showNew: false, draftName: '', sel: id, custom: (st.custom || []).concat([{ id, name, desc: 'Modelo da clínica', title: name.toUpperCase(), body: '{PACIENTE} está em acompanhamento nesta clínica desde {INICIO}. [TEXTO DO MODELO]' }]) });
+      },
+      baixar: () => this.flash('PDF gerado'),
+      assinar: () => this.flash('Documento assinado e salvo no perfil de Lucas', { signed: [{ doc: cur.name, meta: 'Lucas Andrade · agora · Ana Lima' }].concat(st.signed || []) }),
+      toast: st.toast || '',
+      selName: cur.name, selTitle: cur.title, selBody: cur.body,
+      recent: (st.signed || []).concat([
+        { doc: 'Relatório escolar', meta: 'Lucas Andrade · 28/11 · Ana Lima' },
+        { doc: 'Laudo neuropsicológico', meta: 'Sofia Ramos · 25/11 · Paulo Mendes' },
+        { doc: 'Receituário controle especial', meta: 'Rafael Costa · 24/11 · Dra. Júlia Prado' },
+        { doc: 'Atestado de comparecimento', meta: 'Beatriz Souza · 19/11 · Paulo Mendes' },
+        { doc: 'Termo LGPD assinado', meta: 'Helena Martins · 02/09 · recepção' }
+      ])
+    };
+  }
+}
+</script>
+</body>
+</html>

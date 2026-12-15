@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Configure seu agente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+input::placeholder,textarea::placeholder{color:#8A8F98}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="agente-config" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px; max-width: 640px">
+        <span style="font-size: 13px; color: #5F636B">Assistente IA › Configure seu agente</span>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Configure seu agente</h1>
+        <span style="font-size: 13px; line-height: 1.5; color: #5F636B">Tudo o que a {{nomeVi}} fala e faz no WhatsApp vem destes campos. Cada campo traz um exemplo do que escrever. Ao salvar, a próxima conversa já segue as novas regras.</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <div role="group" aria-label="Editando como" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA">
+          <span style="font-size: 12px; color: #5F636B; padding: 0 8px 0 10px">Editando como</span>
+          <button type="button" aria-pressed="{{roleImplPressed}}" onClick="{{pickImpl}}" style="{{roleImplStyle}}">Implantação</button>
+          <button type="button" aria-pressed="{{roleAdmPressed}}" onClick="{{pickAdm}}" style="{{roleAdmStyle}}">Administradora</button>
+        </div>
+        <button type="button" onClick="{{save}}" style="{{saveStyle}}">{{saveLabel}}</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <nav aria-label="Grupos de configuração" style="flex: 1 1 230px; max-width: 280px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="10">
+          <button type="button" aria-current="{{g.current}}" onClick="{{g.pick}}" style="{{g.style}}">
+            <span style="display: flex; align-items: center; gap: 10px; min-width: 0">
+              <span style="{{g.numStyle}}">{{g.n}}</span>
+              <span style="text-align: left">{{g.title}}</span>
+            </span>
+            <sc-if value="{{g.hasPending}}" hint-placeholder-val="{{ false }}">
+              <span style="flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FFF1D6; color: #7A4B00">{{g.pending}}</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </nav>
+
+      <section aria-label="{{groupTitle}}" style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; border-bottom: 1px solid #EEF0F3">
+          <span style="font-size: 12px; font-weight: 700; color: #1F5BFF; letter-spacing: 0.06em">GRUPO {{groupN}} DE 10</span>
+          <h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{{groupTitle}}</h2>
+          <span style="font-size: 13px; line-height: 1.5; color: #5F636B">{{groupDesc}}</span>
+        </div>
+
+        <sc-for list="{{fields}}" as="f" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-if value="{{f.isBool}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px">
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span style="font-size: 14px; font-weight: 600">{{f.label}}</span>
+                  <sc-if value="{{f.help}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 1.5; color: #5F636B">{{f.help}}</span></sc-if>
+                </span>
+                <button type="button" role="switch" aria-checked="{{f.checked}}" aria-label="{{f.label}}" onClick="{{f.toggle}}" disabled="{{f.disabled}}" style="{{f.track}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{f.notBool}}" hint-placeholder-val="{{ true }}">
+              <label for="{{f.id}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">
+                {{f.label}}
+                <sc-if value="{{f.lock}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF0F3; color: #3E4148">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                    Só implantação
+                  </span>
+                </sc-if>
+              </label>
+              <sc-if value="{{f.help}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 1.5; color: #5F636B; margin-top: -4px">{{f.help}}</span></sc-if>
+
+              <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                <input id="{{f.id}}" value="{{f.value}}" placeholder="{{f.ph}}" onChange="{{f.set}}" disabled="{{f.disabled}}" style="{{f.inputStyle}}">
+              </sc-if>
+              <sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}">
+                <textarea id="{{f.id}}" value="{{f.value}}" placeholder="{{f.ph}}" onChange="{{f.set}}" disabled="{{f.disabled}}" rows="{{f.rows}}" style="{{f.areaStyle}}"></textarea>
+              </sc-if>
+              <sc-if value="{{f.isNum}}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; align-items: center; gap: 10px">
+                  <input id="{{f.id}}" type="number" min="0" value="{{f.value}}" placeholder="{{f.ph}}" onChange="{{f.set}}" disabled="{{f.disabled}}" style="width: 120px; min-height: 44px; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; background: #FFFFFF; color: #0E0E10">
+                  <span style="font-size: 13px; color: #5F636B">{{f.unit}}</span>
+                </span>
+              </sc-if>
+              <sc-if value="{{f.isSelect}}" hint-placeholder-val="{{ false }}">
+                <select id="{{f.id}}" value="{{f.value}}" onChange="{{f.set}}" disabled="{{f.disabled}}" style="max-width: 420px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF; color: #0E0E10">
+                  <sc-for list="{{f.options}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for>
+                </select>
+              </sc-if>
+              <sc-if value="{{f.isChips}}" hint-placeholder-val="{{ false }}">
+                <div id="{{f.id}}" role="group" aria-label="{{f.label}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{f.chips}}" as="c" hint-placeholder-count="4">
+                    <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" style="{{c.style}}">{{c.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{f.showEx}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #F4F7FF; border: 1px dashed #C7D5FF">
+                  <span style="flex: 1 1 260px; min-width: 0; font-size: 12px; line-height: 1.55; color: #24345E; white-space: pre-line"><b style="color: #1F4FE0">Exemplo: </b>{{f.ex}}</span>
+                  <button type="button" onClick="{{f.useEx}}" disabled="{{f.disabled}}" style="flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C7D5FF; background: #FFFFFF; color: #1F4FE0; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Usar exemplo</button>
+                </div>
+              </sc-if>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{groupNote}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #0E0E10; color: #E3E5EA; font-size: 12px; line-height: 1.6">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>{{groupNote}}</span>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid #EEF0F3">
+          <button type="button" onClick="{{prev}}" disabled="{{isFirst}}" style="{{prevStyle}}">Grupo anterior</button>
+          <button type="button" onClick="{{next}}" disabled="{{isLast}}" style="{{nextStyle}}">Próximo grupo</button>
+        </div>
+      </section>
+
+      <aside aria-label="Prévia no WhatsApp" style="flex: 2 1 300px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 40px; height: 40px; border-radius: 50%; background: #1F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0">{{viInitial}}</span>
+            <span style="display: flex; flex-direction: column; min-width: 0">
+              <b style="font-size: 14px">Prévia no WhatsApp</b>
+              <span style="font-size: 12px; color: #5F636B">{{previewHint}}</span>
+            </span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #EFEAE2">
+            <sc-for list="{{preview}}" as="p" hint-placeholder-count="2">
+              <div style="display: flex; flex-direction: column; gap: 4px; align-self: flex-start; max-width: 92%">
+                <span style="font-size: 11px; font-weight: 700; color: #5F636B">{{p.title}}</span>
+                <div style="padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; font-size: 13px; line-height: 1.5; white-space: pre-line; color: #0E0E10">{{p.text}}</div>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size: 11px; line-height: 1.5; color: #5F636B">Os campos entre chaves, como {paciente}, {data} e {hora}, são trocados pelos dados reais da sessão. Aqui aparecem com dados de exemplo.</span>
+        </div>
+
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+          <b style="font-size: 14px">Variáveis que você pode usar</b>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{vars}}" as="v" hint-placeholder-count="8">
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #F4F5F7; color: #3E4148">{{v}}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+          <b style="font-size: 14px">Limites que não mudam</b>
+          <span style="font-size: 12px; line-height: 1.6; color: #3E4148">A {{nomeVi}} nunca dá orientação clínica, não trata de pagamento, não lê prontuário, não finge ser pessoa e, em crise, sempre passa os contatos de emergência. Esses limites valem mesmo que um campo diga o contrário.</span>
+        </div>
+      </aside>
+    </div>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+const VI_KEY = 'pratyca_vitta_vi_config_v1';
+const PROS = ['Ana Lima', 'Paulo Mendes', 'Carla Dias', 'Dra. Júlia Prado'];
+const GROUPS = [
+  { title: 'Identidade e tom', desc: 'Como a assistente se apresenta e o jeito de escrever com pacientes e responsáveis.', fields: [
+    { k: 'nome', t: 'text', label: 'Nome da assistente', def: 'Vi', ex: 'Vi' },
+    { k: 'apresentacao', t: 'area', label: 'Mensagem de apresentação', help: 'Primeira mensagem para quem fala com a clínica pela primeira vez.', def: '', ex: 'Oi! Eu sou a Vi, assistente virtual da Clínica Vitta Equilibrium. Posso ajudar com agendamentos, remarcações e informações sobre a clínica. Como posso te ajudar?' },
+    { k: 'tom', t: 'select', label: 'Tom de voz', options: ['Acolhedor', 'Formal', 'Descontraído'], def: 'Acolhedor' },
+    { k: 'tratamento', t: 'select', label: 'Forma de tratamento', options: ['Você', 'Senhor / senhora'], def: 'Você' },
+    { k: 'emojis', t: 'bool', label: 'Usar emojis', help: 'No máximo um por mensagem, só quando combinar.', def: true },
+    { k: 'despedida', t: 'area', label: 'Mensagem de despedida', def: '', ex: 'Foi um prazer ajudar! Se precisar de algo, é só chamar por aqui. Até breve!' },
+    { k: 'extras', t: 'area', label: 'Instruções extras de comportamento', help: 'Regras do jeito da clínica. Os limites fixos sempre valem mais que este campo.', def: '', ex: 'Chame as crianças pelo apelido que está no cadastro.\nUse sempre a palavra "sessão", nunca "consulta".\nResponda em no máximo 3 frases.' }
+  ]},
+  { title: 'Canal e horários', desc: 'Número conectado, quando a Vi responde e quando a secretária está disponível.', fields: [
+    { k: 'numero', t: 'text', label: 'Número de WhatsApp conectado', lock: true, help: 'O número atual da clínica, conectado direto na Meta. A secretária continua usando o WhatsApp no celular.', def: '', ex: '+55 11 99999-0000' },
+    { k: 'ligada', t: 'bool', label: 'Vi ligada', help: 'Desligada, todas as mensagens ficam para a secretária.', def: true },
+    { k: 'horarioVi', t: 'text', label: 'Horário em que a Vi responde', def: '24 horas, todos os dias', ex: '24 horas, todos os dias' },
+    { k: 'horarioSec', t: 'text', label: 'Horário de atendimento da secretária', def: 'Segunda a sexta, das 8h às 18h', ex: 'Segunda a sexta, das 8h às 18h' },
+    { k: 'foraHorario', t: 'area', label: 'Mensagem quando a secretária não está disponível', def: '', ex: 'A secretária responde a partir das 8h do próximo dia útil. Enquanto isso, posso te ajudar com agendamentos e informações.' },
+    { k: 'janela', t: 'text', label: 'Janela para mensagens enviadas pela Vi', help: 'Lembretes e avisos só saem dentro deste horário.', def: '8h às 20h', ex: '8h às 20h' },
+    { k: 'pausar', t: 'bool', label: 'Pausar a Vi quando a secretária responder pelo celular', def: true },
+    { k: 'devolver', t: 'select', label: 'Devolver a conversa à Vi automaticamente', options: ['Nunca (só manual)', 'Após 30 minutos sem mensagem da secretária', 'Após 1 hora sem mensagem da secretária', 'Após 2 horas sem mensagem da secretária'], def: 'Nunca (só manual)' }
+  ]},
+  { title: 'O que a Vi pode fazer', desc: 'Ligue ou desligue cada ação. Desligada, a Vi transfere o pedido para a secretária.', fields: [
+    { k: 'agendarCad', t: 'bool', label: 'Agendar paciente já cadastrado', def: true },
+    { k: 'agendarNovo', t: 'bool', label: 'Agendar paciente novo', def: true },
+    { k: 'exigirProf', t: 'bool', label: 'Exigir que o paciente novo saiba profissional e especialidade', help: 'Se não souber, a Vi transfere para a secretária.', def: true },
+    { k: 'preCadastro', t: 'bool', label: 'Fazer pré-cadastro de paciente novo', def: true },
+    { k: 'pacote', t: 'bool', label: 'Agendar pacote recorrente (mínimo 4 sessões)', def: true },
+    { k: 'remarcar', t: 'bool', label: 'Remarcar sessões', def: true },
+    { k: 'cancelar', t: 'bool', label: 'Cancelar sessões', def: true },
+    { k: 'espera', t: 'bool', label: 'Lista de espera', def: true },
+    { k: 'docs', t: 'bool', label: 'Enviar documentos liberados pelo profissional', def: true },
+    { k: 'atraso', t: 'bool', label: 'Avisar pagamento em atraso', def: true },
+    { k: 'pros', t: 'chips', label: 'Profissionais que a Vi pode agendar', help: 'Toque para incluir ou tirar.', def: PROS.slice() },
+    { k: 'prosNovos', t: 'chips', label: 'Profissionais que aceitam paciente novo', def: PROS.slice() }
+  ]},
+  { title: 'Regras de agenda', desc: 'Prazos e limites para agendar, remarcar e cancelar. Valem junto com o horário de funcionamento da clínica.', fields: [
+    { k: 'qtdHorarios', t: 'num', label: 'Quantos horários oferecer por vez', unit: 'horários', def: 3, ex: '3' },
+    { k: 'antecRemarcar', t: 'num', label: 'Antecedência mínima para remarcar', unit: 'horas antes', def: 24, ex: '24' },
+    { k: 'antecCancelar', t: 'num', label: 'Antecedência mínima para cancelar', unit: 'horas antes', def: 24, ex: '24' },
+    { k: 'limiteRemarc', t: 'num', label: 'Limite de remarcações', unit: 'por mês, por paciente', def: 2, ex: '2' },
+    { k: 'politica', t: 'area', label: 'Política de cancelamento tardio e faltas', help: 'Texto que a Vi envia quando o pedido vem fora do prazo.', def: '', ex: 'Cancelamentos com menos de 24h de antecedência e faltas sem aviso são cobrados normalmente. Se tiver um imprevisto, a secretária pode avaliar o seu caso.' },
+    { k: 'reposicao', t: 'bool', label: 'Oferecer reposição depois de uma falta', def: false },
+    { k: 'prazoEspera', t: 'num', label: 'Prazo para aceitar vaga da lista de espera', unit: 'minutos', def: 30, ex: '30' }
+  ]},
+  { title: 'Confirmação de presença', desc: 'Quando pedir confirmação e o que fazer se o paciente não responder.', note: 'Sem confirmação até o prazo-limite, a sessão é desmarcada, o horário volta para a agenda e a vaga é oferecida à lista de espera.', fields: [
+    { k: 'envio', t: 'num', label: 'Enviar pedido de confirmação', unit: 'horas antes da sessão', def: 24, ex: '24' },
+    { k: 'segundo', t: 'num', label: 'Segundo lembrete, se não respondeu', unit: 'horas antes (0 = desligado)', def: 3, ex: '3' },
+    { k: 'prazo', t: 'num', label: 'Prazo-limite para confirmar', unit: 'minutos antes da sessão', def: 60, ex: '60' },
+    { k: 'acao', t: 'select', label: 'Sem confirmação no prazo', options: ['Desmarcar e liberar o horário', 'Só avisar a secretária'], def: 'Desmarcar e liberar o horário' },
+    { k: 'textoConf', t: 'area', label: 'Texto do pedido de confirmação', help: 'Use {paciente}, {data}, {hora}, {profissional} e {prazo}.', def: 'Oi, {paciente}! Sua sessão com {profissional} é {data} às {hora}. Você confirma a presença? Se não houver confirmação até {prazo} antes, a sessão será desmarcada e o horário liberado.', ex: 'Oi, {paciente}! Sua sessão com {profissional} é {data} às {hora}. Você confirma a presença? Se não houver confirmação até {prazo} antes, a sessão será desmarcada e o horário liberado.' },
+    { k: 'textoDesm', t: 'area', label: 'Texto de sessão desmarcada por falta de confirmação', def: '', ex: 'Oi, {paciente}. Como não recebemos a confirmação, a sessão de {data} às {hora} foi desmarcada e o horário liberado. Se quiser remarcar, é só me chamar por aqui.' },
+    { k: 'oferecerEspera', t: 'bool', label: 'Oferecer a vaga liberada à lista de espera', def: true },
+    { k: 'endereco', t: 'bool', label: 'Incluir endereço ou link da sessão online no lembrete', def: true }
+  ]},
+  { title: 'Pagamento em atraso', desc: 'A Vi só avisa e informa as formas de pagamento. Qualquer conversa sobre pagamento vai para a secretária.', note: 'Se o paciente responder sobre pagamento, ou não responder no prazo, a conversa vai para a secretária.', fields: [
+    { k: 'pagarClinica', t: 'bool', label: 'Permitir que o paciente escolha pagar na clínica', help: 'A presença é confirmada e o pagamento fica em aberto até a secretária dar baixa.', def: true },
+    { k: 'diasAviso', t: 'num', label: 'Avisar depois do vencimento', unit: 'dias', def: 1, ex: '1' },
+    { k: 'repetir', t: 'select', label: 'Repetir o aviso', options: ['Não repetir', '1 vez, 7 dias depois', '2 vezes, a cada 7 dias'], def: 'Não repetir' },
+    { k: 'formas', t: 'area', label: 'Formas de pagamento disponíveis', help: 'Uma por linha, com a instrução de cada uma.', def: '', ex: 'Pix: chave CNPJ 00.000.000/0001-00\nCartão de crédito ou débito na recepção\nDinheiro na recepção' },
+    { k: 'mostrarValor', t: 'bool', label: 'Mostrar valor e vencimento no aviso', def: true },
+    { k: 'textoAtraso', t: 'area', label: 'Texto do aviso de atraso', help: 'Use {paciente}, {valor}, {vencimento} e {formas}.', def: '', ex: 'Oi, {paciente}! Consta um pagamento em aberto de {valor}, com vencimento em {vencimento}. Você pode pagar por:\n{formas}\nSe já pagou, pode desconsiderar esta mensagem.' },
+    { k: 'prazoRetorno', t: 'num', label: 'Sem retorno do paciente, encaminhar à secretária após', unit: 'horas', def: 24, ex: '24' }
+  ]},
+  { title: 'Transferência para a secretária', desc: 'Para quem vão as conversas que a Vi não deve conduzir. Nunca para os profissionais.', note: 'Sempre transferem, sem opção de desligar: crise ou risco, qualquer assunto de pagamento, pedido para falar com uma pessoa, pergunta clínica, identidade não confirmada e assunto jurídico.', fields: [
+    { k: 'quem', t: 'select', label: 'Quem recebe as transferências', options: ['Juliana Alves (Recepção)', 'Dra. Marina Rocha (Administradora)'], def: 'Juliana Alves (Recepção)' },
+    { k: 'comoAvisar', t: 'select', label: 'Como avisar', options: ['Notificação no Prátyca + WhatsApp', 'Só notificação no Prátyca', 'Notificação no Prátyca + e-mail'], def: 'Notificação no Prátyca + WhatsApp' },
+    { k: 'gatilhos', t: 'chips', label: 'Outros motivos para transferir', help: 'Toque para ligar ou desligar.', choices: ['Atraso sem retorno', 'Paciente novo sem profissional definido', 'Reclamação ou insatisfação', 'Pedido fora das regras', 'A Vi não entendeu'], def: ['Atraso sem retorno', 'Paciente novo sem profissional definido', 'Reclamação ou insatisfação', 'Pedido fora das regras', 'A Vi não entendeu'] },
+    { k: 'tentativas', t: 'num', label: 'Tentativas antes de transferir quando não entende', unit: 'tentativas', def: 2, ex: '2' },
+    { k: 'msgTransf', t: 'area', label: 'Mensagem ao paciente ao transferir', def: '', ex: 'Vou chamar a secretária para continuar com você. Ela responde em breve por aqui mesmo.' },
+    { k: 'emergencia', t: 'area', label: 'Contatos de emergência', help: 'Enviados na hora quando houver sinal de crise ou risco.', def: 'CVV: ligue 188 (24 horas, gratuito)\nSAMU: 192\nEm risco imediato, procure o pronto-socorro mais próximo.', ex: 'CVV: ligue 188 (24 horas, gratuito)\nSAMU: 192\nEm risco imediato, procure o pronto-socorro mais próximo.' }
+  ]},
+  { title: 'Base de conhecimento', desc: 'O que a Vi sabe sobre a clínica. O que não estiver aqui, ela não inventa: transfere.', fields: [
+    { k: 'local', t: 'area', label: 'Endereço, como chegar e estacionamento', def: '', ex: 'Rua das Acácias, 120, sala 4, Jardim Paulista, São Paulo. Estacionamento conveniado na rua de trás, com 1 hora grátis.' },
+    { k: 'bios', t: 'area', label: 'Especialidades e apresentação dos profissionais', help: 'Uma linha por profissional.', def: '', ex: 'Ana Lima, fonoaudióloga: atende crianças de 2 a 12 anos.\nPaulo Mendes, psicólogo: atende crianças e adolescentes.' },
+    { k: 'primeira', t: 'area', label: 'Como funciona a primeira sessão', def: '', ex: 'A primeira sessão é uma avaliação de 50 minutos com a criança e o responsável. Se tiver relatórios da escola ou exames, traga com você.' },
+    { k: 'divulgar', t: 'bool', label: 'Divulgar valores das sessões', help: 'Desligado, perguntas sobre valores vão para a secretária.', def: false },
+    { k: 'convenios', t: 'area', label: 'Convênios e reembolso', def: '', ex: 'Não atendemos por convênio. Emitimos recibo para você pedir reembolso ao seu plano.' },
+    { k: 'faq', t: 'area', label: 'Perguntas e respostas frequentes', help: 'Escreva P: para a pergunta e R: para a resposta.', def: '', ex: 'P: Vocês atendem online?\nR: Sim, psicologia e psiquiatria têm sessões online.\nP: Qual a duração da sessão?\nR: 50 minutos.' },
+    { k: 'proibidos', t: 'area', label: 'Assuntos que a Vi não deve comentar', def: '', ex: 'Política, religião, opinião sobre outros profissionais ou clínicas.' }
+  ]},
+  { title: 'Mensagens enviadas pela Vi', desc: 'Mensagens que a Vi manda por iniciativa própria, sempre dentro da janela de envio.', fields: [
+    { k: 'fimPacote', t: 'bool', label: 'Avisar fim de pacote', def: true },
+    { k: 'fimPacoteN', t: 'num', label: 'Avisar quando faltarem', unit: 'sessões', def: 2, ex: '2' },
+    { k: 'textoFim', t: 'area', label: 'Texto do aviso de fim de pacote', help: 'Use {paciente} e {restantes}.', def: '', ex: 'Oi, {paciente}! Faltam {restantes} sessões do seu pacote. Quer que eu já reserve o próximo ciclo no mesmo dia e horário?' },
+    { k: 'retomada', t: 'bool', label: 'Mensagem de retomada para paciente sem sessão', help: 'Só para quem aceitou receber comunicações.', def: false },
+    { k: 'retomadaSem', t: 'num', label: 'Enviar depois de', unit: 'semanas sem sessão', def: 6, ex: '6' },
+    { k: 'textoRetomada', t: 'area', label: 'Texto da retomada', def: '', ex: 'Oi, {paciente}! Sentimos sua falta por aqui. Se quiser retomar as sessões, posso ver os horários disponíveis para você.' },
+    { k: 'aniversario', t: 'bool', label: 'Mensagem de aniversário', def: false },
+    { k: 'textoAniv', t: 'area', label: 'Texto de aniversário', def: '', ex: 'Feliz aniversário, {paciente}! Toda a equipe da {clinica} deseja um novo ano cheio de conquistas.' }
+  ]},
+  { title: 'Privacidade', desc: 'Aviso de privacidade, sigilo nas mensagens e por quanto tempo as conversas ficam guardadas.', note: 'As conversas são dados de saúde. Revise estes textos com o jurídico da clínica antes de ativar a Vi.', fields: [
+    { k: 'link', t: 'text', label: 'Link da política de privacidade da clínica', def: '', ex: 'https://vittaequilibrium.com.br/privacidade' },
+    { k: 'avisoPriv', t: 'area', label: 'Aviso de privacidade no primeiro contato', help: 'Use {link} para o endereço da política.', def: '', ex: 'Antes de continuar: sou uma assistente virtual e seus dados são tratados conforme a política de privacidade da clínica ({link}). Você concorda? Responda SIM para seguir.' },
+    { k: 'ocultar', t: 'bool', label: 'Não citar a especialidade nas mensagens enviadas pela Vi', help: 'Ex.: "sua sessão" em vez de "sua sessão de psiquiatria".', def: true },
+    { k: 'guarda', t: 'num', label: 'Tempo de guarda das conversas', unit: 'anos', def: 5, ex: '5' }
+  ]}
+];
+const SAMPLE = { paciente: 'Renata', data: 'sexta, 18/12', hora: '14:00', profissional: 'Ana Lima', prazo: '60 min', valor: 'R$ 180,00', vencimento: '10/12', restantes: '2', clinica: 'Clínica Vitta Equilibrium', link: 'vittaequilibrium.com.br/privacidade' };
+const VARS = ['{paciente}', '{data}', '{hora}', '{profissional}', '{prazo}', '{valor}', '{vencimento}', '{formas}', '{restantes}', '{clinica}', '{link}'];
+const PREVIEW = [['apresentacao', 'despedida'], ['foraHorario'], ['apresentacao'], ['politica'], ['textoConf', 'textoDesm'], ['textoAtraso'], ['msgTransf', 'emergencia'], ['primeira'], ['textoFim', 'textoAniv'], ['avisoPriv']];
+function defaults() { const o = {}; GROUPS.forEach((g) => g.fields.forEach((f) => { o[f.k] = Array.isArray(f.def) ? f.def.slice() : f.def; })); return o; }
+function loadCfg() { const d = defaults(); try { const r = window.localStorage.getItem(VI_KEY); if (r) return Object.assign(d, JSON.parse(r) || {}); } catch (e) {} return d; }
+const pill = (on) => 'min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+const btn = (primary, off) => 'min-height: 44px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: ' + (off ? 'default' : 'pointer') + '; opacity: ' + (off ? 0.4 : 1) + '; border: ' + (primary ? '0' : '1px solid #E3E5EA') + '; background: ' + (primary ? '#1F5BFF' : '#FFFFFF') + '; color: ' + (primary ? '#FFFFFF' : '#0E0E10');
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cfg: loadCfg(), g: 0, quem: 'impl', dirty: false, toast: '' }; }
+  flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2800); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  setVal(k, v) { this.setState({ cfg: Object.assign({}, this.state.cfg, { [k]: v }), dirty: true }); }
+  fill(tpl) {
+    const cfg = this.state.cfg;
+    const vals = Object.assign({}, SAMPLE, { formas: cfg.formas || 'Pix ou cartão na recepção', prazo: (cfg.prazo || 60) + ' min' });
+    return String(tpl || '').replace(/\{(\w+)\}/g, (m, k) => (vals[k] !== undefined ? vals[k] : m));
+  }
+  renderVals() {
+    const st = this.state;
+    const cfg = st.cfg;
+    const gi = st.g;
+    const group = GROUPS[gi];
+    const isAdm = st.quem === 'adm';
+    const nome = (cfg.nome || 'Vi').trim() || 'Vi';
+    const pendingOf = (g) => g.fields.filter((f) => (f.t === 'text' || f.t === 'area') && !String(cfg[f.k] || '').trim()).length;
+    const fields = group.fields.map((f) => {
+      const v = cfg[f.k];
+      const disabled = !!(f.lock && isAdm);
+      const isBool = f.t === 'bool';
+      const choices = f.choices || PROS;
+      const base = 'width: 100%; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 400; color: #0E0E10; background: ' + (disabled ? '#F4F5F7' : '#FFFFFF') + ';';
+      return {
+        id: 'vi-' + f.k, label: f.label, help: f.help || '', lock: !!f.lock, unit: f.unit || '',
+        isBool, notBool: !isBool, isText: f.t === 'text', isArea: f.t === 'area', isNum: f.t === 'num', isSelect: f.t === 'select', isChips: f.t === 'chips',
+        value: v === undefined || v === null ? '' : v,
+        ph: f.ex ? 'Ex.: ' + f.ex.split('\n')[0] : '',
+        ex: f.ex || '',
+        showEx: !!(f.ex && f.t === 'area'),
+        rows: f.ex && f.ex.split('\n').length > 2 ? 5 : 3,
+        disabled,
+        options: f.options || [],
+        inputStyle: base + ' min-height: 44px; padding: 0 12px;',
+        areaStyle: base + ' padding: 12px; line-height: 1.5; resize: vertical;',
+        set: (e) => this.setVal(f.k, f.t === 'num' ? (e.target.value === '' ? '' : Number(e.target.value)) : e.target.value),
+        useEx: () => { if (!disabled) this.setVal(f.k, f.ex); },
+        checked: v ? 'true' : 'false',
+        toggle: () => { if (!disabled) this.setVal(f.k, !v); },
+        track: 'flex-shrink: 0; width: 44px; height: 26px; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: ' + (v ? 'flex-end' : 'flex-start') + '; background: ' + (v ? '#1F5BFF' : '#C9CBD1'),
+        chips: f.t === 'chips' ? choices.map((c) => {
+          const on = (v || []).includes(c);
+          return { label: c, pressed: on ? 'true' : 'false',
+            toggle: () => this.setVal(f.k, on ? (v || []).filter((x) => x !== c) : (v || []).concat([c])),
+            style: 'min-height: 44px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? '#1F5BFF' : '#E3E5EA') + '; background: ' + (on ? '#E6EDFF' : '#FFFFFF') + '; color: ' + (on ? '#0E2A80' : '#3E4148') };
+        }) : []
+      };
+    });
+    const labelOf = (k) => { for (const g of GROUPS) { const f = g.fields.find((x) => x.k === k); if (f) return f.label; } return k; };
+    const preview = PREVIEW[gi].map((k) => ({ title: labelOf(k), text: cfg[k] ? this.fill(cfg[k]) : 'Campo ainda não preenchido. Toque em "Usar exemplo" ou escreva a sua mensagem.' }));
+    return {
+      nomeVi: nome, viInitial: nome.charAt(0).toUpperCase(),
+      previewHint: 'Como a ' + nome + ' vai escrever neste grupo',
+      groups: GROUPS.map((g, i) => {
+        const on = i === gi; const p = pendingOf(g);
+        return { n: String(i + 1), title: g.title, pending: p + ' a preencher', hasPending: p > 0, current: on ? 'step' : 'false',
+          pick: () => this.setState({ g: i }),
+          style: 'display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148'),
+          numStyle: 'flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: ' + (on ? '#1F5BFF' : '#F4F5F7') + '; color: ' + (on ? '#FFFFFF' : '#3E4148') };
+      }),
+      groupN: String(gi + 1), groupTitle: group.title, groupDesc: group.desc, groupNote: group.note || '',
+      fields, preview, vars: VARS,
+      isFirst: gi === 0, isLast: gi === GROUPS.length - 1,
+      prev: () => { if (gi > 0) this.setState({ g: gi - 1 }); },
+      next: () => { if (gi < GROUPS.length - 1) this.setState({ g: gi + 1 }); },
+      prevStyle: btn(false, gi === 0), nextStyle: btn(false, gi === GROUPS.length - 1),
+      roleImplPressed: isAdm ? 'false' : 'true', roleAdmPressed: isAdm ? 'true' : 'false',
+      roleImplStyle: pill(!isAdm), roleAdmStyle: pill(isAdm),
+      pickImpl: () => this.setState({ quem: 'impl' }),
+      pickAdm: () => this.setState({ quem: 'adm' }),
+      saveLabel: st.dirty ? 'Salvar alterações' : 'Tudo salvo',
+      saveStyle: btn(true, !st.dirty),
+      save: () => {
+        if (!st.dirty) return;
+        try { window.localStorage.setItem(VI_KEY, JSON.stringify(cfg)); } catch (e) {}
+        this.setState({ dirty: false });
+        this.flash('Configurações salvas. A próxima conversa da ' + nome + ' já segue as novas regras.');
+      },
+      toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Pacientes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#0E0E10;text-decoration:none}a:hover{color:#1F4FE0}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="pacientes" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5F636B">214 ativos · 38 inativos · amostra de 8</span>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Pacientes</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA; min-width: 260px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F636B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" aria-label="Buscar por nome, CPF ou responsável" placeholder="Nome, CPF ou responsável" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; width: 100%">
+        </label>
+        <button type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo paciente</button>
+      </div>
+    </header>
+
+    <div role="group" aria-label="Filtrar por especialidade" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button type="button" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <section aria-label="Lista de pacientes" style="background: #FFFFFF; border-radius: 24px; padding: 8px 8px 4px; overflow-x: auto">
+      <table class="t" style="width: 100%; min-width: 860px; font-size: 13px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 26%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Paciente</th>
+            <th scope="col" style="width: 18%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Responsável</th>
+            <th scope="col" style="width: 18%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Profissionais</th>
+            <th scope="col" style="width: 14%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Próxima sessão</th>
+            <th scope="col" style="width: 12%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Convênio</th>
+            <th scope="col" style="width: 12%; text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 600; color: #5F636B; border-bottom: 1px solid #E3E5EA">Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+          <tr>
+            <th scope="row" style="text-align: left; padding: 14px 16px; border-bottom: 1px solid #EEF0F3"><a href="Prontuario.dc.html" style="display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; border-radius: 50%; background: {{r.bg}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{r.ini}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{r.name}}</span><span style="font-size: 12px; font-weight: 400; color: #5F636B">{{r.info}}</span></span></a></th>
+            <td style="padding: 14px 16px; border-bottom: 1px solid #EEF0F3; color: {{r.respColor}}">{{r.resp}}</td>
+            <td style="padding: 14px 16px; border-bottom: 1px solid #EEF0F3">
+              <span style="display: flex; flex-wrap: wrap; gap: 4px">
+                <sc-for list="{{r.pros}}" as="pp" hint-placeholder-count="2"><span title="{{pp.spec}}" style="padding: 4px 8px; border-radius: 8px; background: #E6EDFF; color: #1F4FE0; font-size: 11px; font-weight: 600; white-space: nowrap">{{pp.label}}</span></sc-for>
+                <sc-if value="{{r.none}}" hint-placeholder-val="{{ false }}"><a href="Equipe.dc.html" style="padding: 4px 8px; border-radius: 8px; background: #FFF4E5; color: #8A4B00; font-size: 11px; font-weight: 600; white-space: nowrap; text-decoration: none">Sem profissional · associar</a></sc-if>
+              </span>
+            </td>
+            <td style="padding: 14px 16px; border-bottom: 1px solid #EEF0F3; color: #3E4148">{{r.next}}</td>
+            <td style="padding: 14px 16px; border-bottom: 1px solid #EEF0F3; color: #3E4148">{{r.plan}}</td>
+            <td style="padding: 14px 16px; border-bottom: 1px solid #EEF0F3"><span style="padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; background: {{r.stBg}}; color: {{r.stFg}}">{{r.status}}</span></td>
+          </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+    <span style="font-size: 12px; color: #5F636B">Clique em um paciente para abrir o prontuário. Os profissionais de cada paciente vêm da carteira montada em Equipe.</span>
+    <sc-for list="{{added}}" as="n" hint-placeholder-count="0">
+      <a href="Prontuario.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 18px; background: #E6EDFF; color: #0E2A80; text-decoration: none; font-size: 14px"><span><b>{{n.name}}</b> foi cadastrado(a) agora</span><span style="font-weight: 600">Abrir prontuário ›</span></a>
+    </sc-for>
+
+    <sc-if value="{{showNew}}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 50; background: rgba(14,14,16,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto">
+        <div role="dialog" aria-modal="true" aria-label="Novo paciente" style="width: 100%; max-width: 780px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h2 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Novo paciente</h2>
+              <span style="font-size: 12px; color: #5F636B">Campos com * são obrigatórios.</span>
+            </div>
+            <button type="button" onClick="{{closeNew}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #1F4FE0; letter-spacing: 0.06em">DADOS DO PACIENTE</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome completo *<input type="text" value="{{f.nome}}" onChange="{{set.nome}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Data de nascimento *<input type="date" value="{{f.nasc}}" onChange="{{set.nasc}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">RG<input type="text" value="{{f.rg}}" onChange="{{set.rg}}" placeholder="00.000.000-0" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">CPF<input type="text" value="{{f.cpf}}" onChange="{{set.cpf}}" placeholder="000.000.000-00" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+          </div>
+          <sc-if value="{{ageText}}" hint-placeholder-val="{{ true }}">
+            <div style="{{ageStyle}}">{{ageText}}</div>
+          </sc-if>
+          <sc-if value="{{needGuardian}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 18px; border: 1px solid #DCE5FF; background: #F5F8FF">
+          <span style="font-size: 12px; font-weight: 700; color: #1F4FE0; letter-spacing: 0.06em">RESPONSÁVEL (OBRIGATÓRIO PARA MENORES DE 18 ANOS)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome do responsável *<input type="text" value="{{f.rnome}}" onChange="{{set.rnome}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Grau de parentesco *
+              <select value="{{f.rpar}}" onChange="{{set.rpar}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="">Selecione</option><option>Mãe</option><option>Pai</option><option>Avó</option><option>Avô</option><option>Tia</option><option>Tio</option><option>Irmã(o)</option><option>Tutor(a) legal</option><option>Outro</option></select>
+            </label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">CPF do responsável *<input type="text" value="{{f.rcpf}}" onChange="{{set.rcpf}}" placeholder="000.000.000-00" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+          </div>
+            </div>
+          </sc-if>
+          <span style="font-size: 12px; font-weight: 700; color: #1F4FE0; letter-spacing: 0.06em">CONTATO</span>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 12px; font-weight: 600; color: #3E4148">{{phoneLabel}}</span>
+            <sc-for list="{{phones}}" as="ph" hint-placeholder-count="1">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <input type="tel" aria-label="{{ph.aria}}" value="{{ph.value}}" onChange="{{ph.set}}" placeholder="(11) 90000-0000" style="flex: 1 1 auto; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+                <select aria-label="Tipo do número" value="{{ph.kind}}" onChange="{{ph.setKind}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10; flex: 0 0 150px"><option>WhatsApp</option><option>Celular</option><option>Fixo</option><option>Trabalho</option></select>
+                <sc-if value="{{ph.canRemove}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{ph.remove}}" aria-label="Remover número" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 14px; color: #5F636B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                </sc-if>
+              </div>
+            </sc-for>
+            <button type="button" onClick="{{addPhone}}" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px dashed #1F5BFF; background: #FFFFFF; color: #1F4FE0; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">+ Adicionar outro número</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">E-mail<input type="email" value="{{f.email}}" onChange="{{set.email}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #1F4FE0; letter-spacing: 0.06em">ENDEREÇO</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">CEP<input type="text" inputmode="numeric" maxlength="9" value="{{f.cep}}" onChange="{{setCep}}" placeholder="00000-000" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <sc-if value="{{cepMsg}}" hint-placeholder-val="{{ false }}">
+              <span role="status" style="{{cepMsgStyle}}">{{cepMsg}}</span>
+            </sc-if>
+            <label style="flex: 3 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Rua / avenida<input type="text" value="{{f.rua}}" onChange="{{set.rua}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Número<input type="text" value="{{f.num}}" onChange="{{set.num}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Complemento<input type="text" value="{{f.comp}}" onChange="{{set.comp}}" placeholder="apto, bloco…" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Bairro<input type="text" value="{{f.bairro}}" onChange="{{set.bairro}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 2 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Cidade<input type="text" value="{{f.cidade}}" onChange="{{set.cidade}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">UF
+              <select value="{{f.uf}}" onChange="{{set.uf}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="">—</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
+            </label>
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 14px; background: #F7F8FA; font-size: 13px; line-height: 1.5"><input type="checkbox" checked style="width: 18px; height: 18px; margin-top: 1px; accent-color: #1F5BFF">O paciente (ou responsável) assinou o termo de consentimento para uso dos dados de saúde (LGPD).</label>
+          <sc-if value="{{hasErrors}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="padding: 14px 16px; border-radius: 14px; background: #FFF1F0; border: 1px solid #F5C2BE; color: #8A1C12; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
+              <b>Falta preencher:</b>
+              <sc-for list="{{errors}}" as="er" hint-placeholder-count="2"><span>• {{er.text}}</span></sc-for>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+            <button type="button" onClick="{{closeNew}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancelar</button>
+            <button type="button" onClick="{{saveNew}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Salvar paciente</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+const PROS0 = [
+  { id: 'pm', ini: 'PM', name: 'Paulo Mendes', spec: 'Psicologia', council: 'CRP 06/123456', phone: '(11) 98811-2030', email: 'paulo@vittaequilibrium.com.br', pct: '50%', color: '#1F5BFF' },
+  { id: 'al', ini: 'AL', name: 'Ana Lima', spec: 'Fonoaudiologia', council: 'CRFa 2-12345', phone: '(11) 98722-4410', email: 'ana@vittaequilibrium.com.br', pct: '50%', color: '#813F87' },
+  { id: 'cd', ini: 'CD', name: 'Carla Dias', spec: 'Terapia ocupacional', council: 'CREFITO 3/12345-TO', phone: '(11) 98633-7788', email: 'carla@vittaequilibrium.com.br', pct: '45%', color: '#0B7285' },
+  { id: 'jp', ini: 'JP', name: 'Dra. Júlia Prado', spec: 'Psiquiatria', council: 'CRM-SP 123456', phone: '(11) 98544-9021', email: 'julia@vittaequilibrium.com.br', pct: '60%', color: '#163BB0' }
+];
+const PATS = [
+  { id: 'la', ini: 'LA', name: 'Lucas Andrade', info: '8 anos', resp: 'Renata Andrade (mãe)', next: 'Hoje, 08:00', plan: 'Unimed', status: 'Em atendimento' },
+  { id: 'bs', ini: 'BS', name: 'Beatriz Souza', info: '29 anos', resp: '', next: 'Hoje, 09:00', plan: 'Particular', status: 'Ativo' },
+  { id: 'rc', ini: 'RC', name: 'Rafael Costa', info: '41 anos', resp: '', next: 'Hoje, 10:00', plan: 'Bradesco Saúde', status: 'Ativo' },
+  { id: 'hm', ini: 'HM', name: 'Helena Martins', info: '5 anos', resp: 'Diego Martins (pai)', next: 'Hoje, 10:30', plan: 'SulAmérica', status: 'Aguardando' },
+  { id: 'mv', ini: 'MV', name: 'Marcos Vieira', info: '34 anos', resp: '', next: '17/12, 11:00', plan: 'Particular', status: '2 faltas no mês' },
+  { id: 'sr', ini: 'SR', name: 'Sofia Ramos', info: '11 anos', resp: 'Paula Ramos (mãe)', next: 'Hoje, 10:00', plan: 'Amil', status: 'Ativo' },
+  { id: 'tn', ini: 'TN', name: 'Theo Nunes', info: '6 anos', resp: 'Carolina Nunes (mãe)', next: 'A agendar', plan: 'Particular', status: 'Novo' },
+  { id: 'if', ini: 'IF', name: 'Isabela Freitas', info: '9 anos', resp: 'Marcelo Freitas (pai)', next: 'A agendar', plan: 'Unimed', status: 'Novo' }
+];
+const LINKS0 = { la: ['al', 'cd'], bs: ['pm'], rc: ['jp', 'pm'], hm: ['cd'], mv: ['pm'], sr: ['al', 'pm'], tn: [], if: [] };
+const STORE = 'pratyca_vitta_equipe_v1';
+function loadStore() {
+  try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); if (d && d.links) return { links: d.links, pros: d.pros || [], colors: d.colors || {} }; } } catch (e) {}
+  return null;
+}
+function loadColors() { try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); return (d && d.colors) || {}; } } catch (e) {} return {}; }
+function saveColor(id, color) {
+  let d = null;
+  try { const raw = window.localStorage.getItem(STORE); if (raw) d = JSON.parse(raw); } catch (e) {}
+  if (!d || !d.links) d = { links: LINKS0, pros: [] };
+  d.colors = Object.assign({}, d.colors || {}, { [id]: color });
+  saveStore(d);
+}
+const withColors = (list) => { const c = loadColors(); return list.map((p) => c[p.id] ? Object.assign({}, p, { color: c[p.id] }) : p); };
+const PALETTE = [['#1F5BFF', 'Azul royal'], ['#813F87', 'Roxo'], ['#D6336C', 'Rosa'], ['#E8590C', 'Laranja'], ['#0B7285', 'Petróleo'], ['#4C3FD1', 'Índigo'], ['#1C7ED6', 'Azul-céu'], ['#A61E4D', 'Vinho'], ['#8D5B3A', 'Marrom'], ['#3E4148', 'Grafite']];
+function saveStore(d) { try { window.localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+
+const CEPS = {
+  '01310100': { rua: 'Avenida Paulista', bairro: 'Bela Vista', cidade: 'São Paulo', uf: 'SP' },
+  '04538133': { rua: 'Avenida Brigadeiro Faria Lima', bairro: 'Itaim Bibi', cidade: 'São Paulo', uf: 'SP' },
+  '01001000': { rua: 'Praça da Sé', bairro: 'Sé', cidade: 'São Paulo', uf: 'SP' },
+  '20040002': { rua: 'Rua da Assembleia', bairro: 'Centro', cidade: 'Rio de Janeiro', uf: 'RJ' },
+  '30130010': { rua: 'Praça Sete de Setembro', bairro: 'Centro', cidade: 'Belo Horizonte', uf: 'MG' }
+};
+const REGION = [['São Paulo', 'SP'], ['São Paulo', 'SP'], ['Rio de Janeiro', 'RJ'], ['Belo Horizonte', 'MG'], ['Salvador', 'BA'], ['Recife', 'PE'], ['Fortaleza', 'CE'], ['Brasília', 'DF'], ['Curitiba', 'PR'], ['Porto Alegre', 'RS']];
+const KEYS = ['nome','nasc','rg','cpf','rnome','rpar','rcpf','email','cep','rua','num','comp','bairro','cidade','uf'];
+const SHORT = (sp) => ({ 'Psicologia': 'Psico', 'Fonoaudiologia': 'Fono', 'Terapia ocupacional': 'TO', 'Psiquiatria': 'Psiq' }[sp] || sp);
+function installA11y() {
+  if (window.__pratycaA11y) return;
+  window.__pratycaA11y = true;
+  const FOC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const topDialog = () => { const d = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); return d.length ? d[d.length - 1] : null; };
+  let opener = null, current = null;
+  const sync = () => {
+    const d = topDialog();
+    if (d && d !== current) {
+      if (!current) opener = document.activeElement;
+      current = d;
+      if (!d.contains(document.activeElement)) { const f = d.querySelector('input:not([type="hidden"]),select,textarea') || d.querySelector(FOC); if (f) setTimeout(() => f.focus(), 0); }
+    } else if (!d && current) {
+      current = null;
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => {
+    const d = topDialog();
+    if (!d) return;
+    if (e.key === 'Escape') {
+      const b = d.querySelector('button[aria-label="Fechar"]') || Array.from(d.querySelectorAll('button')).find((x) => /^(Cancelar|Fechar)$/.test(x.textContent.trim()));
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'Tab') {
+      const els = Array.from(d.querySelectorAll(FOC)).filter((x) => x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+class Component extends DCLogic {
+  componentDidMount() { installA11y(); }
+  setPhone(i, patch) {
+    const phones = (this.state.phones || [{ value: '', kind: 'WhatsApp' }]).map((p, j) => j === i ? Object.assign({}, p, patch) : p);
+    this.setState({ phones, errs: null });
+  }
+  flash(msg, extra) {
+    this.setState(Object.assign({ toast: msg }, extra || {}));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._cep); }
+  renderVals() {
+    const st = this.state || {};
+    const cur = st.f || 'Todas';
+    const f = st.f || {};
+    const phones = st.phones || [{ value: '', kind: 'WhatsApp' }];
+    let age = null;
+    if (f.nasc) {
+      const b = new Date(f.nasc + 'T12:00:00'), t = new Date();
+      if (!isNaN(b)) { age = t.getFullYear() - b.getFullYear(); const md = (t.getMonth() - b.getMonth()) || (t.getDate() - b.getDate()); if (md < 0) age--; if (age < 0) age = 0; }
+    }
+    const minor = age !== null && age < 18;
+    const needG = age === null || minor;
+    const store = loadStore() || { links: LINKS0, pros: [] };
+    const links = store.links;
+    const byId = Object.fromEntries(PROS0.concat(store.pros || []).map((p) => [p.id, p]));
+    const labels = ['Todas', 'Psicologia', 'Fonoaudiologia', 'Terapia ocupacional', 'Psiquiatria'];
+    return {
+      showNew: !!st.showNew,
+      openNew: () => this.setState({ showNew: true, errs: null }),
+      closeNew: () => this.setState({ showNew: false, errs: null }),
+      f: f,
+      setCep: (e) => {
+        const dig = String(e.target.value || '').replace(/\D/g, '').slice(0, 8);
+        const masked = dig.length > 5 ? dig.slice(0, 5) + '-' + dig.slice(5) : dig;
+        const f0 = Object.assign({}, this.state.f || {}, { cep: masked });
+        clearTimeout(this._cep);
+        if (dig.length < 8) { this.setState({ f: f0, cepState: '', errs: null }); return; }
+        this.setState({ f: f0, cepState: 'loading', errs: null });
+        this._cep = setTimeout(() => {
+          const hit = CEPS[dig];
+          const reg = REGION[Number(dig[0])] || REGION[0];
+          const addr = hit || { rua: '', bairro: '', cidade: reg[0], uf: reg[1] };
+          this.setState({ f: Object.assign({}, this.state.f || {}, addr), cepState: hit ? 'ok' : 'partial' });
+        }, 700);
+      },
+      cepMsg: st.cepState === 'loading' ? 'Buscando endereço…' : st.cepState === 'ok' ? 'Endereço encontrado. Confira e informe o número.' : st.cepState === 'partial' ? 'Cidade e UF preenchidas. Complete rua e bairro.' : '',
+      cepMsgStyle: 'flex: 1 1 100%; margin-top: -6px; font-size: 12px; color: ' + (st.cepState === 'ok' ? '#1E6B2A' : st.cepState === 'partial' ? '#8A4B00' : '#5F636B'),
+      set: Object.fromEntries(KEYS.map((k) => [k, (e) => this.setState({ f: Object.assign({}, this.state.f || {}, { [k]: e.target.value }), errs: null })])),
+      ageText: age === null ? 'Informe a data de nascimento: o responsável é obrigatório para menores de 18 anos.' : (minor ? age + (age === 1 ? ' ano' : ' anos') + ': menor de idade, responsável obrigatório.' : age + ' anos: maior de idade, sem responsável.'),
+      ageStyle: 'padding: 10px 14px; border-radius: 12px; font-size: 13px; ' + (age === null ? 'background: #F7F8FA; color: #5F636B' : minor ? 'background: #EEF3FF; color: #1F4FE0' : 'background: #EEF8EE; color: #1E6B2A'),
+      needGuardian: needG,
+      phoneLabel: needG ? 'Telefones de contato do responsável *' : 'Telefones de contato *',
+      phones: phones.map((p, i) => ({
+        value: p.value, kind: p.kind, aria: 'Telefone ' + (i + 1), canRemove: phones.length > 1,
+        set: (e) => this.setPhone(i, { value: e.target.value }),
+        setKind: (e) => this.setPhone(i, { kind: e.target.value }),
+        remove: () => this.setState({ phones: phones.filter((_, j) => j !== i) })
+      })),
+      addPhone: () => this.setState({ phones: phones.concat([{ value: '', kind: 'Celular' }]) }),
+      hasErrors: !!(st.errs && st.errs.length),
+      errors: (st.errs || []).map((text) => ({ text })),
+      saveNew: () => {
+        const errs = [];
+        if (!(f.nome || '').trim()) errs.push('Nome completo do paciente');
+        if (!f.nasc) errs.push('Data de nascimento');
+        if (needG) {
+          if (!(f.rnome || '').trim()) errs.push('Nome do responsável');
+          if (!f.rpar) errs.push('Grau de parentesco');
+          if (!(f.rcpf || '').trim()) errs.push('CPF do responsável');
+        }
+        if (!phones.some((p) => (p.value || '').trim())) errs.push('Ao menos um telefone de contato');
+        if (errs.length) { this.setState({ errs }); return; }
+        const tag = needG ? 'resp.: ' + f.rnome.trim() + ' (' + f.rpar.toLowerCase() + ')' : 'maior de idade';
+        this.flash('Paciente cadastrado', { showNew: false, errs: null, f: {}, phones: null, added: (st.added || []).concat([{ name: f.nome.trim() + ' · ' + tag }]) });
+      },
+      rows: PATS.map((p, i) => {
+        const ids = links[p.id] || [];
+        const st2 = p.status;
+        return {
+          ini: p.ini, name: p.name, info: p.info, next: p.next, plan: p.plan, status: st2,
+          bg: ['#1F5BFF', '#0E0E10', '#163BB0', '#3E4148', '#813F87'][i % 5],
+          resp: p.resp || '—', respColor: p.resp ? '#3E4148' : '#5F636B',
+          pros: ids.filter((x) => byId[x]).map((x) => ({ label: byId[x].name.replace('Dra. ', '') + ' · ' + SHORT(byId[x].spec), spec: byId[x].spec })),
+          none: !ids.filter((x) => byId[x]).length,
+          stBg: st2 === 'Em atendimento' ? '#0E0E10' : st2 === 'Ativo' ? '#E6EDFF' : st2.indexOf('falta') >= 0 ? '#FDECEC' : st2 === 'Novo' ? '#F3EAF4' : '#F4F5F7',
+          stFg: st2 === 'Em atendimento' ? '#FFFFFF' : st2 === 'Ativo' ? '#1F4FE0' : st2.indexOf('falta') >= 0 ? '#B42318' : st2 === 'Novo' ? '#6A2F70' : '#3E4148'
+        };
+      }),
+      added: st.added || [],
+      toast: st.toast || '',
+      filters: labels.map((label) => ({
+        label,
+        pick: () => this.setState({ f: label }),
+        style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (label === cur ? '#0E0E10' : '#E3E5EA') + '; background: ' + (label === cur ? '#0E0E10' : '#FFFFFF') + '; color: ' + (label === cur ? '#FFFFFF' : '#3E4148')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

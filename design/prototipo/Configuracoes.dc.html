@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Configurações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+input:focus,select:focus{outline:2px solid #1F5BFF;outline-offset:1px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="config" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; color: #5F636B">Clínica Vitta Equilibrium</span>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Configurações</h1>
+    </header>
+
+    <div role="tablist" aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA; align-self: flex-start">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{isClinica}}" hint-placeholder-val="{{ false }}">
+      <section style="background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; max-width: 880px">
+        <label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome da clínica<input value="Clínica Vitta Equilibrium" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+        <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">CNPJ<input placeholder="00.000.000/0000-00" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+        <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Telefone / WhatsApp<input placeholder="(11) 0000-0000" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+        <label style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Endereço<input placeholder="Rua, número, bairro, cidade" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+        <div aria-label="Horário de funcionamento" style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; border: 1px solid #E3E5EA">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #0E0E10">Horário de funcionamento</span><span style="font-size: 12px; font-weight: 400; color: #5F636B">Regra da agenda: dias fechados ficam bloqueados e o sistema só sugere datas e horários dentro deste horário.</span></span>
+            <span style="padding: 6px 12px; border-radius: 999px; background: #E6EDFF; color: #1F4FE0; font-size: 12px; font-weight: 600">{{hoursSummary}}</span>
+          </div>
+          <sc-for list="{{hoursRows}}" as="r" hint-placeholder-count="7">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: {{r.bg}}">
+              <span style="flex: 0 0 90px; font-size: 13px; font-weight: 600; color: #0E0E10">{{r.day}}</span>
+              <button type="button" role="switch" aria-checked="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.toggle}}" style="{{r.swStyle}}"><span style="{{r.knob}}"></span></button>
+              <span style="flex: 0 0 64px; font-size: 12px; font-weight: 600; color: {{r.stColor}}">{{r.stLabel}}</span>
+              <sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}">
+                <select aria-label="{{r.fromAria}}" value="{{r.from}}" onChange="{{r.setFrom}}" style="flex: 0 0 100px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><sc-for list="{{hourOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+                <span style="font-size: 12px; color: #5F636B">às</span>
+                <select aria-label="{{r.toAria}}" value="{{r.to}}" onChange="{{r.setTo}}" style="flex: 0 0 100px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><sc-for list="{{hourOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+              </sc-if>
+              <sc-if value="{{r.closed}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5F636B">Sem atendimento · não aparece como opção na agenda</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div aria-label="Senha de acesso" style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; border: 1px solid #E3E5EA">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #0E0E10">Senha de acesso</span><span style="font-size: 12px; font-weight: 400; color: #5F636B">Troca a senha de quem está conectado: {{pwUser}}.</span></span>
+            <button type="button" onClick="{{pwToggle}}" aria-pressed="{{pwShowOn}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{pwShowLabel}}</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Senha atual<input type="{{pwType}}" autocomplete="current-password" value="{{pwCur}}" onChange="{{pwSetCur}}" style="min-height: 44px; box-sizing: border-box; width: 100%; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nova senha<input type="{{pwType}}" autocomplete="new-password" value="{{pwNew}}" onChange="{{pwSetNew}}" style="min-height: 44px; box-sizing: border-box; width: 100%; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Confirmar nova senha<input type="{{pwType}}" autocomplete="new-password" value="{{pwRep}}" onChange="{{pwSetRep}}" style="min-height: 44px; box-sizing: border-box; width: 100%; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="flex: 0 0 160px; height: 6px; border-radius: 999px; background: #EEF0F3; overflow: hidden"><span style="{{pwBar}}"></span></span>
+            <span style="font-size: 12px; font-weight: 600; color: {{pwStrColor}}">{{pwStrength}}</span>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px">
+            <sc-for list="{{pwRules}}" as="r" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{r.color}}"><span style="{{r.dot}}"></span>{{r.label}}</li></sc-for>
+          </ul>
+          <sc-if value="{{pwHasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; font-weight: 600; color: #B42318">{{pwErr}}</span></sc-if>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <button type="button" onClick="{{pwSave}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Trocar senha</button>
+            <span style="font-size: 12px; color: #5F636B">Após a troca, outros dispositivos conectados precisarão entrar de novo.</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 100%; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; background: #F7F8FA">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 16px; background: #E6EDFF; color: #1F4FE0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center">Logo</div>
+          <span style="font-size: 13px; color: #3E4148; line-height: 1.5">O logo aparece no cabeçalho dos documentos clínicos (laudos, atestados, relatórios).</span>
+        </div>
+        <button type="button" onClick="{{save}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Salvar alterações</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isPros}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <section style="flex: 3 1 460px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Profissionais</h2>
+          <a href="Equipe.dc.html" style="display: block; margin-bottom: 8px; padding: 12px 14px; border-radius: 14px; background: #F5F8FF; font-size: 13px; font-weight: 600; text-decoration: none">Cadastro completo dos profissionais e carteira de pacientes ficam em Equipe ›</a>
+          <sc-for list="{{pros}}" as="p" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F7F8FA">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: {{p.color}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{p.ini}}</span>
+              <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">{{p.name}}</b><span style="font-size: 12px; color: #5F636B">{{p.spec}} · {{p.council}}</span></span>
+              <span style="font-size: 13px; color: #3E4148; white-space: nowrap">Repasse {{p.pct}}</span>
+            </div>
+            <sc-if value="{{p.hasSw}}" hint-placeholder-val="{{ true }}">
+              <div role="radiogroup" aria-label="{{p.swLabel}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 14px 6px 64px">
+                <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; margin-right: 4px">COR NA AGENDA</span>
+                <sc-for list="{{p.swatches}}" as="sw" hint-placeholder-count="10">
+                  <button type="button" role="radio" aria-checked="{{sw.on}}" aria-label="{{sw.name}}" title="{{sw.name}}" onClick="{{sw.pick}}" style="{{sw.style}}"></button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-for>
+        </section>
+        <section aria-label="Adicionar profissional" style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Adicionar profissional</h2>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome<input value="{{draftName}}" onChange="{{setName}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Especialidade
+            <select onChange="{{setSpec}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+              <option>Psicologia</option><option>Fonoaudiologia</option><option>Terapia ocupacional</option><option>Psiquiatria</option>
+            </select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Registro (CRP, CRFa, CREFITO, CRM)<input placeholder="CRP 06/000000" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Repasse ao profissional (%)<input type="number" value="50" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+          <button type="button" onClick="{{addPro}}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Adicionar</button>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSalas}}" hint-placeholder-val="{{ false }}">
+      <section style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 880px">
+        <sc-for list="{{rooms}}" as="r" hint-placeholder-count="4">
+          <div style="flex: 1 1 180px; padding: 16px; border-radius: 18px; background: #F7F8FA; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">{{r.name}}</b><span style="font-size: 12px; color: #5F636B">{{r.desc}}</span></div>
+        </sc-for>
+        <button type="button" onClick="{{addRoom}}" style="flex: 1 1 180px; min-height: 76px; border: 2px dashed #C9CBD1; border-radius: 18px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #3E4148; cursor: pointer">+ Nova sala</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isModelos}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <section aria-label="Formulários de prontuário" style="flex: 1 1 260px; max-width: 320px; background: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Formulários de prontuário</h2>
+          <span style="font-size: 12px; color: #5F636B; margin-bottom: 6px; line-height: 1.5">Cada formulário pertence a uma especialidade. O padrão abre primeiro no prontuário; os outros ficam como opção para o profissional.</span>
+          <button type="button" onClick="{{fOpenNew}}" style="min-height: 44px; border: 1px dashed #A9C4FF; border-radius: 14px; background: #F5F8FF; color: #1F4FE0; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">+ Novo formulário</button>
+          <sc-for list="{{fGroups}}" as="g" hint-placeholder-count="4">
+            <span style="margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5F636B">{{g.spec}} · {{g.n}}</span>
+            <sc-for list="{{g.forms}}" as="m" hint-placeholder-count="1">
+              <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}"><span style="font-size: 14px; font-weight: 600">{{m.name}}</span><span style="{{m.subStyle}}">{{m.sub}}</span></button>
+            </sc-for>
+          </sc-for>
+        </section>
+        <section aria-label="Editar formulário" style="flex: 3 1 400px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+            <label style="flex: 2 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome do formulário
+              <input value="{{fName}}" onChange="{{fSetName}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10; font-size: 15px; font-weight: 600">
+            </label>
+            <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Especialidade
+              <sc-if value="{{fCustom}}" hint-placeholder-val="{{ false }}"><select value="{{fSpec}}" onChange="{{fSetSpec}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="Psicologia">Psicologia</option><option value="Fonoaudiologia">Fonoaudiologia</option><option value="Terapia ocupacional">Terapia ocupacional</option><option value="Psiquiatria">Psiquiatria</option></select></sc-if><sc-if value="{{fBuiltin}}" hint-placeholder-val="{{ true }}"><span style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10; display: flex; align-items: center; background: #F7F8FA">{{fSpec}}</span></sc-if>
+            </label>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+            <span style="{{fBadgeStyle}}">{{fBadge}}</span>
+            <span style="flex: 1 1 auto; font-size: 12px; color: #5F636B">{{fInfo}}</span>
+            <sc-if value="{{fCanDefault}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{fMakeDefault}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Tornar padrão</button></sc-if>
+            <button type="button" onClick="{{fDuplicate}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Duplicar</button>
+            <sc-if value="{{fBuiltin}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{fReset}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Restaurar campos</button></sc-if>
+            <sc-if value="{{fCustom}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{fDelete}}" style="{{fDelStyle}}">{{fDelLabel}}</button></sc-if>
+          </div>
+          <sc-if value="{{fEmpty}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px; border-radius: 14px; background: #F7F8FA; font-size: 13px; color: #5F636B">Formulário sem campos. Adicione o primeiro campo abaixo.</div>
+          </sc-if>
+          <sc-for list="{{mFields}}" as="f" hint-placeholder-count="5">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #F7F8FA">
+              <span style="width: 24px; font-size: 12px; font-weight: 700; color: #5F636B">{{f.n}}</span>
+              <input aria-label="{{f.aria}}" value="{{f.label}}" onChange="{{f.setLabel}}" style="flex: 1 1 240px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+              <select aria-label="Tipo do campo" value="{{f.type}}" onChange="{{f.setType}}" style="flex: 0 0 160px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="longo">Texto longo</option><option value="curto">Texto curto</option><option value="escala">Escala 0 a 10</option><option value="simnao">Sim ou não</option><option value="opcoes">Lista de opções</option><option value="data">Data</option></select>
+              <button type="button" onClick="{{f.up}}" aria-label="Mover para cima" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+              <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeAria}}" title="{{f.removeAria}}" style="{{f.rmStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <sc-if value="{{f.isOpcoes}}" hint-placeholder-val="{{ false }}">
+                <input aria-label="{{f.optsAria}}" placeholder="Opções separadas por vírgula (ex.: Leve, Moderado, Intenso)" value="{{f.opts}}" onChange="{{f.setOpts}}" style="flex: 1 1 100%; margin-left: 32px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; border: 1px dashed #A9C4FF">
+            <input aria-label="Nome do novo campo" placeholder="Novo campo (ex.: Comportamento na sessão)" value="{{mNewLabel}}" onChange="{{mSetNewLabel}}" style="flex: 1 1 240px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+            <select aria-label="Tipo do novo campo" value="{{mNewType}}" onChange="{{mSetNewType}}" style="flex: 0 0 160px; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="longo">Texto longo</option><option value="curto">Texto curto</option><option value="escala">Escala 0 a 10</option><option value="simnao">Sim ou não</option><option value="opcoes">Lista de opções</option><option value="data">Data</option></select>
+            <button type="button" onClick="{{mAdd}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Adicionar campo</button>
+            <sc-if value="{{newIsOpcoes}}" hint-placeholder-val="{{ false }}">
+              <input aria-label="Opções do novo campo" placeholder="Opções separadas por vírgula" value="{{mNewOpts}}" onChange="{{mSetNewOpts}}" style="flex: 1 1 100%; min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+            </sc-if>
+          </div>
+          <span style="font-size: 12px; color: #5F636B">As alterações valem para as próximas evoluções. Prontuários já assinados não mudam.</span>
+        </section>
+      </div>
+      <sc-if value="{{fNewOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="position: fixed; inset: 0; background: rgba(14, 14, 16, 0.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50">
+          <div role="dialog" aria-modal="true" aria-label="Novo formulário" style="width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 700">Novo formulário de prontuário</h2>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome
+              <input value="{{nfName}}" onChange="{{nfSetName}}" placeholder="Ex.: Anamnese infantil, Avaliação inicial" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Especialidade
+              <select value="{{nfSpec}}" onChange="{{nfSetSpec}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><option value="Psicologia">Psicologia</option><option value="Fonoaudiologia">Fonoaudiologia</option><option value="Terapia ocupacional">Terapia ocupacional</option><option value="Psiquiatria">Psiquiatria</option></select>
+            </label>
+            <div role="radiogroup" aria-label="Começar com" style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #3E4148">Começar com</span>
+              <sc-for list="{{nfStarts}}" as="o" hint-placeholder-count="2">
+                <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}"><span style="font-size: 13px; font-weight: 600">{{o.label}}</span><span style="font-size: 12px; color: #5F636B">{{o.sub}}</span></button>
+              </sc-for>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px">
+              <button type="button" onClick="{{nfCancel}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Cancelar</button>
+              <button type="button" onClick="{{nfCreate}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Criar formulário</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{isEquipe}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <section aria-label="Usuários" style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Equipe e acessos</h2><span style="font-size: 12px; color: #5F636B">{{usersLine}}</span></span>
+            <button type="button" onClick="{{uOpenNew}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">+ Novo usuário</button>
+          </div>
+          <sc-for list="{{users}}" as="m" hint-placeholder-count="6">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F7F8FA">
+              <span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: {{m.avBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">{{m.ini}}<span title="{{m.onTitle}}" style="{{m.onDot}}"></span></span>
+              <span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-size: 14px">{{m.name}}<span style="font-weight: 600; color: #1F4FE0">{{m.you}}</span></b><span style="font-size: 12px; color: #5F636B; overflow: hidden; text-overflow: ellipsis">{{m.email}} · {{m.onLabel}}</span></span>
+              <span style="padding: 6px 12px; border-radius: 999px; background: {{m.bg}}; color: {{m.fg}}; font-size: 12px; font-weight: 600; white-space: nowrap">{{m.role}}</span>
+              <button type="button" onClick="{{m.edit}}" aria-label="{{m.editAria}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Editar</button>
+              <span style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px; padding-left: 52px">
+                <sc-for list="{{m.menus}}" as="mn" hint-placeholder-count="4"><span style="padding: 2px 8px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E3E5EA; font-size: 11px; color: #3E4148">{{mn.l}}</span></sc-for>
+              </span>
+            </div>
+          </sc-for>
+        </section>
+        <section aria-label="Regras de acesso" style="flex: 2 1 300px; min-width: 0; background: #0E0E10; color: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Menus de cada tipo de usuário</h2>
+          <span style="font-size: 13px; line-height: 1.55; color: #E3E5EA"><b style="color: #FFFFFF">Administrador:</b> todos os menus.</span>
+          <span style="font-size: 13px; line-height: 1.55; color: #E3E5EA"><b style="color: #FFFFFF">Recepção:</b> todos os menus, menos Financeiro.</span>
+          <span style="font-size: 13px; line-height: 1.55; color: #E3E5EA"><b style="color: #FFFFFF">Profissional:</b> Agenda, Prontuário e Documentos, só com os próprios pacientes e sessões.</span>
+          <span style="font-size: 13px; line-height: 1.55; color: #E3E5EA">A Visão geral abre para todos e mostra só os dados que cada perfil pode ver. O padrão do tipo pode ser ajustado por usuário em Editar.</span>
+          <div style="margin-top: 4px; padding: 12px 14px; border-radius: 14px; background: #1A1B20; font-size: 12px; line-height: 1.55; color: #C9CBD1"><b style="color: #FFFFFF">Acesso simultâneo:</b> cada pessoa entra com o próprio e-mail e senha, e todos podem ficar conectados ao mesmo tempo, em computadores ou abas diferentes.</div>
+        </section>
+      </div>
+      <sc-if value="{{uOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="position: fixed; inset: 0; background: rgba(14, 14, 16, 0.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50">
+          <div role="dialog" aria-modal="true" aria-label="{{uTitle}}" style="width: 100%; max-width: 560px; max-height: calc(100vh - 40px); overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{uTitle}}</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome<input value="{{uName}}" onChange="{{uSetName}}" style="min-height: 44px; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+              <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">E-mail de acesso<input type="email" value="{{uEmail}}" onChange="{{uSetEmail}}" style="min-height: 44px; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            </div>
+            <div role="radiogroup" aria-label="Tipo de usuário" style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #3E4148">Tipo de usuário</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{uRoles}}" as="r" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for></div>
+            </div>
+            <sc-if value="{{uIsPro}}" hint-placeholder-val="{{ false }}">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Profissional vinculado (define a agenda e os pacientes que vê)<select value="{{uProId}}" onChange="{{uSetPro}}" style="min-height: 44px; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"><sc-for list="{{uProOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label>
+            </sc-if>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">{{uPwLabel}}<input type="password" autocomplete="new-password" value="{{uPw}}" onChange="{{uSetPw}}" placeholder="{{uPwPh}}" style="min-height: 44px; box-sizing: border-box; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF; color: #0E0E10"></label>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #F7F8FA">
+              <span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: #3E4148">Menus permitidos<button type="button" onClick="{{uResetMenus}}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: #1F4FE0; cursor: pointer">Restaurar padrão do tipo</button></span>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{uMenus}}" as="mn" hint-placeholder-count="9"><button type="button" role="checkbox" aria-checked="{{mn.on}}" aria-disabled="{{mn.lockedA}}" onClick="{{mn.toggle}}" style="{{mn.style}}"><span style="{{mn.box}}"></span>{{mn.l}}</button></sc-for></div>
+              <span style="font-size: 11px; color: #5F636B">{{uMenusNote}}</span>
+            </div>
+            <sc-if value="{{uHasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; font-weight: 600; color: #B42318">{{uErr}}</span></sc-if>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
+              <sc-if value="{{uCanRemove}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{uRemove}}" style="{{uRemStyle}}">{{uRemLabel}}</button></sc-if>
+              <span style="flex: 1 1 auto"></span>
+              <button type="button" onClick="{{uCancel}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Cancelar</button>
+              <button type="button" onClick="{{uSave}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{uSaveLabel}}</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+const PROS0 = [
+  { id: 'pm', ini: 'PM', name: 'Paulo Mendes', spec: 'Psicologia', council: 'CRP 06/123456', phone: '(11) 98811-2030', email: 'paulo@vittaequilibrium.com.br', pct: '50%', color: '#1F5BFF' },
+  { id: 'al', ini: 'AL', name: 'Ana Lima', spec: 'Fonoaudiologia', council: 'CRFa 2-12345', phone: '(11) 98722-4410', email: 'ana@vittaequilibrium.com.br', pct: '50%', color: '#813F87' },
+  { id: 'cd', ini: 'CD', name: 'Carla Dias', spec: 'Terapia ocupacional', council: 'CREFITO 3/12345-TO', phone: '(11) 98633-7788', email: 'carla@vittaequilibrium.com.br', pct: '45%', color: '#0B7285' },
+  { id: 'jp', ini: 'JP', name: 'Dra. Júlia Prado', spec: 'Psiquiatria', council: 'CRM-SP 123456', phone: '(11) 98544-9021', email: 'julia@vittaequilibrium.com.br', pct: '60%', color: '#163BB0' }
+];
+const PATS = [
+  { id: 'la', ini: 'LA', name: 'Lucas Andrade', info: '8 anos', resp: 'Renata Andrade (mãe)', next: 'Hoje, 08:00', plan: 'Unimed', status: 'Em atendimento' },
+  { id: 'bs', ini: 'BS', name: 'Beatriz Souza', info: '29 anos', resp: '', next: 'Hoje, 09:00', plan: 'Particular', status: 'Ativo' },
+  { id: 'rc', ini: 'RC', name: 'Rafael Costa', info: '41 anos', resp: '', next: 'Hoje, 10:00', plan: 'Bradesco Saúde', status: 'Ativo' },
+  { id: 'hm', ini: 'HM', name: 'Helena Martins', info: '5 anos', resp: 'Diego Martins (pai)', next: 'Hoje, 10:30', plan: 'SulAmérica', status: 'Aguardando' },
+  { id: 'mv', ini: 'MV', name: 'Marcos Vieira', info: '34 anos', resp: '', next: '17/12, 11:00', plan: 'Particular', status: '2 faltas no mês' },
+  { id: 'sr', ini: 'SR', name: 'Sofia Ramos', info: '11 anos', resp: 'Paula Ramos (mãe)', next: 'Hoje, 10:00', plan: 'Amil', status: 'Ativo' },
+  { id: 'tn', ini: 'TN', name: 'Theo Nunes', info: '6 anos', resp: 'Carolina Nunes (mãe)', next: 'A agendar', plan: 'Particular', status: 'Novo' },
+  { id: 'if', ini: 'IF', name: 'Isabela Freitas', info: '9 anos', resp: 'Marcelo Freitas (pai)', next: 'A agendar', plan: 'Unimed', status: 'Novo' }
+];
+const LINKS0 = { la: ['al', 'cd'], bs: ['pm'], rc: ['jp', 'pm'], hm: ['cd'], mv: ['pm'], sr: ['al', 'pm'], tn: [], if: [] };
+const STORE = 'pratyca_vitta_equipe_v1';
+function loadStore() {
+  try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); if (d && d.links) return { links: d.links, pros: d.pros || [], colors: d.colors || {} }; } } catch (e) {}
+  return null;
+}
+function loadColors() { try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); return (d && d.colors) || {}; } } catch (e) {} return {}; }
+function saveColor(id, color) {
+  let d = null;
+  try { const raw = window.localStorage.getItem(STORE); if (raw) d = JSON.parse(raw); } catch (e) {}
+  if (!d || !d.links) d = { links: LINKS0, pros: [] };
+  d.colors = Object.assign({}, d.colors || {}, { [id]: color });
+  saveStore(d);
+}
+const withColors = (list) => { const c = loadColors(); return list.map((p) => c[p.id] ? Object.assign({}, p, { color: c[p.id] }) : p); };
+const PALETTE = [['#1F5BFF', 'Azul royal'], ['#813F87', 'Roxo'], ['#D6336C', 'Rosa'], ['#E8590C', 'Laranja'], ['#0B7285', 'Petróleo'], ['#4C3FD1', 'Índigo'], ['#1C7ED6', 'Azul-céu'], ['#A61E4D', 'Vinho'], ['#8D5B3A', 'Marrom'], ['#3E4148', 'Grafite']];
+function saveStore(d) { try { window.localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+
+const USERS_KEY = 'pratyca_vitta_users_v1';
+const SESS_KEY = 'pratyca_vitta_sessao_v1';
+const ONLINE_KEY = 'pratyca_vitta_online_v1';
+const MENUS = [['inicio', 'Visão geral'], ['agenda', 'Agenda'], ['pacientes', 'Pacientes'], ['prontuario', 'Prontuário'], ['documentos', 'Documentos'], ['equipe', 'Equipe'], ['financeiro', 'Financeiro'], ['agente', 'Agente IA'], ['config', 'Configurações']];
+const ALL_MENUS = MENUS.map((m) => m[0]);
+const ROLES = {
+  admin: { label: 'Administrador', menus: ALL_MENUS.slice() },
+  recepcao: { label: 'Recepção', menus: ALL_MENUS.filter((m) => m !== 'financeiro') },
+  profissional: { label: 'Profissional', menus: ['inicio', 'agenda', 'prontuario', 'documentos'] }
+};
+const pwHash = (s) => { let h = 5381; const t = 'pratyca:' + String(s || ''); for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const DEMO_PW = 'Vitta@2026';
+const USERS0 = [
+  ['u-mr', 'Dra. Marina Rocha', 'marina@vittaequilibrium.com.br', 'admin', ''],
+  ['u-rc', 'Juliana Alves', 'recepcao@vittaequilibrium.com.br', 'recepcao', ''],
+  ['u-pm', 'Paulo Mendes', 'paulo@vittaequilibrium.com.br', 'profissional', 'pm'],
+  ['u-al', 'Ana Lima', 'ana@vittaequilibrium.com.br', 'profissional', 'al'],
+  ['u-cd', 'Carla Dias', 'carla@vittaequilibrium.com.br', 'profissional', 'cd'],
+  ['u-jp', 'Dra. Júlia Prado', 'julia@vittaequilibrium.com.br', 'profissional', 'jp']
+].map(([id, name, email, role, proId]) => ({ id, name, email, role, proId, menus: ROLES[role].menus.slice(), pw: pwHash(DEMO_PW) }));
+function loadUsers() { try { const r = window.localStorage.getItem(USERS_KEY); if (r) { const d = JSON.parse(r); if (Array.isArray(d) && d.length) return d; } } catch (e) {} return USERS0.map((u) => Object.assign({}, u, { menus: u.menus.slice() })); }
+function saveUsers(list) { try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {} }
+function loadOnline() { try { const r = window.localStorage.getItem(ONLINE_KEY); if (r) return JSON.parse(r) || {}; } catch (e) {} return { 'u-mr': '08:02', 'u-rc': '07:55', 'u-al': '07:58', 'u-pm': '08:40' }; }
+function saveOnline(o) { try { window.localStorage.setItem(ONLINE_KEY, JSON.stringify(o)); } catch (e) {} }
+function sessionId() { try { return window.sessionStorage.getItem(SESS_KEY) || ''; } catch (e) { return ''; } }
+function currentUser() { const list = loadUsers(); return list.find((u) => u.id === sessionId()) || list.find((u) => u.role === 'admin') || list[0]; }
+function signIn(u) { try { window.sessionStorage.setItem(SESS_KEY, u.id); } catch (e) {} const o = loadOnline(); const d = new Date(); o[u.id] = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); saveOnline(o); }
+function signOut() { const id = sessionId(); try { window.sessionStorage.removeItem(SESS_KEY); } catch (e) {} if (id) { const o = loadOnline(); delete o[id]; saveOnline(o); } }
+const can = (u, menu) => menu === 'inicio' || !!(u && (u.menus || []).includes(menu));
+const CLINIC_KEY = 'pratyca_vitta_clinica_v1';
+const WEEK = [[1, 'Segunda', 'Seg'], [2, 'Terça', 'Ter'], [3, 'Quarta', 'Qua'], [4, 'Quinta', 'Qui'], [5, 'Sexta', 'Sex'], [6, 'Sábado', 'Sáb'], [0, 'Domingo', 'Dom']];
+const H0 = 8;
+function hoursDefault() { const h = {}; WEEK.forEach(([w]) => { h[w] = { open: w >= 1 && w <= 5, from: 8, to: 18 }; }); h[6].to = 12; return h; }
+function loadHours() {
+  const h = hoursDefault();
+  try { const r = window.localStorage.getItem(CLINIC_KEY); if (r) { const d = JSON.parse(r); if (d && d.hours) WEEK.forEach(([w]) => { const x = d.hours[w]; if (x && typeof x.from === 'number' && typeof x.to === 'number') h[w] = { open: !!x.open, from: x.from, to: x.to }; }); } } catch (e) {}
+  return h;
+}
+function saveHours(h) { let d = {}; try { const r = window.localStorage.getItem(CLINIC_KEY); if (r) d = JSON.parse(r) || {}; } catch (e) {} d.hours = h; try { window.localStorage.setItem(CLINIC_KEY, JSON.stringify(d)); } catch (e) {} }
+const hl = (s) => String(H0 + s).padStart(2, '0') + ':00';
+const hh = (n) => String(n).padStart(2, '0') + 'h';
+const isOpenSlot = (hrs, w, s) => !!hrs[w].open && H0 + s >= hrs[w].from && H0 + s + 1 <= hrs[w].to;
+function slotRange(hrs) {
+  const open = WEEK.map(([w]) => hrs[w]).filter((x) => x.open && x.to > x.from);
+  const lo = open.length ? Math.min(8, ...open.map((x) => x.from)) : 8;
+  const hi = open.length ? Math.max(18, ...open.map((x) => x.to)) : 18;
+  return Array.from({ length: hi - lo }, (_, i) => lo - H0 + i);
+}
+function hoursText(hrs) {
+  const parts = []; let run = null;
+  WEEK.forEach(([w, , ab]) => {
+    const x = hrs[w]; const key = x.open ? x.from + '-' + x.to : '';
+    if (run && run.key === key) { run.last = ab; return; }
+    run = { key, first: ab, last: ab, x }; parts.push(run);
+  });
+  const open = parts.filter((p) => p.key);
+  if (!open.length) return 'Clínica fechada todos os dias';
+  return open.map((p) => (p.first === p.last ? p.first : p.first + ' a ' + p.last) + ' · ' + hh(p.x.from) + ' às ' + hh(p.x.to)).join(' · ');
+}
+const MODELS_KEY = 'pratyca_vitta_modelos_v1';
+const FORMS_KEY = 'pratyca_vitta_forms_v1';
+const SPECS = ['Psicologia', 'Fonoaudiologia', 'Terapia ocupacional', 'Psiquiatria'];
+const FTYPES = [['longo', 'Texto longo'], ['curto', 'Texto curto'], ['escala', 'Escala 0 a 10'], ['simnao', 'Sim ou não'], ['opcoes', 'Lista de opções'], ['data', 'Data']];
+const MODELS0 = {
+  'Psicologia': [['Demanda trazida na sessão', 'longo'], ['Humor percebido', 'escala'], ['Intervenções e técnicas utilizadas', 'longo'], ['Observações clínicas', 'longo'], ['Risco identificado', 'simnao'], ['Encaminhamentos e tarefas', 'curto']],
+  'Fonoaudiologia': [['Objetivos trabalhados', 'longo'], ['Atividades e estímulos', 'longo'], ['Desempenho (fala, linguagem, deglutição)', 'longo'], ['Taxa de acerto (%)', 'curto'], ['Orientações à família', 'longo']],
+  'Terapia ocupacional': [['Habilidades trabalhadas (AVDs, motricidade, sensorial)', 'longo'], ['Recursos e materiais', 'curto'], ['Regulação sensorial', 'escala'], ['Resposta do paciente', 'longo'], ['Orientações para casa', 'longo']],
+  'Psiquiatria': [['Exame do estado mental', 'longo'], ['Medicações em uso e ajustes', 'longo'], ['Efeitos adversos relatados', 'simnao'], ['Adesão ao tratamento', 'escala'], ['Conduta e retorno', 'longo']]
+};
+const FORM_IDS = { 'Psicologia': 'f-psi', 'Fonoaudiologia': 'f-fono', 'Terapia ocupacional': 'f-to', 'Psiquiatria': 'f-psiq' };
+const ANAM0 = [['Queixa principal', 'longo'], ['Histórico do desenvolvimento', 'longo'], ['Histórico de saúde e medicações', 'longo'], ['Rotina, escola e família', 'longo'], ['Já fez acompanhamento antes?', 'simnao'], ['Expectativas da família', 'longo']];
+const ANAM_IDS = { 'Psicologia': 'a-psi', 'Fonoaudiologia': 'a-fono', 'Terapia ocupacional': 'a-to', 'Psiquiatria': 'a-psiq' };
+const baseFields = (sp, id) => (id && id.indexOf('a-') === 0 ? ANAM0 : MODELS0[sp]).map(([label, type]) => ({ label, type }));
+const anamForms = () => SPECS.map((sp) => ({ id: ANAM_IDS[sp], name: 'Anamnese · ' + sp, spec: sp, builtin: true, padrao: false, fields: baseFields(sp, ANAM_IDS[sp]) }));
+function seedForms() {
+  let old = {};
+  try { const r = window.localStorage.getItem(MODELS_KEY); if (r) old = JSON.parse(r) || {}; } catch (e) {}
+  const evo = SPECS.map((sp) => ({ id: FORM_IDS[sp], name: 'Evolução · ' + sp, spec: sp, builtin: true, padrao: true, fields: Array.isArray(old[sp]) ? old[sp] : baseFields(sp) }));
+  const an = anamForms();
+  return SPECS.reduce((acc, sp, i) => acc.concat([evo[i], an[i]]), []);
+}
+function loadForms() {
+  try { const r = window.localStorage.getItem(FORMS_KEY); if (r) { const d = JSON.parse(r); if (Array.isArray(d) && d.length) { anamForms().forEach((a) => { if (!d.some((f) => f.id === a.id)) { const at = d.map((f) => f.spec).lastIndexOf(a.spec); d.splice(at + 1, 0, a); } }); return d; } } } catch (e) {}
+  return seedForms();
+}
+function saveForms(list) { try { window.localStorage.setItem(FORMS_KEY, JSON.stringify(list)); } catch (e) {} }
+const formsFor = (spec, list) => (list || loadForms()).filter((f) => f.spec === spec);
+const defaultForm = (spec, list) => { const l = formsFor(spec, list); return l.find((f) => f.padrao) || l[0] || null; };
+function loadModels() { const list = loadForms(); const m = {}; SPECS.forEach((sp) => { const d = defaultForm(sp, list); m[sp] = d ? d.fields : []; }); return m; }
+
+function installA11y() {
+  if (window.__pratycaA11y) return;
+  window.__pratycaA11y = true;
+  const FOC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const topDialog = () => { const d = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); return d.length ? d[d.length - 1] : null; };
+  let opener = null, current = null;
+  const sync = () => {
+    const d = topDialog();
+    if (d && d !== current) {
+      if (!current) opener = document.activeElement;
+      current = d;
+      if (!d.contains(document.activeElement)) { const f = d.querySelector('input:not([type="hidden"]),select,textarea') || d.querySelector(FOC); if (f) setTimeout(() => f.focus(), 0); }
+    } else if (!d && current) {
+      current = null;
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => {
+    const d = topDialog();
+    if (!d) return;
+    if (e.key === 'Escape') {
+      const b = d.querySelector('button[aria-label="Fechar"]') || Array.from(d.querySelectorAll('button')).find((x) => /^(Cancelar|Fechar)$/.test(x.textContent.trim()));
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'Tab') {
+      const els = Array.from(d.querySelectorAll(FOC)).filter((x) => x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+class Component extends DCLogic {
+  componentDidMount() { installA11y(); }
+  flash(msg, extra) {
+    this.setState(Object.assign({ toast: msg, cf: '' }, extra || {}));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const tab = st.tab || 'pros';
+    const hrs = loadHours();
+    const confirmOr = (key, fn) => { if (st.cf === key) { this.setState({ cf: '' }); fn(); } else this.setState({ cf: key }); };
+    const dangerBtn = (armed, pad) => 'min-height: 44px; padding: 0 ' + pad + 'px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid ' + (armed ? '#B42318' : '#F3C4C0') + '; background: ' + (armed ? '#B42318' : '#FFFFFF') + '; color: ' + (armed ? '#FFFFFF' : '#B42318');
+    const users = loadUsers(); const me = currentUser(); const online = loadOnline();
+    const nOnline = users.filter((u) => online[u.id]).length;
+    const ROLE_STYLE = { admin: ['#0E0E10', '#FFFFFF', '#0E0E10'], recepcao: ['#F4F5F7', '#3E4148', '#813F87'], profissional: ['#E6EDFF', '#1F4FE0', '#1F5BFF'] };
+    const editing = !!st.uId;
+    const uRole = st.uRole || 'profissional';
+    const uMenus = st.uMenus || ROLES[uRole].menus.slice();
+    const sameAsRole = ROLES[uRole].menus.length === uMenus.length && ROLES[uRole].menus.every((x) => uMenus.includes(x));
+    const pwNew = st.pwNew || '';
+    const pwChecks = [['Mínimo de 8 caracteres', pwNew.length >= 8], ['Letras e números', /[A-Za-zÀ-ÿ]/.test(pwNew) && /\d/.test(pwNew)], ['Uma letra maiúscula', /[A-ZÀ-Þ]/.test(pwNew)], ['Senhas iguais', !!pwNew && pwNew === (st.pwRep || '')]];
+    const pwScore = !pwNew ? 0 : Math.min(4, pwChecks.slice(0, 3).filter((c) => c[1]).length + (pwNew.length >= 12 || /[^A-Za-z0-9]/.test(pwNew) ? 1 : 0));
+    const forms = loadForms();
+    const fCur = forms.find((f) => f.id === st.fId) || forms[0];
+    const saveF = (list, msg, extra) => { saveForms(list); if (msg) this.flash(msg, Object.assign({ tick: Date.now() }, extra || {})); else this.setState(Object.assign({ tick: Date.now() }, extra || {})); };
+    const updF = (fn, msg) => { const list = loadForms().map((f) => f.id === fCur.id ? Object.assign({}, f, { fields: f.fields.slice() }) : f); fn(list.find((f) => f.id === fCur.id), list); saveF(list, msg); };
+    const updM = (fn, msg) => updF((f) => fn(f.fields), msg);
+    const fixDefaults = (list) => { SPECS.forEach((sp) => { const l = list.filter((f) => f.spec === sp); if (l.length && !l.some((f) => f.padrao)) { (l.find((f) => f.builtin) || l[0]).padrao = true; } }); return list; };
+    const splitOpts = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const nfStart = st.nfStart || 'branco';
+    const optBtn = (on) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; font: inherit; text-align: left; cursor: pointer; border: 1px solid ' + (on ? '#1F5BFF' : '#E3E5EA') + '; background: ' + (on ? '#F5F8FF' : '#FFFFFF') + '; color: #0E0E10';
+    const defs = [['clinica', 'Dados da clínica'], ['pros', 'Profissionais'], ['salas', 'Salas'], ['modelos', 'Formulários de prontuário'], ['equipe', 'Equipe e acessos']];
+    const basePros = [
+      { ini: 'PM', name: 'Paulo Mendes', spec: 'Psicologia', council: 'CRP 06/123456', pct: '50%' },
+      { ini: 'AL', name: 'Ana Lima', spec: 'Fonoaudiologia', council: 'CRFa 2-12345', pct: '50%' },
+      { ini: 'CD', name: 'Carla Dias', spec: 'Terapia ocupacional', council: 'CREFITO 3/12345-TO', pct: '45%' },
+      { ini: 'JP', name: 'Dra. Júlia Prado', spec: 'Psiquiatria', council: 'CRM-SP 123456', pct: '60%' }
+    ];
+    const extraPros = st.extraPros || [];
+    const rooms = [{ name: 'Sala 1', desc: 'Consultório' }, { name: 'Sala 2', desc: 'Fonoaudiologia' }, { name: 'Sala 3', desc: 'Sala sensorial (TO)' }, { name: 'Sala 4', desc: 'Consultório' }].concat(st.extraRooms || []);
+    const role = (name, email, r) => ({ name, email, role: r, bg: r === 'Administrador' ? '#0E0E10' : r === 'Recepção' ? '#F4F5F7' : '#E6EDFF', fg: r === 'Administrador' ? '#FFFFFF' : r === 'Recepção' ? '#3E4148' : '#1F4FE0' });
+    return {
+      tabs: defs.map(([id, label]) => ({ label, pick: () => this.setState({ tab: id }), style: 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (id === tab ? '#0E0E10' : 'transparent') + '; color: ' + (id === tab ? '#FFFFFF' : '#3E4148') })),
+      pwUser: me.name + ' (' + (ROLES[me.role] || ROLES.profissional).label.toLowerCase() + ')',
+      pwType: st.pwShow ? 'text' : 'password', pwShowOn: st.pwShow ? 'true' : 'false', pwShowLabel: st.pwShow ? 'Ocultar senhas' : 'Mostrar senhas',
+      pwToggle: () => this.setState({ pwShow: !st.pwShow }),
+      pwCur: st.pwCur || '', pwNew: st.pwNew || '', pwRep: st.pwRep || '',
+      pwSetCur: (e) => this.setState({ pwCur: e.target.value, pwErr: '' }),
+      pwSetNew: (e) => this.setState({ pwNew: e.target.value, pwErr: '' }),
+      pwSetRep: (e) => this.setState({ pwRep: e.target.value, pwErr: '' }),
+      pwRules: pwChecks.map(([label, ok]) => ({ label, color: ok ? '#1E6B2A' : '#5F636B', dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (ok ? '#2FA24F' : '#C9CBD1') })),
+      pwStrength: pwNew ? ['Senha fraca', 'Senha fraca', 'Senha média', 'Senha boa', 'Senha forte'][pwScore] : 'Força da senha',
+      pwStrColor: !pwNew ? '#5F636B' : pwScore >= 4 ? '#1E6B2A' : pwScore === 3 ? '#1F4FE0' : pwScore === 2 ? '#8A4B00' : '#B42318',
+      pwBar: 'display: block; height: 100%; border-radius: 999px; width: ' + (pwNew ? pwScore * 25 : 0) + '%; background: ' + (pwScore >= 4 ? '#2FA24F' : pwScore === 3 ? '#1F5BFF' : pwScore === 2 ? '#E0B100' : '#E5484D'),
+      pwHasErr: !!st.pwErr, pwErr: st.pwErr || '',
+      pwSave: () => {
+        if (!st.pwCur) { this.setState({ pwErr: 'Informe a senha atual.' }); return; }
+        if (pwHash(st.pwCur) !== me.pw) { this.setState({ pwErr: 'Senha atual incorreta.' }); return; }
+        if (pwChecks.slice(0, 3).some((c) => !c[1])) { this.setState({ pwErr: 'A nova senha não atende aos requisitos.' }); return; }
+        if (pwNew === st.pwCur) { this.setState({ pwErr: 'A nova senha precisa ser diferente da atual.' }); return; }
+        if (pwNew !== (st.pwRep || '')) { this.setState({ pwErr: 'A confirmação não confere com a nova senha.' }); return; }
+        saveUsers(loadUsers().map((u) => u.id === me.id ? Object.assign({}, u, { pw: pwHash(pwNew) }) : u));
+        this.flash('Senha alterada com sucesso', { pwCur: '', pwNew: '', pwRep: '', pwErr: '', pwShow: false });
+      },
+      hoursSummary: hoursText(hrs),
+      hourOpts: Array.from({ length: 17 }, (_, i) => ({ v: String(6 + i), l: String(6 + i).padStart(2, '0') + ':00' })),
+      hoursRows: WEEK.map(([w, name]) => {
+        const x = hrs[w];
+        const upd = (patch, msg) => { const h = loadHours(); h[w] = Object.assign({}, h[w], patch); saveHours(h); this.flash(msg, { tick: Date.now() }); };
+        return {
+          day: name, open: x.open, closed: !x.open, on: x.open ? 'true' : 'false', aria: name + ': clínica aberta',
+          from: String(x.from), to: String(x.to), fromAria: name + ', abre às', toAria: name + ', fecha às',
+          stLabel: x.open ? 'Aberto' : 'Fechado', stColor: x.open ? '#1E6B2A' : '#5F636B', bg: x.open ? '#F7F8FA' : '#FFFFFF',
+          swStyle: 'position: relative; width: 40px; height: 22px; flex: 0 0 40px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: ' + (x.open ? '#1F5BFF' : '#C9CBD1'),
+          knob: 'position: absolute; top: 3px; left: ' + (x.open ? '21px' : '3px') + '; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF',
+          toggle: () => upd({ open: !x.open }, name + (x.open ? ': clínica fechada' : ': clínica aberta')),
+          setFrom: (e) => { const v = Number(e.target.value); if (v >= x.to) { this.flash('A abertura precisa ser antes do fechamento'); return; } upd({ from: v }, name + ': abre às ' + hh(v)); },
+          setTo: (e) => { const v = Number(e.target.value); if (v <= x.from) { this.flash('O fechamento precisa ser depois da abertura'); return; } upd({ to: v }, name + ': fecha às ' + hh(v)); }
+        };
+      }),
+      isClinica: tab === 'clinica', isPros: tab === 'pros', isSalas: tab === 'salas', isEquipe: tab === 'equipe', isModelos: tab === 'modelos',
+      fGroups: SPECS.map((sp) => { const l = forms.filter((f) => f.spec === sp); return { spec: sp, n: l.length + (l.length === 1 ? ' formulário' : ' formulários'), forms: l.map((f) => { const on = f.id === fCur.id; return { name: f.name, sub: f.fields.length + ' campos' + (f.padrao ? ' · padrão' : ''), on: on ? 'true' : 'false', pick: () => this.setState({ fId: f.id, mNewLabel: '', mNewOpts: '' }), style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; border-radius: 14px; font: inherit; cursor: pointer; text-align: left; border: 1px solid ' + (on ? '#0E0E10' : '#E3E5EA') + '; background: ' + (on ? '#0E0E10' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E0E10'), subStyle: 'font-size: 12px; color: ' + (on ? '#C9CBD1' : '#5F636B') }; }) }; }),
+      fName: fCur.name, fSpec: fCur.spec, fBuiltin: !!fCur.builtin, fCustom: !fCur.builtin, fEmpty: fCur.fields.length === 0,
+      fBadge: fCur.padrao ? 'Padrão de ' + fCur.spec : 'Opcional',
+      fBadgeStyle: 'padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: ' + (fCur.padrao ? '#E6EDFF' : '#F4F5F7') + '; color: ' + (fCur.padrao ? '#1F4FE0' : '#3E4148'),
+      fInfo: fCur.builtin ? 'Modelo da clínica · ' + fCur.fields.length + ' campos' : 'Criado pela clínica · ' + fCur.fields.length + ' campos',
+      fCanDefault: !fCur.padrao,
+      fSetName: (e) => { const v = e.target.value.trim(); if (!v) { this.flash('O formulário precisa de um nome'); return; } updF((f) => { f.name = v; }); },
+      fSetSpec: (e) => { const sp = e.target.value; if (fCur.builtin || !SPECS.includes(sp)) return; updF((f, list) => { f.spec = sp; f.padrao = false; fixDefaults(list); }, 'Formulário associado a ' + sp); },
+      fMakeDefault: () => { if (!fCur.fields.length) { this.flash('Adicione campos antes de tornar padrão'); return; } updF((f, list) => { list.forEach((x) => { if (x.spec === f.spec) x.padrao = false; }); f.padrao = true; }, fCur.name + ' agora é o padrão de ' + fCur.spec); },
+      fDuplicate: () => { const id = 'f-' + Date.now(); const list = loadForms(); list.push({ id, name: fCur.name + ' (cópia)', spec: fCur.spec, builtin: false, padrao: false, fields: fCur.fields.map((x) => Object.assign({}, x)) }); saveF(list, 'Formulário duplicado', { fId: id }); },
+      fReset: () => updF((f) => { f.fields = baseFields(f.spec, f.id); }, 'Campos de ' + fCur.name + ' restaurados'),
+      fDelete: () => confirmOr('fdel:' + fCur.id, () => { if (fCur.builtin) return; const list = fixDefaults(loadForms().filter((f) => f.id !== fCur.id)); saveF(list, 'Formulário ' + fCur.name + ' excluído', { fId: (defaultForm(fCur.spec, list) || list[0]).id }); }),
+      fDelLabel: st.cf === 'fdel:' + fCur.id ? 'Confirmar exclusão' : 'Excluir', fDelStyle: dangerBtn(st.cf === 'fdel:' + fCur.id, 14),
+      mFields: fCur.fields.map((f, i) => ({
+        n: String(i + 1), label: f.label, type: f.type, aria: 'Nome do campo ' + (i + 1), removeAria: st.cf === 'frm:' + fCur.id + ':' + i ? 'Clique de novo para remover ' + f.label : 'Remover ' + f.label,
+        isOpcoes: f.type === 'opcoes', opts: (f.opts || []).join(', '), optsAria: 'Opções de ' + f.label,
+        setOpts: (e) => updM((l) => { l[i] = Object.assign({}, l[i], { opts: splitOpts(e.target.value) }); }),
+        setLabel: (e) => updM((l) => { l[i] = Object.assign({}, l[i], { label: e.target.value }); }),
+        setType: (e) => updM((l) => { l[i] = Object.assign({}, l[i], { type: e.target.value }); }),
+        up: () => updM((l) => { if (i > 0) { const t = l[i - 1]; l[i - 1] = l[i]; l[i] = t; } }),
+        remove: () => confirmOr('frm:' + fCur.id + ':' + i, () => { if (fCur.padrao && fCur.fields.length <= 1) { this.flash('O formulário padrão precisa de pelo menos um campo'); return; } updM((l) => { l.splice(i, 1); }, 'Campo removido'); }),
+        rmStyle: 'width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid ' + (st.cf === 'frm:' + fCur.id + ':' + i ? '#B42318' : '#E3E5EA') + '; background: ' + (st.cf === 'frm:' + fCur.id + ':' + i ? '#B42318' : '#FFFFFF') + '; color: ' + (st.cf === 'frm:' + fCur.id + ':' + i ? '#FFFFFF' : '#B42318'),
+      })),
+      mNewLabel: st.mNewLabel || '', mNewType: st.mNewType || 'longo', mNewOpts: st.mNewOpts || '', newIsOpcoes: (st.mNewType || 'longo') === 'opcoes',
+      mSetNewLabel: (e) => this.setState({ mNewLabel: e.target.value }),
+      mSetNewType: (e) => this.setState({ mNewType: e.target.value }),
+      mSetNewOpts: (e) => this.setState({ mNewOpts: e.target.value }),
+      mAdd: () => {
+        const label = (st.mNewLabel || '').trim(); const type = st.mNewType || 'longo';
+        if (!label) { this.flash('Dê um nome ao campo'); return; }
+        const opts = splitOpts(st.mNewOpts);
+        if (type === 'opcoes' && opts.length < 2) { this.flash('Informe pelo menos duas opções, separadas por vírgula'); return; }
+        updM((l) => { l.push(type === 'opcoes' ? { label, type, opts } : { label, type }); }, 'Campo adicionado a ' + fCur.name);
+        this.setState({ mNewLabel: '', mNewOpts: '' });
+      },
+      fOpenNew: () => this.setState({ nfOpen: true, nfName: '', nfSpec: fCur.spec, nfStart: 'branco' }),
+      fNewOpen: !!st.nfOpen,
+      nfName: st.nfName || '', nfSpec: st.nfSpec || SPECS[0],
+      nfSetName: (e) => this.setState({ nfName: e.target.value }),
+      nfSetSpec: (e) => this.setState({ nfSpec: e.target.value }),
+      nfStarts: [['branco', 'Em branco', 'Você cria os campos do zero'], ['copia', 'Copiar o padrão da especialidade', 'Parte dos campos do formulário padrão de ' + (st.nfSpec || SPECS[0])]].map(([id, label, sub]) => ({ label, sub, on: nfStart === id ? 'true' : 'false', style: optBtn(nfStart === id), pick: () => this.setState({ nfStart: id }) })),
+      nfCancel: () => this.setState({ nfOpen: false }),
+      nfCreate: () => {
+        const name = (st.nfName || '').trim(); const sp = SPECS.includes(st.nfSpec) ? st.nfSpec : SPECS[0];
+        if (!name) { this.flash('Dê um nome ao formulário'); return; }
+        const list = loadForms(); const base = defaultForm(sp, list);
+        const id = 'f-' + Date.now();
+        list.push({ id, name, spec: sp, builtin: false, padrao: false, fields: nfStart === 'copia' && base ? base.fields.map((x) => Object.assign({}, x)) : [] });
+        saveF(list, 'Formulário criado para ' + sp + '. Adicione os campos.', { fId: id, nfOpen: false });
+      },
+      pros: basePros.concat(extraPros).map((bp) => {
+        const ref = PROS0.find((x) => x.name === bp.name);
+        const col = ref ? (loadColors()[ref.id] || ref.color) : '#3E4148';
+        return Object.assign({}, bp, {
+          color: col, hasSw: !!ref, swLabel: 'Cor de ' + bp.name + ' na agenda',
+          swatches: ref ? PALETTE.map(([c, name]) => ({ name, on: col === c ? 'true' : 'false', style: 'width: 24px; height: 24px; border-radius: 50%; cursor: pointer; padding: 0; background: ' + c + '; border: 2px solid ' + (col === c ? '#FFFFFF' : c) + '; box-shadow: 0 0 0 ' + (col === c ? '2px #0E0E10' : '0 transparent'), pick: () => { saveColor(ref.id, c); this.flash('Cor de ' + bp.name + ' atualizada', { tick: Date.now() }); } })) : []
+        });
+      }),
+      rooms,
+      usersLine: users.length + ' usuários · ' + nOnline + ' conectados agora',
+      users: users.map((u) => {
+        const r = ROLE_STYLE[u.role] || ROLE_STYLE.profissional; const on = !!online[u.id];
+        return {
+          name: u.name, email: u.email, role: (ROLES[u.role] || ROLES.profissional).label, bg: r[0], fg: r[1], avBg: r[2],
+          ini: u.name.replace('Dra. ', '').replace('Dr. ', '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+          you: u.id === me.id ? ' · você' : '',
+          onLabel: on ? 'conectado desde ' + online[u.id] : 'desconectado', onTitle: on ? 'Conectado' : 'Desconectado',
+          onDot: 'position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #F7F8FA; background: ' + (on ? '#2FA24F' : '#C9CBD1'),
+          menus: MENUS.filter((mm) => can(u, mm[0])).map((mm) => ({ l: mm[1] })),
+          editAria: 'Editar ' + u.name,
+          edit: () => this.setState({ uOpen: true, uId: u.id, uName: u.name, uEmail: u.email, uRole: u.role, uProId: u.proId || '', uPw: '', uMenus: (u.menus || []).slice(), uErr: '' })
+        };
+      }),
+      uOpenNew: () => this.setState({ uOpen: true, uId: '', uName: '', uEmail: '', uRole: 'profissional', uProId: '', uPw: '', uMenus: ROLES.profissional.menus.slice(), uErr: '' }),
+      uOpen: !!st.uOpen,
+      uTitle: editing ? 'Editar usuário' : 'Novo usuário',
+      uSaveLabel: editing ? 'Salvar alterações' : 'Criar usuário',
+      uName: st.uName || '', uEmail: st.uEmail || '', uPw: st.uPw || '', uProId: st.uProId || '',
+      uSetName: (e) => this.setState({ uName: e.target.value, uErr: '' }),
+      uSetEmail: (e) => this.setState({ uEmail: e.target.value, uErr: '' }),
+      uSetPw: (e) => this.setState({ uPw: e.target.value, uErr: '' }),
+      uSetPro: (e) => this.setState({ uProId: e.target.value }),
+      uPwLabel: editing ? 'Nova senha (opcional)' : 'Senha inicial',
+      uPwPh: editing ? 'Deixe em branco para manter a atual' : 'Mínimo de 8 caracteres',
+      uIsPro: uRole === 'profissional',
+      uProOpts: [{ v: '', l: 'Selecione o profissional' }].concat(PROS0.map((p) => ({ v: p.id, l: p.name + ' · ' + p.spec }))),
+      uRoles: ['admin', 'recepcao', 'profissional'].map((k) => { const on = uRole === k; return { label: ROLES[k].label, on: on ? 'true' : 'false', pick: () => this.setState({ uRole: k, uMenus: ROLES[k].menus.slice() }), style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? '#0E0E10' : '#E3E5EA') + '; background: ' + (on ? '#0E0E10' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#3E4148') }; }),
+      uMenus: MENUS.map(([id, l]) => {
+        const locked = id === 'inicio'; const on = locked || uMenus.includes(id);
+        return { l, on: on ? 'true' : 'false', lockedA: locked ? 'true' : 'false',
+          toggle: () => { if (locked) return; this.setState({ uMenus: on ? uMenus.filter((x) => x !== id) : uMenus.concat([id]) }); },
+          style: 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: ' + (locked ? 'default' : 'pointer') + '; border: 1px solid ' + (on ? '#1F5BFF' : '#E3E5EA') + '; background: ' + (on ? '#F5F8FF' : '#FFFFFF') + '; color: ' + (on ? '#1F4FE0' : '#5F636B') + (locked ? '; opacity: 0.7' : ''),
+          box: 'width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; border: ' + (on ? '4px solid #1F5BFF' : '1.5px solid #A9ADB5') };
+      }),
+      uResetMenus: () => this.setState({ uMenus: ROLES[uRole].menus.slice() }),
+      uMenusNote: sameAsRole ? 'Padrão do tipo ' + (ROLES[uRole] || ROLES.profissional).label + '. Visão geral é sempre liberada e se adapta às permissões.' : 'Personalizado para este usuário. Visão geral é sempre liberada e se adapta às permissões.',
+      uHasErr: !!st.uErr, uErr: st.uErr || '',
+      uCanRemove: editing && st.uId !== me.id,
+      uRemove: () => confirmOr('urm:' + st.uId, () => { const list = loadUsers().filter((u) => u.id !== st.uId); if (!list.some((u) => u.role === 'admin')) { this.setState({ uErr: 'A clínica precisa de pelo menos um administrador.' }); return; } saveUsers(list); const o = loadOnline(); delete o[st.uId]; saveOnline(o); this.flash('Acesso removido', { uOpen: false, tick: Date.now() }); }),
+      uRemLabel: st.cf === 'urm:' + st.uId ? 'Confirmar remoção' : 'Remover acesso', uRemStyle: dangerBtn(st.cf === 'urm:' + st.uId, 16),
+      uCancel: () => this.setState({ uOpen: false }),
+      uSave: () => {
+        const name = (st.uName || '').trim(); const email = (st.uEmail || '').trim().toLowerCase(); const pw = st.uPw || '';
+        const list = loadUsers();
+        if (!name) { this.setState({ uErr: 'Informe o nome.' }); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ uErr: 'Informe um e-mail válido.' }); return; }
+        if (list.some((u) => u.email.toLowerCase() === email && u.id !== st.uId)) { this.setState({ uErr: 'Já existe um usuário com este e-mail.' }); return; }
+        if (!editing && pw.length < 8) { this.setState({ uErr: 'A senha inicial precisa ter pelo menos 8 caracteres.' }); return; }
+        if (editing && pw && pw.length < 8) { this.setState({ uErr: 'A nova senha precisa ter pelo menos 8 caracteres.' }); return; }
+        const menus = ['inicio'].concat(uMenus.filter((x) => x !== 'inicio'));
+        const data = { name, email, role: uRole, proId: uRole === 'profissional' ? (st.uProId || '') : '', menus };
+        let next;
+        if (editing) next = list.map((u) => u.id === st.uId ? Object.assign({}, u, data, pw ? { pw: pwHash(pw) } : {}) : u);
+        else next = list.concat([Object.assign({ id: 'u-' + Date.now(), pw: pwHash(pw) }, data)]);
+        if (!next.some((u) => u.role === 'admin')) { this.setState({ uErr: 'A clínica precisa de pelo menos um administrador.' }); return; }
+        saveUsers(next);
+        this.flash(editing ? 'Usuário atualizado' : 'Usuário criado. ' + name + ' já pode entrar com o próprio e-mail e senha.', { uOpen: false, uPw: '', tick: Date.now() });
+      },
+      draftName: st.draftName || '',
+      setName: (e) => this.setState({ draftName: e.target.value }),
+      setSpec: (e) => this.setState({ draftSpec: e.target.value }),
+      addPro: () => {
+        const name = (st.draftName || '').trim();
+        if (!name) { this.flash('Informe o nome do profissional'); return; }
+        const ini = name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+        this.flash('Profissional adicionado', { draftName: '', extraPros: extraPros.concat([{ ini, name, spec: st.draftSpec || 'Psicologia', council: 'registro pendente', pct: '50%' }]) });
+      },
+      addRoom: () => this.flash('Sala adicionada', { extraRooms: (st.extraRooms || []).concat([{ name: 'Sala ' + (rooms.length + 1), desc: 'Nova sala' }]) }),
+      save: () => this.flash('Dados da clínica salvos'),
+      toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

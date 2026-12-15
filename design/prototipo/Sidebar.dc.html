@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu lateral</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+body{margin:0}</style>
+</helmet>
+<nav aria-label="Menu principal" style="{{navStyle}}">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border-radius: 12px; background: #1F5BFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h6a5 5 0 0 1 0 10H7"></path><path d="M13 14l4 6"></path></svg>
+      </div>
+      <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+        <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: #0E0E10">Prátyca</span>
+      </sc-if>
+    </div>
+    <button type="button" aria-label="{{toggleLabel}}" onClick="{{toggle}}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E3E5EA; background: #F4F5F7; color: #0E0E10; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{chevron}}"></path></svg>
+    </button>
+  </div>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <img src="vitta-logo.png" width="391" height="114" alt="Vitta Equilibrium, terapias infantis" style="display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto">
+  </sc-if>
+  <sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
+    <img src="vitta-simbolo.png" width="87" height="99" alt="Vitta Equilibrium" style="display: block; width: 40px; height: auto; margin: 0 auto">
+  </sc-if>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+      <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.08em; padding: 0 14px 4px">ATENDIMENTO</span>
+    </sc-if>
+    <sc-for list="{{items1}}" as="item" hint-placeholder-count="4">
+      <a href="{{item.href}}" aria-label="{{item.label}}" style="{{item.style}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="{{item.fill}}" stroke="{{item.stroke}}" stroke-width="{{item.sw}}" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true" style="flex-shrink: 0"><path d="{{item.d}}"></path></svg>
+        <sc-if value="{{item.open}}" hint-placeholder-val="{{ true }}"><span>{{item.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <sc-if value="{{showGestao}}" hint-placeholder-val="{{ true }}">
+      <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.08em; padding: 0 14px 4px">GESTÃO</span>
+    </sc-if>
+    <sc-for list="{{items2}}" as="item" hint-placeholder-count="4">
+      <sc-if value="{{item.notSub}}" hint-placeholder-val="{{ true }}">
+        <a href="{{item.href}}" aria-label="{{item.label}}" style="{{item.style}}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="{{item.fill}}" stroke="{{item.stroke}}" stroke-width="{{item.sw}}" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true" style="flex-shrink: 0"><path d="{{item.d}}"></path></svg>
+          <sc-if value="{{item.open}}" hint-placeholder-val="{{ true }}"><span>{{item.label}}</span></sc-if>
+        </a>
+      </sc-if>
+      <sc-if value="{{item.sub}}" hint-placeholder-val="{{ false }}">
+        <a href="{{item.href}}" aria-current="{{item.current}}" style="{{item.style}}">{{item.label}}</a>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <section aria-label="Alertas da semana" style="border-radius: 20px; background: #FFF8E6; border: 1px solid #F6E2A8; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #5C4300">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          Alertas da semana
+        </span>
+        <span style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">{{alertCount}}</span>
+      </div>
+      <span style="font-size: 11px; color: #7A5C12; margin-top: -6px">{{weekLabel}}</span>
+      <sc-for list="{{alerts}}" as="al" hint-placeholder-count="4">
+        <a href="{{al.href}}" style="display: flex; align-items: flex-start; gap: 8px; text-decoration: none; color: #3E3200; font-size: 12px; line-height: 1.4">
+          <span style="width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; background: {{al.dot}}"></span>
+          <span><b style="font-weight: 700">{{al.title}}</b> {{al.text}}</span>
+        </a>
+      </sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
+    <a href="Main.dc.html" aria-label="{{alertAria}}" title="{{alertAria}}" style="position: relative; align-self: center; width: 44px; height: 44px; border-radius: 14px; background: #FFF8E6; border: 1px solid #F6E2A8; color: #5C4300; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+      <span style="position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{alertCount}}</span>
+    </a>
+  </sc-if>
+
+  <div style="{{footStyle}}">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: #0E0E10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">{{uIni}}</div>
+    <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+        <span style="font-size: 13px; font-weight: 700; color: #0E0E10; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{uName}}</span>
+        <span style="font-size: 12px; color: #5F636B">{{uRole}}</span>
+      </div>
+    </sc-if>
+    <a href="Login.dc.html" onClick="{{logout}}" aria-label="Sair" title="Sair" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #3E4148; flex-shrink: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+    </a>
+  </div>
+</nav>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+  <div role="alertdialog" aria-modal="true" aria-label="Acesso restrito" style="position: fixed; inset: 0; z-index: 80; background: rgba(233, 235, 239, 0.86); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+    <div style="max-width: 420px; background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; text-align: left">
+      <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F4F5F7; font-size: 12px; font-weight: 600; color: #3E4148">{{uRole}} · {{uName}}</span>
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #0E0E10">Acesso restrito</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3E4148">{{blockedText}}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+        <a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Ir para a Visão geral</a>
+        <a href="Login.dc.html" onClick="{{logout}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #E3E5EA; color: #0E0E10; font-size: 13px; font-weight: 600; text-decoration: none">Entrar com outro usuário</a>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","agenda","pacientes","prontuario","documentos","financeiro","agente","agente-config","config","equipe"],"default":"inicio"},"$preview":{"width":260,"height":900}}'>
+const USERS_KEY = 'pratyca_vitta_users_v1';
+const SESS_KEY = 'pratyca_vitta_sessao_v1';
+const ONLINE_KEY = 'pratyca_vitta_online_v1';
+const MENUS = [['inicio', 'Visão geral'], ['agenda', 'Agenda'], ['pacientes', 'Pacientes'], ['prontuario', 'Prontuário'], ['documentos', 'Documentos'], ['equipe', 'Equipe'], ['financeiro', 'Financeiro'], ['agente', 'Assistente IA'], ['config', 'Configurações']];
+const ALL_MENUS = MENUS.map((m) => m[0]);
+const ROLES = {
+  admin: { label: 'Administrador', menus: ALL_MENUS.slice() },
+  recepcao: { label: 'Recepção', menus: ALL_MENUS.filter((m) => m !== 'financeiro') },
+  profissional: { label: 'Profissional', menus: ['inicio', 'agenda', 'prontuario', 'documentos'] }
+};
+const pwHash = (s) => { let h = 5381; const t = 'pratyca:' + String(s || ''); for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const DEMO_PW = 'Vitta@2026';
+const USERS0 = [
+  ['u-mr', 'Dra. Marina Rocha', 'marina@vittaequilibrium.com.br', 'admin', ''],
+  ['u-rc', 'Juliana Alves', 'recepcao@vittaequilibrium.com.br', 'recepcao', ''],
+  ['u-pm', 'Paulo Mendes', 'paulo@vittaequilibrium.com.br', 'profissional', 'pm'],
+  ['u-al', 'Ana Lima', 'ana@vittaequilibrium.com.br', 'profissional', 'al'],
+  ['u-cd', 'Carla Dias', 'carla@vittaequilibrium.com.br', 'profissional', 'cd'],
+  ['u-jp', 'Dra. Júlia Prado', 'julia@vittaequilibrium.com.br', 'profissional', 'jp']
+].map(([id, name, email, role, proId]) => ({ id, name, email, role, proId, menus: ROLES[role].menus.slice(), pw: pwHash(DEMO_PW) }));
+function loadUsers() { try { const r = window.localStorage.getItem(USERS_KEY); if (r) { const d = JSON.parse(r); if (Array.isArray(d) && d.length) return d; } } catch (e) {} return USERS0.map((u) => Object.assign({}, u, { menus: u.menus.slice() })); }
+function saveUsers(list) { try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {} }
+function loadOnline() { try { const r = window.localStorage.getItem(ONLINE_KEY); if (r) return JSON.parse(r) || {}; } catch (e) {} return { 'u-mr': '08:02', 'u-rc': '07:55', 'u-al': '07:58', 'u-pm': '08:40' }; }
+function saveOnline(o) { try { window.localStorage.setItem(ONLINE_KEY, JSON.stringify(o)); } catch (e) {} }
+function sessionId() { try { return window.sessionStorage.getItem(SESS_KEY) || ''; } catch (e) { return ''; } }
+function currentUser() { const list = loadUsers(); return list.find((u) => u.id === sessionId()) || list.find((u) => u.role === 'admin') || list[0]; }
+function signIn(u) { try { window.sessionStorage.setItem(SESS_KEY, u.id); } catch (e) {} const o = loadOnline(); const d = new Date(); o[u.id] = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); saveOnline(o); }
+function signOut() { const id = sessionId(); try { window.sessionStorage.removeItem(SESS_KEY); } catch (e) {} if (id) { const o = loadOnline(); delete o[id]; saveOnline(o); } }
+const can = (u, menu) => menu === 'inicio' || !!(u && (u.menus || []).includes(menu));
+const FIN = 'pratyca_vitta_fin_v1';
+const AGX = 'pratyca_vitta_agenda_v1';
+const FIN_SEED = [
+  { sessionId: '10-0-8', patient: 'Igor Santos', pro: 'Paulo Mendes', when: '10/12 · 16:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'aberto', origem: '' },
+  { sessionId: '10-2-2', patient: 'Helena Martins', pro: 'Carla Dias', when: '10/12 · 10:00', value: 200, method: 'cartao', methodLabel: 'Cartão de crédito · 3x', status: 'aberto', origem: '' },
+  { sessionId: '10-3-8', patient: 'Retorno · João V.', pro: 'Dra. Júlia Prado', when: '10/12 · 16:00', value: 350, method: 'pixp', methodLabel: 'Pix parcelado · 2x · venc. dia 15', status: 'aberto', origem: '' },
+  { sessionId: '10-0-1', patient: 'Beatriz Souza', pro: 'Paulo Mendes', when: '10/12 · 09:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'recebido', origem: 'Pix · comprovante validado pelo Agente IA (WhatsApp) em 09/12' },
+  { sessionId: '10-1-2', patient: 'Sofia Ramos', pro: 'Ana Lima', when: '10/12 · 10:00', value: 160, method: 'cartao', methodLabel: 'Cartão de crédito · 1x', status: 'recebido', origem: 'Cartão de crédito · link pago via Agente IA (WhatsApp) em 08/12' }
+];
+function loadFin() { try { const r = window.localStorage.getItem(FIN); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return FIN_SEED.slice(); }
+function saveFin(d) { try { window.localStorage.setItem(FIN, JSON.stringify(d)); } catch (e) {} }
+function loadAgx() { try { const r = window.localStorage.getItem(AGX); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return []; }
+function saveAgx(d) { try { window.localStorage.setItem(AGX, JSON.stringify(d)); } catch (e) {} }
+const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ORIGEM = { pix: 'Pix · comprovante validado pelo Agente IA (WhatsApp)', pixp: 'Pix parcelado · parcela paga e validada pelo Agente IA (WhatsApp)', cartao: 'Cartão de crédito · link de pagamento pago via Agente IA (WhatsApp)' };
+
+class Component extends DCLogic {
+  renderVals() {
+    const collapsed = !!(this.state && this.state.collapsed);
+    const open = !collapsed;
+    const active = this.props.active ?? 'inicio';
+    const mk = (id, label, href, d, filled) => {
+      const on = id === active;
+      const style = 'display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; justify-content: ' + (open ? 'flex-start' : 'center') + '; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+      return { id, label, href, d, style, open, notSub: true, sub: false, fill: filled ? 'currentColor' : 'none', stroke: filled ? 'none' : 'currentColor', sw: filled ? '0' : '1.8' };
+    };
+    const inAgent = active === 'agente' || active === 'agente-config';
+    const agentParent = (it) => { if (!inAgent) return it; const bg = open ? '#F4F5F7' : '#0E0E10'; const fg = open ? '#0E0E10' : '#FFFFFF'; return Object.assign({}, it, { style: it.style.replace(/background: [^;]+/, 'background: ' + bg).replace(/color: [^;]+$/, 'color: ' + fg) }); };
+    const sub = (key, label, href) => {
+      const on = key === active;
+      return { id: 'agente', label, href, open, sub: true, notSub: false, current: on ? 'page' : 'false',
+        style: 'display: flex; align-items: center; min-height: 44px; padding: 0 14px 0 46px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: ' + (on ? 700 : 500) + '; white-space: nowrap; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148') };
+    };
+    const user = currentUser();
+    const fin = loadFin();
+    const opens = fin.filter((f) => f.status === 'aberto');
+    const openSum = opens.reduce((a, f) => a + Number(f.value || 0), 0);
+    const alerts = [
+      { title: 'Pagamentos em aberto:', text: opens.length + (opens.length === 1 ? ' sessão soma ' : ' sessões somam ') + brl(openSum) + '.', href: 'Financeiro.dc.html', dot: '#E8590C' },
+      { title: '4 confirmações pendentes', text: 'para amanhã (sexta, 11/12).', href: 'Agenda.dc.html', dot: '#E0B100' },
+      { title: 'Repasses vencem sexta,', text: '11/12: R$ 14.380 para 4 profissionais.', href: 'Financeiro.dc.html', dot: '#1F5BFF' },
+      { title: 'Marcos Vieira', text: 'faltou 2 vezes este mês. Vale um contato.', href: 'Pacientes.dc.html', dot: '#E5484D' },
+      { title: '2 pacientes sem profissional', text: 'aguardando associação na Equipe.', href: 'Equipe.dc.html', dot: '#813F87' }
+    ];
+    const HREF_MENU = { 'Financeiro.dc.html': 'financeiro', 'Agenda.dc.html': 'agenda', 'Pacientes.dc.html': 'pacientes', 'Equipe.dc.html': 'equipe' };
+    const myAlerts = alerts.filter((a) => can(user, HREF_MENU[a.href] || 'inicio'));
+    const menuName = (MENUS.find((m) => m[0] === (active === 'agente-config' ? 'agente' : active)) || ['', 'este menu'])[1];
+    return {
+      uName: user.name, uRole: (ROLES[user.role] || ROLES.profissional).label,
+      uIni: user.name.replace('Dra. ', '').replace('Dr. ', '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      logout: () => signOut(),
+      blocked: !can(user, active === 'agente-config' ? 'agente' : active),
+      blockedText: 'O seu perfil não tem permissão para abrir ' + menuName + '. Peça a um administrador para liberar este menu em Configurações › Equipe e acessos.',
+      alerts: myAlerts, alertCount: String(myAlerts.length), hasAlerts: myAlerts.length > 0,
+      weekLabel: 'Semana de 7 a 13 de dezembro',
+      alertAria: myAlerts.length + ' alertas da semana',
+      open,
+      closed: !open,
+      footStyle: 'display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: ' + (open ? 'row' : 'column'),
+      toggle: () => this.setState({ collapsed: !collapsed }),
+      toggleLabel: collapsed ? 'Expandir menu' : 'Recolher menu',
+      chevron: collapsed ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6',
+      navStyle: 'box-sizing: border-box; width: ' + (open ? 260 : 84) + 'px; min-height: 900px; height: 100%; background: #FFFFFF; border-radius: 28px; padding: 20px ' + (open ? 16 : 14) + 'px; display: flex; flex-direction: column; gap: 22px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; transition: width .2s ease',
+      items1: [
+        mk('inicio', 'Visão geral', 'Main.dc.html', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'),
+        mk('agenda', 'Agenda', 'Agenda.dc.html', 'M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'),
+        mk('pacientes', 'Pacientes', 'Pacientes.dc.html', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'),
+        mk('prontuario', 'Prontuário', 'Prontuario.dc.html', 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5'),
+        mk('documentos', 'Documentos', 'Documentos.dc.html', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')
+      ].filter((it) => can(user, it.id)),
+      items2: [
+        mk('equipe', 'Equipe', 'Equipe.dc.html', 'M15.75,8c0-2.07-1.68-3.75-3.75-3.75s-3.75,1.68-3.75,3.75,1.68,3.75,3.75,3.75S15.75,10.07,15.75,8ZM14.25,8c0,1.24-1.01,2.25-2.25,2.25s-2.25-1.01-2.25-2.25,1.01-2.25,2.25-2.25S14.25,6.76,14.25,8ZM12,12.25c-3.18,0-5.75,2.57-5.75,5.75v1c0,.41.34.75.75.75h10c.41,0,.75-.34.75-.75v-1C17.75,14.82,15.18,12.25,12,12.25ZM12,13.75c2.35,0,4.25,1.9,4.25,4.25v.25H7.75v-.25C7.75,15.65,9.65,13.75,12,13.75ZM21.29,10.54c0-1.54-1.25-2.79-2.79-2.79s-2.79,1.25-2.79,2.79,1.25,2.79,2.79,2.79S21.29,12.08,21.29,10.54ZM19.79,10.54c0,.71-.58,1.29-1.29,1.29s-1.29-.58-1.29-1.29.58-1.29,1.29-1.29S19.79,9.83,19.79,10.54ZM15,19.75h7c.41,0,.75-.34.75-.75v-.88c0-2.34-1.91-4.24-4.25-4.24-.41,0-.75.34-.75.75s.34.75.75.75c1.52,0,2.75,1.22,2.75,2.74v.13h-6.25c-.41,0-.75.34-.75.75S14.59,19.75,15,19.75ZM8.29,10.54c0-1.54-1.25-2.79-2.79-2.79s-2.79,1.25-2.79,2.79,1.25,2.79,2.79,2.79S8.29,12.08,8.29,10.54ZM6.79,10.54c0,.71-.58,1.29-1.29,1.29s-1.29-.58-1.29-1.29.58-1.29,1.29-1.29S6.79,9.83,6.79,10.54ZM9,18.25H2.75v-.13c0-1.52,1.23-2.74,2.75-2.74.41,0,.75-.34.75-.75s-.34-.75-.75-.75c-2.34,0-4.25,1.9-4.25,4.24v.88c0,.41.34.75.75.75h7c.41,0,.75-.34.75-.75S9.41,18.25,9,18.25Z', true),
+        mk('financeiro', 'Financeiro', 'Financeiro.dc.html', 'M3 3v18h18M7 15l4-4 3 3 6-6'),
+        agentParent(mk('agente', 'Assistente IA', 'Agente.dc.html', 'M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01')),
+        ...(open ? [sub('agente', 'Conversas', 'Agente.dc.html'), sub('agente-config', 'Configure seu agente', 'AgenteConfig.dc.html')] : []),
+        mk('config', 'Configurações', 'Configuracoes.dc.html', 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6')
+      ].filter((it) => can(user, it.id)),
+      showGestao: open && ['equipe', 'financeiro', 'agente', 'config'].some((m) => can(user, m)),
+      hasGestao: ['equipe', 'financeiro', 'agente', 'config'].some((m) => can(user, m))
+    };
+  }
+}
+</script>
+</body>
+</html>

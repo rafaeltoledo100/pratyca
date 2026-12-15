@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Agenda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <dc-import name="Sidebar" active="agenda" hint-size="260px,900px"></dc-import>
+
+  <main id="conteudo" tabindex="-1" style="flex: 999 1 560px; min-width: 0; background: #F4F5F7; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5F636B">{{crumb}}</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <button type="button" onClick="{{prev}}" aria-label="Período anterior" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font: inherit; font-size: 16px">‹</button>
+          <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">{{title}}</h1>
+          <button type="button" onClick="{{next}}" aria-label="Próximo período" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font: inherit; font-size: 16px">›</button>
+          <button type="button" onClick="{{today}}" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600">Hoje</button>
+        </div>
+      </div>
+      <button type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Agendar sessão</button>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Agenda" style="flex: 3 1 620px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #EEF0F3">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+            <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em">PERÍODO</span>
+            <div role="group" aria-label="Período" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F4F5F7">
+              <sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+                <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{isDia}}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Colunas" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F4F5F7">
+              <button type="button" onClick="{{byProf}}" style="{{profStyle}}">Por profissional</button>
+              <button type="button" onClick="{{bySala}}" style="{{salaStyle}}">Por sala</button>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+          <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; flex-shrink: 0">PROFISSIONAL</span>
+          <button type="button" onClick="{{chipsPrev}}" aria-label="Profissionais anteriores" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; color: #0E0E10; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <div id="pro-chips" role="group" aria-label="Filtrar por profissional" style="display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; min-width: 0; flex: 1 1 auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: thin">
+          <sc-for list="{{proChips}}" as="c" hint-placeholder-count="5">
+            <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">
+              <sc-if value="{{c.ini}}" hint-placeholder-val="{{ true }}"><span style="{{c.avStyle}}">{{c.ini}}</span></sc-if>
+              <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><span>{{c.label}}</span><span style="{{c.subStyle}}">{{c.sub}}</span></span>
+            </button>
+          </sc-for>
+          </div>
+          <button type="button" onClick="{{chipsNext}}" aria-label="Próximos profissionais" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; color: #0E0E10; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+
+        <sc-if value="{{isDia}}" hint-placeholder-val="{{ true }}">
+          <div style="overflow-x: auto">
+            <div style="{{gridStyle}}">
+              <span></span>
+              <sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 6px; padding: 0 4px; border-bottom: 3px solid {{c.bg}}">
+                  <span style="font-size: 12px; font-weight: 700; color: #3E4148; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.short}}</span>
+                </div>
+              </sc-for>
+              <sc-for list="{{hours}}" as="h" hint-placeholder-count="10">
+                <span style="grid-column: 1; grid-row: {{h.row}}; font-size: 11px; color: #5F636B; padding-top: 4px">{{h.label}}</span>
+              </sc-for>
+              <sc-for list="{{closedCells}}" as="cc" hint-placeholder-count="0"><span aria-hidden="true" style="{{cc.style}}"></span></sc-for>
+              <sc-for list="{{dayAppts}}" as="a" hint-placeholder-count="10">
+                <button type="button" onClick="{{a.pick}}" style="{{a.style}}">
+                  <span style="font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{a.patient}}</span>
+                  <span style="font-size: 11px; opacity: 0.8">{{a.time}} · {{a.where}}</span>
+                  <span style="{{a.tagStyle}}">{{a.tag}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{dayClosed}}" hint-placeholder-val="{{ false }}">
+            <span style="padding: 14px 16px; border-radius: 14px; background: #F4F5F7; font-size: 13px; font-weight: 600; color: #3E4148; text-align: center">{{dayClosedText}}</span>
+          </sc-if>
+          <sc-if value="{{dayEmpty}}" hint-placeholder-val="{{ false }}">
+            <span style="padding: 16px; border-radius: 14px; background: #F7F8FA; font-size: 13px; color: #5F636B; text-align: center">Nenhuma sessão neste dia para o filtro escolhido.</span>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isSemana}}" hint-placeholder-val="{{ false }}">
+          <div style="overflow-x: auto">
+            <div style="min-width: 820px; display: grid; grid-template-columns: 56px repeat(7, minmax(0, 1fr)); border-top: 1px solid #EEF0F3">
+              <span></span>
+              <sc-for list="{{weekDays}}" as="d" hint-placeholder-count="7">
+                <button type="button" onClick="{{d.open}}" style="{{d.style}}"><span style="font-size: 11px; font-weight: 600; color: #5F636B">{{d.dow}}</span><span style="font-size: 18px; font-weight: 700">{{d.num}}</span></button>
+              </sc-for>
+              <sc-for list="{{weekCells}}" as="w" hint-placeholder-count="20">
+                <div style="{{w.style}}">
+                  <sc-if value="{{w.isHour}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #5F636B">{{w.label}}</span></sc-if>
+                  <sc-for list="{{w.items}}" as="it" hint-placeholder-count="1">
+                    <button type="button" onClick="{{it.pick}}" title="{{it.title}}" style="{{it.style}}"><span style="{{it.dotStyle}}"></span><b style="font-weight: 700">{{it.ini}}</b><span style="overflow: hidden; text-overflow: ellipsis">{{it.patient}}</span></button>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isMes}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{dows}}" as="d" hint-placeholder-count="7"><span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; padding: 4px 6px">{{d.l}}</span></sc-for>
+            <sc-for list="{{monthCells}}" as="m" hint-placeholder-count="35">
+              <button type="button" onClick="{{m.open}}" style="{{m.style}}">
+                <span style="{{m.numStyle}}">{{m.num}}</span>
+                <sc-if value="{{m.shut}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #5F636B">Fechado</span></sc-if>
+                <sc-if value="{{m.has}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 12px; font-weight: 600; color: #0E0E10">{{m.count}}</span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 3px">
+                    <sc-for list="{{m.dots}}" as="dt" hint-placeholder-count="3"><span title="{{dt.t}}" style="{{dt.s}}"></span></sc-for>
+                  </span>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div aria-label="Legenda" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #EEF0F3">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px">
+            <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; min-width: 110px">FUNCIONAMENTO</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #3E4148"><span style="width: 14px; height: 14px; border-radius: 3px; background: repeating-linear-gradient(135deg, #E3E5EA 0 3px, #F8F9FA 3px 6px)"></span>{{hoursLine}} · fora desse horário fica fechado</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px">
+            <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; min-width: 110px">TAGS</span>
+            <sc-for list="{{legend}}" as="l" hint-placeholder-count="4">
+              <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #3E4148"><span style="{{l.sw}}"></span>{{l.name}} <b style="color: #0E0E10">{{l.n}}</b></span>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px">
+            <span style="font-size: 11px; font-weight: 700; color: #5F636B; letter-spacing: 0.06em; min-width: 110px">PROFISSIONAIS</span>
+            <sc-for list="{{proLegend}}" as="l" hint-placeholder-count="4">
+              <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #3E4148"><span style="{{l.sw}}"></span>{{l.name}}</span>
+            </sc-for>
+            <a href="Equipe.dc.html" style="font-size: 12px; font-weight: 600">Mudar cores em Equipe ›</a>
+          </div>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+          <section aria-label="Sessão selecionada" style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px #1F5BFF">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+              <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">{{sel.patient}}</b><span style="font-size: 12px; color: #5F636B">{{sel.dateLabel}} · {{sel.time}} · {{sel.where}}</span><span style="font-size: 12px; color: #5F636B">{{sel.pro}}</span></span>
+              <button type="button" onClick="{{clearSel}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+            <span style="{{selTagStyle}}">{{selTag}}</span>
+            <span style="font-size: 11px; color: #5F636B">A sessão só fica confirmada (tag verde) depois que o pagamento é confirmado.</span>
+            <sc-if value="{{selPay}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: {{selPayBg}}">
+                <span style="font-size: 12px; font-weight: 700; color: {{selPayFg}}">{{selPayStatus}}</span>
+                <span style="font-size: 12px; color: #3E4148">{{selPayLine}}</span>
+                <sc-if value="{{selPayOpen}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{confirmPay}}" style="align-self: flex-start; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Simular pagamento confirmado no WhatsApp</button>
+                </sc-if>
+              </div>
+            </sc-if>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{statusBtns}}" as="b" hint-placeholder-count="4">
+                <button type="button" onClick="{{b.pick}}" style="min-height: 44px; padding: 0 12px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{b.label}}</button>
+              </sc-for>
+            </div>
+            <a href="Prontuario.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Abrir prontuário</a>
+          </section>
+        </sc-if>
+        <section style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5F636B">{{summaryLabel}}</span>
+          <span style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em">{{summaryN}}</span>
+          <span style="font-size: 12px; color: #3E4148">{{summarySub}}</span>
+        </section>
+        <section style="background: #0E0E10; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Confirmações pendentes</h2>
+          <span style="font-size: 13px; color: #C9CBD1; line-height: 1.5">4 pacientes de amanhã ainda não responderam. O Agente IA reenviará o lembrete às 18h.</span>
+          <button type="button" onClick="{{sendReminders}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #C9CBD1; border-radius: 999px; background: #FFFFFF; color: #0E0E10; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Enviar agora</button>
+        </section>
+        <section style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Lista de espera</h2>
+          <span style="font-size: 13px; color: #3E4148">Sofia Lima · Fono · manhãs</span>
+          <span style="font-size: 13px; color: #3E4148">Diego Alves · Psicologia · após 17h</span>
+          <span style="font-size: 13px; color: #3E4148">Ana Clara P. · TO · terças</span>
+        </section>
+      </aside>
+    </div>
+    <sc-if value="{{showNew}}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 50; background: rgba(14,14,16,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto">
+        <div role="dialog" aria-modal="true" aria-label="Agendar sessão" style="width: 100%; max-width: 640px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Agendar sessão</h2>
+            <button type="button" onClick="{{closeNew}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3E5EA; background: #FFFFFF; cursor: pointer; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Paciente
+              <select onChange="{{setPatient}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Beatriz Souza</option><option>Lucas Andrade</option><option>Helena Martins</option><option>Rafael Costa</option><option>Sofia Ramos</option><option>Marcos Vieira</option></select>
+            </label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Profissional
+              <select onChange="{{setPro}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><sc-for list="{{proOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select>
+            </label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Sala
+              <select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>Sala 1</option><option>Sala 2</option><option>Sala 3</option><option>Sala 4</option><option>Online</option></select>
+            </label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Data<input type="date" value="{{nDateIso}}" onChange="{{setDate}}" min="2026-12-01" max="2026-12-31" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Horário
+              <select value="{{nHourV}}" onChange="{{setHour}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><sc-for list="{{nHourOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><span style="font-size: 11px; font-weight: 400; color: #5F636B">{{nHoursLine}}</span>
+            </label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Duração<select style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option>50 min</option><option>30 min</option><option>45 min</option><option>60 min</option><option>90 min</option></select></label>
+            <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Valor por sessão (R$) *<input inputmode="decimal" value="{{valor}}" onChange="{{setValor}}" placeholder="180,00" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid #E3E5EA; background: #FAFBFC">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Recorrência</span><span style="font-size: 12px; color: #5F636B">Mesmo dia da semana, horário, profissional e sala.</span></span>
+              <div role="group" aria-label="Recorrência" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA">
+                <button type="button" onClick="{{recOff}}" aria-pressed="{{recOffOn}}" style="{{recOffStyle}}">Sessão única</button>
+                <button type="button" onClick="{{recOn}}" aria-pressed="{{recOnOn}}" style="{{recOnStyle}}">Semanal</button>
+              </div>
+            </div>
+            <sc-if value="{{isRec}}" hint-placeholder-val="{{ true }}">
+              <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: #3E4148">Total de sessões
+                <select value="{{recN}}" onChange="{{setRecN}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option value="4">4 sessões (mínimo)</option><option value="6">6 sessões</option><option value="8">8 sessões</option><option value="12">12 sessões</option><option value="16">16 sessões</option></select>
+                <span style="font-size: 12px; color: #5F636B">esta + as próximas {{recMore}} semanas</span>
+              </label>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{recDates}}" as="r" hint-placeholder-count="4">
+                  <span title="{{r.title}}" style="{{r.style}}">{{r.label}}</span>
+                </sc-for>
+              </div>
+              <sc-for list="{{recConfs}}" as="k" hint-placeholder-count="1">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 12px; background: #FFF6F5; border: 1px solid #F5C2BE">
+                  <span style="font-size: 12px; color: #8A1C12; flex: 1 1 220px">{{k.text}}</span>
+                  <sc-if value="{{k.hasAlt}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{k.useAlt}}" aria-pressed="{{k.altOn}}" style="{{k.altStyle}}">{{k.altLabel}}</button>
+                  </sc-if>
+                  <button type="button" onClick="{{k.skip}}" aria-pressed="{{k.skipOn}}" style="{{k.skipStyle}}">Não agendar esta data</button>
+                </div>
+              </sc-for>
+            </sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid #E3E5EA; background: #FAFBFC">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Forma de pagamento *</span><span style="font-size: 12px; color: #5F636B">Escolhida pelo paciente. A sessão fica com valor em aberto até o pagamento ser confirmado pelo WhatsApp.</span></span>
+            <div role="radiogroup" aria-label="Forma de pagamento" style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{payOpts}}" as="o" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}"><span style="font-size: 13px; font-weight: 700">{{o.label}}</span><span style="{{o.subStyle}}">{{o.sub}}</span></button>
+              </sc-for>
+            </div>
+            <sc-if value="{{isPixP}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 12px">
+                <label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Número de parcelas
+                  <select value="{{pixN}}" onChange="{{setPixN}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option value="2">2 parcelas</option><option value="3">3 parcelas</option><option value="4">4 parcelas</option><option value="5">5 parcelas</option><option value="6">6 parcelas</option></select>
+                </label>
+                <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Vencimento da 1ª parcela<input type="date" value="{{pixVenc}}" onChange="{{setPixVenc}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"></label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{pixSched}}" as="x" hint-placeholder-count="3"><span style="padding: 6px 10px; border-radius: 999px; background: #E6EDFF; color: #1F4FE0; font-size: 12px; font-weight: 600">{{x.label}}</span></sc-for>
+              </div>
+              <span style="font-size: 12px; color: #5F636B">Todo mês, no vencimento, o paciente recebe a cobrança da parcela pelo WhatsApp.</span>
+            </sc-if>
+            <sc-if value="{{isCartao}}" hint-placeholder-val="{{ false }}">
+              <label style="max-width: 260px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Parcelas ofertadas ao paciente
+                <select value="{{cardN}}" onChange="{{setCardN}}" style="min-height: 44px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="8">8x</option><option value="10">10x</option><option value="12">12x</option></select>
+              </label>
+            </sc-if>
+            <sc-if value="{{hasPay}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #E3E5EA">
+                <span style="font-size: 13px; color: #3E4148">{{payCalc}}</span>
+                <span style="font-size: 18px; font-weight: 800">{{payTotal}}</span>
+              </div>
+            </sc-if>
+          </div>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #1F5BFF">Enviar confirmação pelo WhatsApp 24h antes</label>
+          <sc-if value="{{conflict}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #FDECEC; color: #B42318; font-size: 13px; font-weight: 600">
+              <span style="flex: 1 1 240px">{{conflictText}}</span>
+              <sc-if value="{{singleAlt}}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{useSingleAlt}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{singleAltLabel}}</button>
+              </sc-if>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+            <button type="button" onClick="{{closeNew}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #E3E5EA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancelar</button>
+            <button type="button" onClick="{{saveNew}}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Agendar</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: #0E0E10; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(14,14,16,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+const PROS0 = [
+  { id: 'pm', ini: 'PM', name: 'Paulo Mendes', spec: 'Psicologia', council: 'CRP 06/123456', phone: '(11) 98811-2030', email: 'paulo@vittaequilibrium.com.br', pct: '50%', color: '#1F5BFF' },
+  { id: 'al', ini: 'AL', name: 'Ana Lima', spec: 'Fonoaudiologia', council: 'CRFa 2-12345', phone: '(11) 98722-4410', email: 'ana@vittaequilibrium.com.br', pct: '50%', color: '#813F87' },
+  { id: 'cd', ini: 'CD', name: 'Carla Dias', spec: 'Terapia ocupacional', council: 'CREFITO 3/12345-TO', phone: '(11) 98633-7788', email: 'carla@vittaequilibrium.com.br', pct: '45%', color: '#0B7285' },
+  { id: 'jp', ini: 'JP', name: 'Dra. Júlia Prado', spec: 'Psiquiatria', council: 'CRM-SP 123456', phone: '(11) 98544-9021', email: 'julia@vittaequilibrium.com.br', pct: '60%', color: '#163BB0' }
+];
+const PATS = [
+  { id: 'la', ini: 'LA', name: 'Lucas Andrade', info: '8 anos', resp: 'Renata Andrade (mãe)', next: 'Hoje, 08:00', plan: 'Unimed', status: 'Em atendimento' },
+  { id: 'bs', ini: 'BS', name: 'Beatriz Souza', info: '29 anos', resp: '', next: 'Hoje, 09:00', plan: 'Particular', status: 'Ativo' },
+  { id: 'rc', ini: 'RC', name: 'Rafael Costa', info: '41 anos', resp: '', next: 'Hoje, 10:00', plan: 'Bradesco Saúde', status: 'Ativo' },
+  { id: 'hm', ini: 'HM', name: 'Helena Martins', info: '5 anos', resp: 'Diego Martins (pai)', next: 'Hoje, 10:30', plan: 'SulAmérica', status: 'Aguardando' },
+  { id: 'mv', ini: 'MV', name: 'Marcos Vieira', info: '34 anos', resp: '', next: '17/12, 11:00', plan: 'Particular', status: '2 faltas no mês' },
+  { id: 'sr', ini: 'SR', name: 'Sofia Ramos', info: '11 anos', resp: 'Paula Ramos (mãe)', next: 'Hoje, 10:00', plan: 'Amil', status: 'Ativo' },
+  { id: 'tn', ini: 'TN', name: 'Theo Nunes', info: '6 anos', resp: 'Carolina Nunes (mãe)', next: 'A agendar', plan: 'Particular', status: 'Novo' },
+  { id: 'if', ini: 'IF', name: 'Isabela Freitas', info: '9 anos', resp: 'Marcelo Freitas (pai)', next: 'A agendar', plan: 'Unimed', status: 'Novo' }
+];
+const LINKS0 = { la: ['al', 'cd'], bs: ['pm'], rc: ['jp', 'pm'], hm: ['cd'], mv: ['pm'], sr: ['al', 'pm'], tn: [], if: [] };
+const STORE = 'pratyca_vitta_equipe_v1';
+function loadStore() {
+  try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); if (d && d.links) return { links: d.links, pros: d.pros || [], colors: d.colors || {} }; } } catch (e) {}
+  return null;
+}
+function loadColors() { try { const raw = window.localStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); return (d && d.colors) || {}; } } catch (e) {} return {}; }
+function saveColor(id, color) {
+  let d = null;
+  try { const raw = window.localStorage.getItem(STORE); if (raw) d = JSON.parse(raw); } catch (e) {}
+  if (!d || !d.links) d = { links: LINKS0, pros: [] };
+  d.colors = Object.assign({}, d.colors || {}, { [id]: color });
+  saveStore(d);
+}
+const withColors = (list) => { const c = loadColors(); return list.map((p) => c[p.id] ? Object.assign({}, p, { color: c[p.id] }) : p); };
+const PALETTE = [['#1F5BFF', 'Azul royal'], ['#813F87', 'Roxo'], ['#D6336C', 'Rosa'], ['#E8590C', 'Laranja'], ['#0B7285', 'Petróleo'], ['#4C3FD1', 'Índigo'], ['#1C7ED6', 'Azul-céu'], ['#A61E4D', 'Vinho'], ['#8D5B3A', 'Marrom'], ['#3E4148', 'Grafite']];
+function saveStore(d) { try { window.localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+
+const FIN = 'pratyca_vitta_fin_v1';
+const AGX = 'pratyca_vitta_agenda_v1';
+const FIN_SEED = [
+  { sessionId: '10-0-8', patient: 'Igor Santos', pro: 'Paulo Mendes', when: '10/12 · 16:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'aberto', origem: '' },
+  { sessionId: '10-2-2', patient: 'Helena Martins', pro: 'Carla Dias', when: '10/12 · 10:00', value: 200, method: 'cartao', methodLabel: 'Cartão de crédito · 3x', status: 'aberto', origem: '' },
+  { sessionId: '10-3-8', patient: 'Retorno · João V.', pro: 'Dra. Júlia Prado', when: '10/12 · 16:00', value: 350, method: 'pixp', methodLabel: 'Pix parcelado · 2x · venc. dia 15', status: 'aberto', origem: '' },
+  { sessionId: '10-0-1', patient: 'Beatriz Souza', pro: 'Paulo Mendes', when: '10/12 · 09:00', value: 180, method: 'pix', methodLabel: 'Pix valor integral', status: 'recebido', origem: 'Pix · comprovante validado pelo Agente IA (WhatsApp) em 09/12' },
+  { sessionId: '10-1-2', patient: 'Sofia Ramos', pro: 'Ana Lima', when: '10/12 · 10:00', value: 160, method: 'cartao', methodLabel: 'Cartão de crédito · 1x', status: 'recebido', origem: 'Cartão de crédito · link pago via Agente IA (WhatsApp) em 08/12' }
+];
+function loadFin() { try { const r = window.localStorage.getItem(FIN); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return FIN_SEED.slice(); }
+function saveFin(d) { try { window.localStorage.setItem(FIN, JSON.stringify(d)); } catch (e) {} }
+function loadAgx() { try { const r = window.localStorage.getItem(AGX); if (r) { const d = JSON.parse(r); if (Array.isArray(d)) return d; } } catch (e) {} return []; }
+function saveAgx(d) { try { window.localStorage.setItem(AGX, JSON.stringify(d)); } catch (e) {} }
+const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ORIGEM = { pix: 'Pix · comprovante validado pelo Agente IA (WhatsApp)', pixp: 'Pix parcelado · parcela paga e validada pelo Agente IA (WhatsApp)', cartao: 'Cartão de crédito · link de pagamento pago via Agente IA (WhatsApp)' };
+
+const USERS_KEY = 'pratyca_vitta_users_v1';
+const SESS_KEY = 'pratyca_vitta_sessao_v1';
+const ONLINE_KEY = 'pratyca_vitta_online_v1';
+const MENUS = [['inicio', 'Visão geral'], ['agenda', 'Agenda'], ['pacientes', 'Pacientes'], ['prontuario', 'Prontuário'], ['documentos', 'Documentos'], ['equipe', 'Equipe'], ['financeiro', 'Financeiro'], ['agente', 'Agente IA'], ['config', 'Configurações']];
+const ALL_MENUS = MENUS.map((m) => m[0]);
+const ROLES = {
+  admin: { label: 'Administrador', menus: ALL_MENUS.slice() },
+  recepcao: { label: 'Recepção', menus: ALL_MENUS.filter((m) => m !== 'financeiro') },
+  profissional: { label: 'Profissional', menus: ['inicio', 'agenda', 'prontuario', 'documentos'] }
+};
+const pwHash = (s) => { let h = 5381; const t = 'pratyca:' + String(s || ''); for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const DEMO_PW = 'Vitta@2026';
+const USERS0 = [
+  ['u-mr', 'Dra. Marina Rocha', 'marina@vittaequilibrium.com.br', 'admin', ''],
+  ['u-rc', 'Juliana Alves', 'recepcao@vittaequilibrium.com.br', 'recepcao', ''],
+  ['u-pm', 'Paulo Mendes', 'paulo@vittaequilibrium.com.br', 'profissional', 'pm'],
+  ['u-al', 'Ana Lima', 'ana@vittaequilibrium.com.br', 'profissional', 'al'],
+  ['u-cd', 'Carla Dias', 'carla@vittaequilibrium.com.br', 'profissional', 'cd'],
+  ['u-jp', 'Dra. Júlia Prado', 'julia@vittaequilibrium.com.br', 'profissional', 'jp']
+].map(([id, name, email, role, proId]) => ({ id, name, email, role, proId, menus: ROLES[role].menus.slice(), pw: pwHash(DEMO_PW) }));
+function loadUsers() { try { const r = window.localStorage.getItem(USERS_KEY); if (r) { const d = JSON.parse(r); if (Array.isArray(d) && d.length) return d; } } catch (e) {} return USERS0.map((u) => Object.assign({}, u, { menus: u.menus.slice() })); }
+function saveUsers(list) { try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {} }
+function loadOnline() { try { const r = window.localStorage.getItem(ONLINE_KEY); if (r) return JSON.parse(r) || {}; } catch (e) {} return { 'u-mr': '08:02', 'u-rc': '07:55', 'u-al': '07:58', 'u-pm': '08:40' }; }
+function saveOnline(o) { try { window.localStorage.setItem(ONLINE_KEY, JSON.stringify(o)); } catch (e) {} }
+function sessionId() { try { return window.sessionStorage.getItem(SESS_KEY) || ''; } catch (e) { return ''; } }
+function currentUser() { const list = loadUsers(); return list.find((u) => u.id === sessionId()) || list.find((u) => u.role === 'admin') || list[0]; }
+function signIn(u) { try { window.sessionStorage.setItem(SESS_KEY, u.id); } catch (e) {} const o = loadOnline(); const d = new Date(); o[u.id] = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); saveOnline(o); }
+function signOut() { const id = sessionId(); try { window.sessionStorage.removeItem(SESS_KEY); } catch (e) {} if (id) { const o = loadOnline(); delete o[id]; saveOnline(o); } }
+const can = (u, menu) => menu === 'inicio' || !!(u && (u.menus || []).includes(menu));
+const CLINIC_KEY = 'pratyca_vitta_clinica_v1';
+const WEEK = [[1, 'Segunda', 'Seg'], [2, 'Terça', 'Ter'], [3, 'Quarta', 'Qua'], [4, 'Quinta', 'Qui'], [5, 'Sexta', 'Sex'], [6, 'Sábado', 'Sáb'], [0, 'Domingo', 'Dom']];
+const H0 = 8;
+function hoursDefault() { const h = {}; WEEK.forEach(([w]) => { h[w] = { open: w >= 1 && w <= 5, from: 8, to: 18 }; }); h[6].to = 12; return h; }
+function loadHours() {
+  const h = hoursDefault();
+  try { const r = window.localStorage.getItem(CLINIC_KEY); if (r) { const d = JSON.parse(r); if (d && d.hours) WEEK.forEach(([w]) => { const x = d.hours[w]; if (x && typeof x.from === 'number' && typeof x.to === 'number') h[w] = { open: !!x.open, from: x.from, to: x.to }; }); } } catch (e) {}
+  return h;
+}
+function saveHours(h) { let d = {}; try { const r = window.localStorage.getItem(CLINIC_KEY); if (r) d = JSON.parse(r) || {}; } catch (e) {} d.hours = h; try { window.localStorage.setItem(CLINIC_KEY, JSON.stringify(d)); } catch (e) {} }
+const hl = (s) => String(H0 + s).padStart(2, '0') + ':00';
+const hh = (n) => String(n).padStart(2, '0') + 'h';
+const isOpenSlot = (hrs, w, s) => !!hrs[w].open && H0 + s >= hrs[w].from && H0 + s + 1 <= hrs[w].to;
+function slotRange(hrs) {
+  const open = WEEK.map(([w]) => hrs[w]).filter((x) => x.open && x.to > x.from);
+  const lo = open.length ? Math.min(8, ...open.map((x) => x.from)) : 8;
+  const hi = open.length ? Math.max(18, ...open.map((x) => x.to)) : 18;
+  return Array.from({ length: hi - lo }, (_, i) => lo - H0 + i);
+}
+function hoursText(hrs) {
+  const parts = []; let run = null;
+  WEEK.forEach(([w, , ab]) => {
+    const x = hrs[w]; const key = x.open ? x.from + '-' + x.to : '';
+    if (run && run.key === key) { run.last = ab; return; }
+    run = { key, first: ab, last: ab, x }; parts.push(run);
+  });
+  const open = parts.filter((p) => p.key);
+  if (!open.length) return 'Clínica fechada todos os dias';
+  return open.map((p) => (p.first === p.last ? p.first : p.first + ' a ' + p.last) + ' · ' + hh(p.x.from) + ' às ' + hh(p.x.to)).join(' · ');
+}
+const DOWS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOWS_FULL = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const ROOMS = [
+  { ini: 'S1', name: 'Sala 1', short: 'Sala 1 · Consultório', bg: '#1F5BFF' },
+  { ini: 'S2', name: 'Sala 2', short: 'Sala 2 · Fono', bg: '#813F87' },
+  { ini: 'S3', name: 'Sala 3', short: 'Sala 3 · Sensorial', bg: '#0E0E10' },
+  { ini: 'S4', name: 'Sala 4', short: 'Sala 4 · Consultório', bg: '#163BB0' }
+];
+const STC = {
+  'Confirmada': ['#E6EDFF', '#0E2A80', '#1F5BFF'],
+  'Realizada': ['#0E0E10', '#FFFFFF', '#0E0E10'],
+  'Aguardando': ['#F4F5F7', '#3E4148', '#A9B0BC'],
+  'Falta': ['#FDECEC', '#8A1C13', '#E5484D'],
+  'Cancelada': ['#FFFFFF', '#5F636B', '#C9CBD1']
+};
+const TODAY = 10;
+const TAG_OK = 'display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; background: #DDF3E4; color: #1B6E35';
+const TAG_WAIT = 'display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; background: #FFF1B8; color: #7A5600';
+const TAG_NONE = 'display: inline-flex; align-self: flex-start; font-size: 10px; font-weight: 700; ';
+function tagOf(status) {
+  if (status === 'Confirmada') return { tag: 'Confirmada', style: TAG_OK, dot: '#2FA24F' };
+  if (status === 'Realizada') return { tag: 'Confirmada · realizada', style: TAG_OK, dot: '#2FA24F' };
+  if (status === 'Aguardando') return { tag: 'Aguardando confirmação', style: TAG_WAIT, dot: '#E0B100' };
+  if (status === 'Falta') return { tag: 'Falta', style: TAG_NONE + 'color: #B42318', dot: '#E5484D' };
+  return { tag: 'Cancelada', style: TAG_NONE + 'color: #5F636B', dot: '#A9B0BC' };
+}
+const tint = (c, a) => { const h = c.replace('#', ''); const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')'; };
+const dow = (d) => new Date(2026, 11, d).getDay();
+const NAMES = ['Beatriz Souza','Marcos Vieira','Fernanda Reis','Igor Santos','Lucas Andrade','Sofia Ramos','Helena Martins','Theo Nunes','Laura Nunes','Rafael Costa','Camila Rocha','Isabela Freitas','Pedro Henrique','João Victor','Manuela Dias','Davi Lopes'];
+const BASE10 = [
+  [0, 1, 1, 'Beatriz Souza', 'Sala 1', 'Confirmada'], [0, 3, 1, 'Marcos Vieira', 'Sala 1', 'Falta'], [0, 6, 1, 'Fernanda Reis', 'Online', 'Confirmada'], [0, 8, 1, 'Igor Santos', 'Sala 1', 'Aguardando'],
+  [1, 0, 1, 'Lucas Andrade', 'Sala 2', 'Realizada'], [1, 2, 1, 'Sofia Ramos', 'Sala 2', 'Confirmada'], [1, 6, 2, 'Avaliação · Pedro H.', 'Sala 2', 'Confirmada'],
+  [2, 2, 1, 'Helena Martins', 'Sala 3', 'Aguardando'], [2, 5, 1, 'Theo Nunes', 'Sala 3', 'Cancelada'], [2, 7, 1, 'Laura Nunes', 'Sala 3', 'Confirmada'],
+  [3, 2, 1, 'Rafael Costa', 'Sala 4', 'Confirmada'], [3, 4, 1, 'Camila Rocha', 'Online', 'Confirmada'], [3, 8, 1, 'Retorno · João V.', 'Sala 4', 'Aguardando']
+];
+function genDay(d, hrs) {
+  const keep = (x) => isOpenSlot(hrs, dow(x.day), x.start);
+  if (d === TODAY) return BASE10.map((r) => ({ day: d, col: r[0], start: r[1], len: r[2], patient: r[3], where: r[4], status: r[5] })).filter(keep);
+  const w = dow(d);
+  if (!hrs[w].open) return [];
+  const out = [];
+  for (let c = 0; c < 4; c++) {
+    for (let h = hrs[w].from - H0; h < hrs[w].to - H0; h++) {
+      const k = (d * 13 + c * 7 + h * 11) % 17;
+      if (k > 5) continue;
+      let status;
+      if (d < TODAY) status = k === 0 ? 'Falta' : k === 1 ? 'Cancelada' : 'Realizada';
+      else if (d <= TODAY + 7) status = k <= 1 ? 'Aguardando' : 'Confirmada';
+      else status = k === 0 ? 'Confirmada' : 'Aguardando';
+      out.push({ day: d, col: c, start: h, len: 1, patient: NAMES[(d * 3 + c * 5 + h) % NAMES.length], where: c === 3 && h % 3 === 0 ? 'Online' : 'Sala ' + (c + 1), status });
+    }
+  }
+  return out;
+}
+function buildMonth(hrs) { const m = []; for (let d = 1; d <= 31; d++) m.push(...genDay(d, hrs)); return m; }
+const dateLabel = (d) => DOWS_FULL[dow(d)] + ', ' + d + ' de dezembro';
+function installA11y() {
+  if (window.__pratycaA11y) return;
+  window.__pratycaA11y = true;
+  const FOC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const topDialog = () => { const d = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); return d.length ? d[d.length - 1] : null; };
+  let opener = null, current = null;
+  const sync = () => {
+    const d = topDialog();
+    if (d && d !== current) {
+      if (!current) opener = document.activeElement;
+      current = d;
+      if (!d.contains(document.activeElement)) { const f = d.querySelector('input:not([type="hidden"]),select,textarea') || d.querySelector(FOC); if (f) setTimeout(() => f.focus(), 0); }
+    } else if (!d && current) {
+      current = null;
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => {
+    const d = topDialog();
+    if (!d) return;
+    if (e.key === 'Escape') {
+      const b = d.querySelector('button[aria-label="Fechar"]') || Array.from(d.querySelectorAll('button')).find((x) => /^(Cancelar|Fechar)$/.test(x.textContent.trim()));
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'Tab') {
+      const els = Array.from(d.querySelectorAll(FOC)).filter((x) => x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+const scrollStrip = (id, dir) => () => { const el = document.getElementById(id); if (el) el.scrollBy({ left: dir * Math.max(200, el.clientWidth * 0.8), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+class Component extends DCLogic {
+  componentDidMount() { installA11y(); }
+  flash(msg, extra) {
+    this.setState(Object.assign({ toast: msg }, extra || {}));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const store = loadStore();
+    const pros = withColors(PROS0.concat((store && store.pros) || []));
+    const period = st.period || 'dia';
+    const day = st.day || TODAY;
+    const me = currentUser();
+    const lockPro = me.role === 'profissional' && me.proId ? me.proId : '';
+    const proF = lockPro || st.pro || 'todos';
+    const bySala = !!st.sala;
+    const overrides = st.overrides || {};
+    const seg = (on) => 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+    const fin = loadFin();
+    const finBy = Object.fromEntries(fin.map((f) => [f.sessionId, f]));
+    const hrs = loadHours();
+    const SL = slotRange(hrs);
+    const dayOpen = (d) => !!hrs[dow(d)].open;
+    const openSlots = (d) => SL.filter((x) => isOpenSlot(hrs, dow(d), x));
+    const nextOpenDay = (d) => { for (let x = d; x <= 31; x++) if (dayOpen(x)) return x; for (let x = d; x >= 1; x--) if (dayOpen(x)) return x; return d; };
+    const HATCH = 'repeating-linear-gradient(135deg, #F1F2F4 0 6px, #F8F9FA 6px 12px)';
+    const all = buildMonth(hrs).concat(loadAgx()).map((a) => {
+      const id = a.day + '-' + a.col + '-' + a.start;
+      const p = pros[a.col] || pros[0];
+      const paid = finBy[id] && finBy[id].status === 'recebido';
+      const status = overrides[id] || (paid && a.status === 'Aguardando' ? 'Confirmada' : a.status);
+      return Object.assign({}, a, { id, status, pro: p.name, proIni: p.ini, proId: p.id, color: p.color || '#3E4148', time: hl(a.start) });
+    });
+    const proIdx = pros.findIndex((p) => p.id === proF);
+    const visible = all.filter((a) => proF === 'todos' || a.proId === proF);
+    const pick = (id) => () => this.setState({ sel: id });
+    // week range (Mon..Sun) containing day
+    const wd = dow(day);
+    const monday = day - ((wd + 6) % 7);
+    const weekDays = [0, 1, 2, 3, 4, 5, 6].map((i) => monday + i);
+    let shown;
+    if (period === 'dia') shown = visible.filter((a) => a.day === day);
+    else if (period === 'semana') shown = visible.filter((a) => a.day >= monday && a.day <= monday + 6);
+    else shown = visible;
+    const count = (name) => shown.filter((x) => x.status === name).length;
+    // day grid columns
+    let cols;
+    if (bySala) cols = ROOMS;
+    else cols = (proF === 'todos' ? pros.slice(0, 4) : [pros[proIdx]]).map((p) => ({ ini: p.ini, short: p.name + ' · ' + p.spec, bg: p.color, id: p.id }));
+    const colIndex = (a) => {
+      if (bySala) { const r = ROOMS.findIndex((x) => x.name === a.where); return r < 0 ? 3 : r; }
+      return proF === 'todos' ? a.col : 0;
+    };
+    const dayList = shown.filter((a) => period === 'dia' && SL.includes(a.start));
+    const dayAppts = dayList.map((a) => {
+      const t = tagOf(a.status), off = a.status === 'Cancelada' || a.status === 'Falta';
+      return {
+        patient: a.patient, time: a.time, where: bySala ? a.proIni + ' · ' + a.where : a.where, tag: t.tag, tagStyle: t.style, pick: pick(a.id),
+        style: 'border: 0; font: inherit; text-align: left; cursor: pointer; color: #0E0E10; ' + (st.sel === a.id ? 'outline: 1.5px solid #0E0E10; outline-offset: 1px; ' : '') + 'grid-column: ' + (colIndex(a) + 2) + '; grid-row: ' + (a.start - SL[0] + 2) + ' / span ' + a.len + '; margin: 3px 0; border-radius: 0 6px 6px 0; padding: 5px 10px; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; overflow: hidden; line-height: 1.25; background: ' + tint(a.color, off ? 0.05 : 0.10) + '; border-left: 2px solid ' + a.color + (off ? '; opacity: 0.6' : '') + (a.status === 'Cancelada' ? '; text-decoration: line-through' : '')
+      };
+    });
+    const n = cols.length;
+    // week cells: rows of [hour label, 7 day cells]
+    const weekCells = [];
+    SL.forEach((h) => {
+      const label = hl(h);
+      weekCells.push({ isHour: true, label, items: [], style: 'padding: 6px 4px; border-bottom: 1px solid #EEF0F3; min-height: 54px' });
+      weekDays.forEach((d) => {
+        const items = shown.filter((a) => a.day === d && a.start === h).map((a) => ({
+          ini: a.proIni, patient: a.patient.split(' ')[0], title: a.patient + ' · ' + a.pro + ' · ' + tagOf(a.status).tag, pick: pick(a.id),
+          style: 'display: flex; align-items: center; gap: 5px; width: 100%; text-align: left; border: 0; cursor: pointer; font: inherit; font-size: 11px; padding: 3px 6px; border-radius: 0 4px 4px 0; white-space: nowrap; overflow: hidden; color: #0E0E10; ' + (st.sel === a.id ? 'outline: 1.5px solid #0E0E10; ' : '') + 'border-left: 2px solid ' + a.color + '; background: ' + tint(a.color, 0.10) + ((a.status === 'Cancelada' || a.status === 'Falta') ? '; opacity: 0.55' : ''), dotStyle: 'width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: ' + tagOf(a.status).dot
+        }));
+        weekCells.push({ isHour: false, label: '', items, style: 'padding: 4px; border-bottom: 1px solid #EEF0F3; border-left: 1px solid #EEF0F3; min-height: 54px; display: flex; flex-direction: column; gap: 3px; background: ' + (!isOpenSlot(hrs, dow(d), h) ? HATCH : d === TODAY ? '#F8FAFF' : '#FFFFFF') });
+      });
+    });
+    // month cells (Mon-first)
+    const firstDow = (dow(1) + 6) % 7;
+    const monthCells = [];
+    for (let i = 0; i < firstDow; i++) monthCells.push({ blank: true, num: '', has: false, shut: false, count: '', dots: [], numStyle: '', style: 'min-height: 92px; border-radius: 14px; background: transparent; border: 0', open: () => {} });
+    for (let d = 1; d <= 31; d++) {
+      const list = visible.filter((a) => a.day === d);
+      const grp = [['Confirmadas', ['Confirmada', 'Realizada'], '#2FA24F'], ['Aguardando confirmação', ['Aguardando'], '#E0B100'], ['Faltas', ['Falta'], '#E5484D'], ['Canceladas', ['Cancelada'], '#A9B0BC']];
+      const by = grp.map(([nm, sts, c]) => [nm, list.filter((a) => sts.includes(a.status)).length, c]).filter((x) => x[1]);
+      const isT = d === TODAY;
+      const shut = !dayOpen(d);
+      monthCells.push({
+        blank: false, num: String(d), has: list.length > 0, shut,
+        count: list.length + (list.length === 1 ? ' sessão' : ' sessões'),
+        dots: by.map(([nm, k, c]) => ({ t: nm + ': ' + k, s: 'width: ' + Math.min(6 + k * 3, 28) + 'px; height: 8px; border-radius: 4px; background: ' + c })),
+        numStyle: 'font-size: 13px; font-weight: 700; ' + (isT ? 'background: #1F5BFF; color: #FFFFFF; border-radius: 999px; padding: 2px 8px; align-self: flex-start' : 'color: #0E0E10'),
+        style: 'min-height: 92px; border-radius: 14px; border: 1px solid ' + (isT ? '#1F5BFF' : '#EEF0F3') + '; background: ' + (shut ? HATCH : '#FFFFFF') + '; padding: 8px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; text-align: left; font: inherit; cursor: pointer',
+        open: () => this.setState({ period: 'dia', day: d })
+      });
+    }
+    const sel = all.find((x) => x.id === st.sel);
+    const nDay = st.nDay || day;
+    const isRec = !!st.rec;
+    const recN = Math.max(4, st.recN || 4);
+    const busyAt = (d, c, h) => all.some((x) => x.day === d && x.col === c && x.start <= h && h < x.start + x.len && x.status !== 'Cancelada');
+    const fmt = (d) => { const dt = new Date(2026, 11, d); return String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0'); };
+    const nPro = st.nPro || 0;
+    const nSlots = openSlots(nDay);
+    const nHour = nSlots.includes(st.nHour) ? st.nHour : (nSlots.length ? nSlots[0] : 0);
+    const nextFree = (d, c, h) => { const os = openSlots(d); const after = os.filter((x) => x > h && !busyAt(d, c, x)); if (after.length) return after[0]; const before = os.filter((x) => x < h && !busyAt(d, c, x)); return before.length ? before[before.length - 1] : null; };
+    const choice = st.recChoice || {};
+    const recPlan = (isRec ? Array.from({ length: recN }, (_, i) => nDay + 7 * i) : [nDay]).map((d) => {
+      const busy = busyAt(d, nPro, nHour);
+      const alt = busy ? nextFree(d, nPro, nHour) : null;
+      const mode = !busy ? 'ok' : (choice[d] === 'skip' || alt === null) ? 'skip' : 'alt';
+      return { d, label: fmt(d), busy, alt, mode, hour: mode === 'alt' ? alt : nHour };
+    });
+    const pay = st.pay || '';
+    const valorNum = Number(String(st.valor || '').replace(/\./g, '').replace(',', '.')) || 0;
+    const nSess = recPlan.filter((r) => r.mode !== 'skip').length;
+    const total = valorNum * nSess;
+    const pixN = st.pixN || 3, cardN = st.cardN || 1;
+    const pixVenc = st.pixVenc || '2026-12-15';
+    const vencDate = (i) => { const [y, m, d] = pixVenc.split('-').map(Number); const dt = new Date(y, m - 1 + i, d); return String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + dt.getFullYear(); };
+    const payLabel = pay === 'pix' ? 'Pix valor integral' : pay === 'pixp' ? 'Pix parcelado · ' + pixN + 'x · 1º venc. ' + vencDate(0) : pay === 'cartao' ? 'Cartão de crédito · ' + cardN + 'x' : '';
+    const seg2 = (on) => 'height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (on ? '#1F5BFF' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+    const setStatus = (label) => () => this.flash('Status alterado para ' + label.toLowerCase(), { overrides: Object.assign({}, overrides, { [st.sel]: label }) });
+    const proName = proF === 'todos' ? 'Todos os profissionais' : pros[proIdx].name;
+    const shift = (dir) => () => {
+      if (period === 'mes') { this.flash('Neste protótipo há dados só de dezembro'); return; }
+      const step = period === 'semana' ? 7 : 1;
+      let nd = day + dir * step;
+      if (nd < 1 || nd > 31) { this.flash('Neste protótipo há dados só de dezembro'); return; }
+      this.setState({ day: nd, sel: null });
+    };
+    const titles = {
+      dia: dateLabel(day),
+      semana: Math.max(monday, 1) + ' a ' + Math.min(monday + 6, 31) + ' de dezembro',
+      mes: 'Dezembro de 2026'
+    };
+    return {
+      crumb: 'Agenda › ' + ({ dia: 'Dia', semana: 'Semana', mes: 'Mês' }[period]) + ' › ' + proName,
+      title: titles[period],
+      prev: shift(-1), next: shift(1),
+      today: () => this.setState({ day: TODAY, sel: null }),
+      periods: [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']].map(([k, label]) => ({ label, on: period === k ? 'true' : 'false', style: seg(period === k), pick: () => this.setState({ period: k, sel: null }) })),
+      isDia: period === 'dia', isSemana: period === 'semana', isMes: period === 'mes',
+      byProf: () => this.setState({ sala: false }),
+      bySala: () => this.setState({ sala: true }),
+      profStyle: seg(!bySala), salaStyle: seg(bySala),
+      chipsPrev: scrollStrip('pro-chips', -1), chipsNext: scrollStrip('pro-chips', 1),
+      proChips: (lockPro ? [] : [{ id: 'todos', ini: '', label: 'Todos', sub: pros.length + ' profissionais', color: '#0E0E10' }]).concat(pros.filter((p) => !lockPro || p.id === lockPro).map((p) => ({ id: p.id, ini: p.ini, label: p.name.replace('Dra. ', ''), sub: p.spec, color: p.color }))).map((c) => {
+        const on = proF === c.id;
+        return {
+          ini: c.ini, label: c.label, sub: c.sub, on: on ? 'true' : 'false',
+          pick: () => this.setState({ pro: c.id, sel: null }),
+          style: 'display: inline-flex; flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px ' + (c.ini ? '4px' : '14px') + '; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? '#0E0E10' : '#E3E5EA') + '; background: ' + (on ? '#0E0E10' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E0E10'),
+          avStyle: 'width: 34px; height: 34px; border-radius: 50%; background: ' + c.color + '; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 0 2px ' + (on ? '#0E0E10' : '#FFFFFF'),
+          subStyle: 'font-size: 11px; font-weight: 400; color: ' + (on ? '#C9CBD1' : '#5F636B')
+        };
+      }),
+      gridStyle: 'min-width: ' + (n > 1 ? 720 : 420) + 'px; display: grid; grid-template-columns: 56px repeat(' + n + ', minmax(0, 1fr)); grid-template-rows: 40px repeat(' + SL.length + ', 64px); column-gap: 10px; background-image: repeating-linear-gradient(to bottom, #EEF0F3 0 1px, transparent 1px 64px); background-position: 0 40px; background-repeat: no-repeat; background-size: 100% 640px',
+      cols,
+      hours: SL.map((x, i) => ({ label: hl(x), row: i + 2 })),
+      closedCells: period !== 'dia' ? [] : SL.map((x, i) => ({ x, i })).filter((o) => !isOpenSlot(hrs, dow(day), o.x)).map((o) => ({ style: 'grid-column: 2 / -1; grid-row: ' + (o.i + 2) + '; margin: 1px 0; border-radius: 6px; background: ' + HATCH })),
+      dayClosed: period === 'dia' && !dayOpen(day),
+      dayClosedText: 'Clínica fechada ' + (dow(day) === 0 ? 'aos domingos' : dow(day) === 6 ? 'aos sábados' : 'neste dia') + '. Este dia não é oferecido para agendamento.',
+      hoursLine: 'Funcionamento: ' + hoursText(hrs),
+      dayAppts,
+      dayEmpty: period === 'dia' && dayAppts.length === 0,
+      weekDays: weekDays.map((d) => ({
+        dow: DOWS[dow(d)] + (dayOpen(d) ? '' : ' · fechado'), num: d >= 1 && d <= 31 ? String(d) : '—',
+        open: () => d >= 1 && d <= 31 && this.setState({ period: 'dia', day: d }),
+        style: 'border: 0; border-left: 1px solid #EEF0F3; border-bottom: 1px solid #EEF0F3; background: ' + (d === TODAY ? '#EEF3FF' : '#FFFFFF') + '; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: inherit; cursor: pointer; color: ' + (d === TODAY ? '#1F4FE0' : '#0E0E10')
+      })),
+      weekCells,
+      dows: ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'].map((l) => ({ l })),
+      monthCells,
+      hasSel: !!sel,
+      sel: sel ? Object.assign({}, sel, { dateLabel: dateLabel(sel.day) }) : { patient: '', time: '', where: '', pro: '', status: '', dateLabel: '' },
+      clearSel: () => this.setState({ sel: null }),
+      selPay: !!(sel && finBy[sel.id]),
+      selPayOpen: !!(sel && finBy[sel.id] && finBy[sel.id].status === 'aberto'),
+      selPayStatus: sel && finBy[sel.id] ? (finBy[sel.id].status === 'aberto' ? 'Pagamento em aberto · ' + brl(finBy[sel.id].value) : 'Pago · ' + brl(finBy[sel.id].value)) : '',
+      selPayLine: sel && finBy[sel.id] ? (finBy[sel.id].status === 'aberto' ? finBy[sel.id].methodLabel : finBy[sel.id].origem) : '',
+      selPayBg: sel && finBy[sel.id] && finBy[sel.id].status === 'recebido' ? '#EEF8EE' : '#FFF4E5',
+      selPayFg: sel && finBy[sel.id] && finBy[sel.id].status === 'recebido' ? '#1E6B2A' : '#8A4B00',
+      confirmPay: () => {
+        if (!sel) return;
+        const list = loadFin().map((f) => f.sessionId === sel.id ? Object.assign({}, f, { status: 'recebido', origem: (ORIGEM[f.method] || 'Pagamento confirmado') + ' em ' + fmt(TODAY) }) : f);
+        saveFin(list);
+        this.flash('Pagamento confirmado: sessão confirmada e valor recebido', { tick: Date.now() });
+      },
+      statusBtns: [['Marcar realizada', 'Realizada'], ['Falta', 'Falta'], ['Cancelar', 'Cancelada']].map(([label, value]) => ({ label, pick: setStatus(value) })),
+      summaryLabel: 'Sessões ' + ({ dia: 'no dia', semana: 'na semana', mes: 'no mês' }[period]) + (proF === 'todos' ? '' : ' · ' + proName),
+      summaryN: String(shown.filter((a) => a.status !== 'Cancelada').length),
+      summarySub: count('Confirmada') + ' confirmadas · ' + count('Aguardando') + ' aguardando · ' + count('Falta') + ' faltas',
+      proOpts: pros.slice(0, 4).map((p, i) => ({ v: String(i), label: p.name + ' · ' + p.spec })),
+      dayIso: '2026-12-' + String(day).padStart(2, '0'),
+      nDateIso: '2026-12-' + String(nDay).padStart(2, '0'),
+      setDate: (e) => { const m = /^2026-12-(\d{2})$/.exec(e.target.value || ''); if (!m) { this.flash('Neste protótipo, escolha uma data de dezembro'); return; } const d = Number(m[1]); if (!dayOpen(d)) { this.flash('A clínica não abre ' + (dow(d) === 0 ? 'aos domingos' : dow(d) === 6 ? 'aos sábados' : 'nesse dia') + '. Escolha outra data.'); return; } this.setState({ nDay: d, conflict: false }); },
+      nHourV: String(nHour),
+      nHourOpts: nSlots.map((x) => ({ v: String(x), label: hl(x) })),
+      nHoursLine: 'Horários de ' + DOWS_FULL[dow(nDay)].toLowerCase() + ': ' + hh(hrs[dow(nDay)].from) + ' às ' + hh(hrs[dow(nDay)].to),
+      valor: st.valor || '',
+      setValor: (e) => this.setState({ valor: e.target.value }),
+      payOpts: [['pix', 'Pix valor integral', 'cobrança única'], ['pixp', 'Pix parcelado', 'parcelas mensais'], ['cartao', 'Cartão de crédito', 'em até 12x']].map(([k, label, sub]) => {
+        const on = pay === k;
+        return { label, sub, on: on ? 'true' : 'false', pick: () => this.setState({ pay: k, payErr: '' }),
+          style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; padding: 8px 16px; border-radius: 14px; font: inherit; cursor: pointer; flex: 1 1 150px; text-align: left; border: 1px solid ' + (on ? '#1F5BFF' : '#E3E5EA') + '; background: ' + (on ? '#1F5BFF' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E0E10'),
+          subStyle: 'font-size: 11px; color: ' + (on ? '#DCE5FF' : '#5F636B') };
+      }),
+      isPixP: pay === 'pixp', isCartao: pay === 'cartao', hasPay: !!pay,
+      pixN: String(pixN), setPixN: (e) => this.setState({ pixN: Number(e.target.value) || 2 }),
+      pixVenc, setPixVenc: (e) => this.setState({ pixVenc: e.target.value || '2026-12-15' }),
+      pixSched: Array.from({ length: pixN }, (_, i) => ({ label: (i + 1) + 'ª · ' + vencDate(i) + (total ? ' · ' + brl(total / pixN) : '') })),
+      cardN: String(cardN), setCardN: (e) => this.setState({ cardN: Number(e.target.value) || 1 }),
+      payCalc: nSess + (nSess === 1 ? ' sessão' : ' sessões') + ' × ' + brl(valorNum) + (pay === 'pixp' ? ' · ' + pixN + 'x de ' + brl(total / pixN) : pay === 'cartao' ? ' · ' + cardN + 'x de ' + brl(total / cardN) : ' · pagamento único'),
+      payTotal: 'Total ' + brl(total),
+      payErr: st.payErr || '',
+      isRec, recN: String(recN), recMore: String(recN - 1),
+      recOff: () => this.setState({ rec: false, conflict: false }),
+      recOn: () => this.setState({ rec: true, conflict: false }),
+      recOffOn: isRec ? 'false' : 'true', recOnOn: isRec ? 'true' : 'false',
+      recOffStyle: seg2(!isRec), recOnStyle: seg2(isRec),
+      setRecN: (e) => this.setState({ recN: Math.max(4, Number(e.target.value) || 4) }),
+      recDates: recPlan.map((r, i) => ({
+        label: (i + 1) + 'ª · ' + r.label + ' · ' + (r.mode === 'skip' ? 'não agendar' : hl(r.hour)),
+        title: r.mode === 'ok' ? 'Horário livre' : r.mode === 'alt' ? 'Horário ajustado por conflito' : 'Data não será agendada',
+        style: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; ' + (r.mode === 'ok' ? 'background: #E6EDFF; color: #1F4FE0' : r.mode === 'alt' ? 'background: #FFF4E5; color: #8A4B00; box-shadow: inset 0 0 0 1.5px #F5B95C' : 'background: #F4F5F7; color: #5F636B; text-decoration: line-through')
+      })),
+      recConfs: (isRec ? recPlan : []).filter((r) => r.busy).map((r) => {
+        const pill = (on) => 'min-height: 44px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? '#0E0E10' : '#E3E5EA') + '; background: ' + (on ? '#0E0E10' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+        return {
+          text: r.label + ' às ' + hl(nHour) + ' já está ocupado. ' + (r.alt === null ? 'Não há outro horário livre nesse dia.' : 'Próximo horário livre: ' + hl(r.alt) + '.'),
+          hasAlt: r.alt !== null,
+          altLabel: r.alt === null ? '' : 'Agendar às ' + hl(r.alt),
+          altOn: r.mode === 'alt' ? 'true' : 'false', skipOn: r.mode === 'skip' ? 'true' : 'false',
+          altStyle: pill(r.mode === 'alt'), skipStyle: pill(r.mode === 'skip'),
+          useAlt: () => this.setState({ recChoice: Object.assign({}, choice, { [r.d]: 'alt' }) }),
+          skip: () => this.setState({ recChoice: Object.assign({}, choice, { [r.d]: 'skip' }) })
+        };
+      }),
+      conflictText: (() => { const a = nextFree(nDay, nPro, nHour); return 'Esse profissional já tem sessão às ' + hl(nHour) + ' nesse dia.' + (a === null ? ' Não há outro horário livre nesse dia.' : ' Próximo horário livre: ' + hl(a) + '.'); })(),
+      singleAlt: nextFree(nDay, nPro, nHour) !== null,
+      singleAltLabel: (() => { const a = nextFree(nDay, nPro, nHour); return a === null ? '' : 'Usar ' + hl(a); })(),
+      useSingleAlt: () => { const a = nextFree(nDay, nPro, nHour); if (a !== null) this.setState({ nHour: a, conflict: false }); },
+      showNew: !!st.showNew,
+      openNew: () => this.setState({ showNew: true, conflict: false, nPro: proIdx >= 0 && proIdx < 4 ? proIdx : 0, nDay: nextOpenDay(day), nHour: undefined, rec: false, recN: 4, recChoice: {}, pay: '', valor: '' }),
+      closeNew: () => this.setState({ showNew: false }),
+      conflict: !!st.conflict,
+      setPatient: (e) => this.setState({ nPatient: e.target.value }),
+      setPro: (e) => this.setState({ nPro: Number(e.target.value), conflict: false }),
+      setHour: (e) => this.setState({ nHour: Number(e.target.value), conflict: false }),
+      saveNew: () => {
+        const col = st.nPro || 0, row = nHour;
+        if (!dayOpen(nDay) || !isOpenSlot(hrs, dow(nDay), row)) { this.flash('Data ou horário fora do funcionamento da clínica'); return; }
+        if (!valorNum) { this.flash('Informe o valor por sessão'); return; }
+        if (!pay) { this.flash('Escolha a forma de pagamento do paciente'); return; }
+        let plan;
+        if (!isRec) {
+          if (busyAt(nDay, col, row)) { this.setState({ conflict: true }); return; }
+          plan = [{ d: nDay, hour: row }];
+        } else {
+          plan = recPlan.filter((r) => r.mode !== 'skip').map((r) => ({ d: r.d, hour: r.hour }));
+          if (!plan.length) { this.flash('Nenhuma data disponível para agendar'); return; }
+        }
+        const patient = st.nPatient || 'Beatriz Souza';
+        const recs = plan.map((r) => ({ day: r.d, col, start: r.hour, len: 1, patient, where: 'Sala ' + (col + 1), status: 'Aguardando' }));
+        saveAgx(loadAgx().concat(recs));
+        const proNm = (pros[col] || pros[0]).name;
+        const items = recs.map((r) => ({ sessionId: r.day + '-' + col + '-' + r.start, patient, pro: proNm, when: fmt(r.day) + ' · ' + hl(r.start), value: valorNum, method: pay, methodLabel: payLabel, status: 'aberto', origem: '' }));
+        const keep = loadFin().filter((f) => !items.some((it) => it.sessionId === f.sessionId));
+        saveFin(keep.concat(items));
+        const moved = isRec ? recPlan.filter((r) => r.mode === 'alt').length : 0;
+        this.flash((recs.length === 1 ? 'Sessão agendada' : recs.length + ' sessões agendadas') + ' · ' + brl(valorNum * recs.length) + ' em aberto no financeiro' + (moved ? ' · ' + moved + ' em horário ajustado' : ''), { showNew: false, recChoice: {}, pay: '', valor: '', sel: recs[0].day + '-' + col + '-' + recs[0].start, day: recs[0].day });
+      },
+      sendReminders: () => this.flash('Lembretes enviados para 4 pacientes'),
+      toast: st.toast || '',
+      legend: [
+        { name: 'Confirmada (pagamento confirmado)', n: count('Confirmada') + count('Realizada'), sw: 'width: 14px; height: 10px; border-radius: 3px; background: #DDF3E4' },
+        { name: 'Aguardando confirmação', n: count('Aguardando'), sw: 'width: 14px; height: 10px; border-radius: 3px; background: #FFF1B8' },
+        { name: 'Falta', n: count('Falta'), sw: 'width: 14px; height: 14px; border-radius: 3px; background: #FDECEC; border-left: 2px solid #E5484D' },
+        { name: 'Cancelada', n: count('Cancelada'), sw: 'width: 14px; height: 14px; border-radius: 3px; background: #F4F5F7' }
+      ],
+      proLegend: (proF === 'todos' ? pros : [pros[proIdx]]).map((p) => ({ name: p.name, sw: 'width: 14px; height: 14px; border-radius: 4px; background: ' + p.color })),
+      selTag: sel ? tagOf(sel.status).tag : '', selTagStyle: sel ? tagOf(sel.status).style : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

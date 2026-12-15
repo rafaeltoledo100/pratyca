@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prátyca — Entrar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:focus-visible{outline:2px solid #1F5BFF;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:#0E0E10;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none}.skip-link:focus{left:16px}
+
+body{margin:0;background:#E9EBEF}
+a{color:#1F4FE0}a:hover{color:#163BB0}
+input:focus{outline:2px solid #1F5BFF;outline-offset:1px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 100vh; background: #E9EBEF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0E0E10">
+  <section style="flex: 1 1 420px; min-height: 560px; background: #0E0E10; color: #FFFFFF; border-radius: 28px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; height: 44px; border-radius: 14px; background: #1F5BFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h6a5 5 0 0 1 0 10H7"></path><path d="M13 14l4 6"></path></svg>
+      </div>
+      <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em">Prátyca</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 460px">
+      <h1 style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em">A rotina da sua clínica, organizada em um só lugar.</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CBD1">Agenda, prontuário por especialidade, documentos e financeiro para psicologia, fonoaudiologia, terapia ocupacional e psiquiatria.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+        <span style="padding: 8px 14px; border-radius: 999px; background: #1F5BFF; font-size: 12px; font-weight: 600">Psicologia</span>
+        <span style="padding: 8px 14px; border-radius: 999px; background: #26272C; font-size: 12px; font-weight: 600">Fonoaudiologia</span>
+        <span style="padding: 8px 14px; border-radius: 999px; background: #26272C; font-size: 12px; font-weight: 600">Terapia ocupacional</span>
+        <span style="padding: 8px 14px; border-radius: 999px; background: #26272C; font-size: 12px; font-weight: 600">Psiquiatria</span>
+      </div>
+    </div>
+    <span style="font-size: 12px; color: #A9B0BC">Dados de saúde protegidos conforme a LGPD.</span>
+  </section>
+
+  <section style="flex: 1 1 420px; min-height: 560px; background: #F4F5F7; border-radius: 28px; padding: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+    <div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px">
+      <sc-if value="{{isClinic}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; font-weight: 700; color: #1F4FE0; letter-spacing: 0.06em">PASSO 2 DE 2</span>
+        <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Cadastre sua clínica</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3E4148">Você será a administradora e poderá convidar a equipe depois.</p>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Nome da clínica
+          <input value="Clínica Vitta Equilibrium" style="min-height: 46px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">CNPJ
+          <input placeholder="00.000.000/0000-00" style="min-height: 46px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+        </label>
+        <a href="Configuracoes.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Criar clínica</a>
+      </sc-if>
+      <sc-if value="{{isAuth}}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{heading}}</h2>
+        <div role="tablist" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E5EA; align-self: flex-start">
+          <button type="button" role="tab" onClick="{{toLogin}}" style="{{loginTab}}">Entrar</button>
+          <button type="button" role="tab" onClick="{{toSignup}}" style="{{signupTab}}">Criar conta</button>
+        </div>
+        <sc-if value="{{isSignup}}" hint-placeholder-val="{{ false }}">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Seu nome
+            <input style="min-height: 46px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+          </label>
+        </sc-if>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">E-mail
+          <input type="email" autocomplete="username" placeholder="voce@clinica.com.br" value="{{email}}" onChange="{{setEmail}}" style="min-height: 46px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #3E4148">Senha
+          <input type="password" autocomplete="current-password" placeholder="••••••••" value="{{pw}}" onChange="{{setPw}}" style="min-height: 46px; border: 1px solid #E3E5EA; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF">
+        </label>
+        <sc-if value="{{isSignup}}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{toClinic}}" style="min-height: 48px; border: 0; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Criar conta</button>
+        </sc-if>
+        <sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #B42318">{{err}}</span></sc-if>
+          <a href="{{enterHref}}" onClick="{{enter}}" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #1F5BFF; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Entrar</a>
+          <a href="#" style="align-self: center; font-size: 13px; font-weight: 600; text-decoration: none">Esqueci minha senha</a>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E5EA">
+            <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #3E4148">Acessos de demonstração<span style="font-weight: 400; color: #5F636B">senha {{demoPw}}</span></span>
+            <span style="font-size: 11px; line-height: 1.5; color: #5F636B">Cada usuário entra com o próprio login, e todos podem ficar conectados ao mesmo tempo. Para testar, abra o protótipo em outra aba e entre com outro usuário. {{onlineLine}}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{demos}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.fill}}" style="{{d.style}}"><span style="{{d.dot}}"></span>{{d.label}}</button></sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const USERS_KEY = 'pratyca_vitta_users_v1';
+const SESS_KEY = 'pratyca_vitta_sessao_v1';
+const ONLINE_KEY = 'pratyca_vitta_online_v1';
+const MENUS = [['inicio', 'Visão geral'], ['agenda', 'Agenda'], ['pacientes', 'Pacientes'], ['prontuario', 'Prontuário'], ['documentos', 'Documentos'], ['equipe', 'Equipe'], ['financeiro', 'Financeiro'], ['agente', 'Agente IA'], ['config', 'Configurações']];
+const ALL_MENUS = MENUS.map((m) => m[0]);
+const ROLES = {
+  admin: { label: 'Administrador', menus: ALL_MENUS.slice() },
+  recepcao: { label: 'Recepção', menus: ALL_MENUS.filter((m) => m !== 'financeiro') },
+  profissional: { label: 'Profissional', menus: ['inicio', 'agenda', 'prontuario', 'documentos'] }
+};
+const pwHash = (s) => { let h = 5381; const t = 'pratyca:' + String(s || ''); for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const DEMO_PW = 'Vitta@2026';
+const USERS0 = [
+  ['u-mr', 'Dra. Marina Rocha', 'marina@vittaequilibrium.com.br', 'admin', ''],
+  ['u-rc', 'Juliana Alves', 'recepcao@vittaequilibrium.com.br', 'recepcao', ''],
+  ['u-pm', 'Paulo Mendes', 'paulo@vittaequilibrium.com.br', 'profissional', 'pm'],
+  ['u-al', 'Ana Lima', 'ana@vittaequilibrium.com.br', 'profissional', 'al'],
+  ['u-cd', 'Carla Dias', 'carla@vittaequilibrium.com.br', 'profissional', 'cd'],
+  ['u-jp', 'Dra. Júlia Prado', 'julia@vittaequilibrium.com.br', 'profissional', 'jp']
+].map(([id, name, email, role, proId]) => ({ id, name, email, role, proId, menus: ROLES[role].menus.slice(), pw: pwHash(DEMO_PW) }));
+function loadUsers() { try { const r = window.localStorage.getItem(USERS_KEY); if (r) { const d = JSON.parse(r); if (Array.isArray(d) && d.length) return d; } } catch (e) {} return USERS0.map((u) => Object.assign({}, u, { menus: u.menus.slice() })); }
+function saveUsers(list) { try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {} }
+function loadOnline() { try { const r = window.localStorage.getItem(ONLINE_KEY); if (r) return JSON.parse(r) || {}; } catch (e) {} return { 'u-mr': '08:02', 'u-rc': '07:55', 'u-al': '07:58', 'u-pm': '08:40' }; }
+function saveOnline(o) { try { window.localStorage.setItem(ONLINE_KEY, JSON.stringify(o)); } catch (e) {} }
+function sessionId() { try { return window.sessionStorage.getItem(SESS_KEY) || ''; } catch (e) { return ''; } }
+function currentUser() { const list = loadUsers(); return list.find((u) => u.id === sessionId()) || list.find((u) => u.role === 'admin') || list[0]; }
+function signIn(u) { try { window.sessionStorage.setItem(SESS_KEY, u.id); } catch (e) {} const o = loadOnline(); const d = new Date(); o[u.id] = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); saveOnline(o); }
+function signOut() { const id = sessionId(); try { window.sessionStorage.removeItem(SESS_KEY); } catch (e) {} if (id) { const o = loadOnline(); delete o[id]; saveOnline(o); } }
+const can = (u, menu) => menu === 'inicio' || !!(u && (u.menus || []).includes(menu));
+class Component extends DCLogic {
+  renderVals() {
+    const step = (this.state && this.state.step) || 'login';
+    const tab = (on) => 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (on ? '#0E0E10' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#3E4148');
+    const st = this.state || {};
+    const users = loadUsers();
+    const email = (st.email || '').trim().toLowerCase();
+    const u = users.find((x) => x.email.toLowerCase() === email);
+    const ok = !!u && !!st.pw && u.pw === pwHash(st.pw);
+    const online = loadOnline();
+    const nOn = Object.keys(online).filter((id) => users.some((x) => x.id === id)).length;
+    return {
+      email: st.email || '', pw: st.pw || '',
+      setEmail: (e) => this.setState({ email: e.target.value, err: '' }),
+      setPw: (e) => this.setState({ pw: e.target.value, err: '' }),
+      hasErr: !!st.err, err: st.err || '',
+      enterHref: ok ? 'Main.dc.html' : '#',
+      enter: (e) => {
+        if (!ok) {
+          if (e && e.preventDefault) e.preventDefault();
+          this.setState({ err: !email || !st.pw ? 'Informe e-mail e senha.' : !u ? 'E-mail não cadastrado nesta clínica.' : 'Senha incorreta.' });
+          return;
+        }
+        signIn(u);
+      },
+      demoPw: DEMO_PW,
+      onlineLine: nOn + (nOn === 1 ? ' pessoa conectada agora.' : ' pessoas conectadas agora.'),
+      demos: users.map((x) => ({
+        label: x.name.replace('Dra. ', '') + ' · ' + (ROLES[x.role] || ROLES.profissional).label,
+        fill: () => this.setState({ email: x.email, pw: USERS0.some((z) => z.id === x.id) ? DEMO_PW : '', err: '' }),
+        dot: 'width: 7px; height: 7px; border-radius: 50%; background: ' + (online[x.id] ? '#2FA24F' : '#C9CBD1'),
+        style: 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 999px; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; color: #0E0E10; border: 1px solid ' + (x.email === email ? '#1F5BFF' : '#E3E5EA') + '; background: ' + (x.email === email ? '#F5F8FF' : '#FFFFFF')
+      })),
+      isAuth: step !== 'clinic', isClinic: step === 'clinic', isLogin: step === 'login', isSignup: step === 'signup',
+      heading: step === 'signup' ? 'Crie sua conta' : 'Bem-vinda de volta',
+      loginTab: tab(step === 'login'), signupTab: tab(step === 'signup'),
+      toLogin: () => this.setState({ step: 'login' }),
+      toSignup: () => this.setState({ step: 'signup' }),
+      toClinic: () => this.setState({ step: 'clinic' })
+    };
+  }
+}
+</script>
+</body>
+</html>

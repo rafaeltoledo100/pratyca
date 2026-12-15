@@ -216,14 +216,14 @@
       "id": "funcionalidades",
       "type": "featureGrid",
       "title": "Tudo o que a clínica usa",
-      "label": "Funcionalidades",
+      "label": "(Funcionalidades)",
       "text": "Do primeiro contato do paciente ao repasse do profissional, num sistema só.",
       "items": [
         {
           "num": "01",
           "icon": "calendar",
           "title": "Agenda",
-          "text": "Toda a sua agenda ou toda a agenda da sua clínica no mesmo painel organizado por datas, profissionais ou especialidades."
+          "text": "Por profissional e por sala, com sessões semanais, cores por profissional e status de presença e pagamento."
         },
         {
           "num": "02",
@@ -235,44 +235,36 @@
           "num": "03",
           "icon": "file-text",
           "title": "Prontuário",
-          "text": "Crie e preencha seus próprios prontuários ou para todos os profissionais da sua clínica."
+          "text": "Anamnese, evolução por sessão e plano terapêutico, com modelos para cada especialidade."
         },
         {
           "num": "04",
           "icon": "file",
           "title": "Documentos",
-          "text": "Laudo, atestado e pedido de exame em poucos cliques, com os modelos personalizados da sua clínica."
+          "text": "Laudo, atestado e pedido de exame em poucos cliques, com os modelos da sua clínica."
         },
         {
           "num": "05",
           "icon": "chart",
           "title": "Financeiro",
-          "text": "Painel financeiro completo para controlar entradas, saídas e repasses com gráficos animados por semana, mês ou período."
+          "text": "Entradas, saídas, repasses e gráficos por semana, mês ou período. Você sabe quem pagou."
         },
         {
           "num": "06",
           "icon": "team",
           "title": "Equipe",
-          "text": "Crie um agente de atendimento totalmente personalizado que atende seus pacientes, opera seu painel de forma automática"
+          "text": "Cada profissional com sua carteira de pacientes e um acesso só com o que precisa."
+        },
+        {
+          "num": "07",
+          "icon": "shield",
+          "title": "Acesso seguro",
+          "text": "Dados guardados no Brasil e a recepção organiza a agenda sem abrir o prontuário."
         }
       ],
-      "link": {
-        "text": "Ver planos",
-        "href": "#planos"
-      },
-      "imageBox": {
-        "image": "imagens/funcionalidades-equipe.png",
-        "span": 2,
-        "alt": "Equipe de profissionais da clínica"
-      },
-      "layout": {
-        "columns": 4,
-        "cardHeightPx": 300,
-        "hover": "card azul, título maior, texto branco"
-      },
-      "cardFooter": {
-        "link": "Agendar demonstração (WhatsApp)",
-        "tag": "Incluso"
+      "brandCard": {
+        "title": "Prátyca",
+        "text": "E mais: o atendimento automático no WhatsApp, que opera tudo isso sozinho."
       }
     },
     {
@@ -357,22 +349,19 @@
       "type": "whyUs",
       "left": {
         "title": "Por que o Prátyca",
-        "label": "FEITO PARA: Terapias (acima do título)",
+        "label": "(Feito para terapias)",
         "image": {
-          "src": "imagens/por-que-medicos.png",
-          "alt": "Dois profissionais de saúde de jaleco sorrindo",
-          "note": "PNG com fundo transparente, sobrepõe o painel azul"
+          "slot": "Foto da equipe (fundo recortado)"
         },
         "tags": [
           "Prontuário por especialidade",
           "Dados guardados no Brasil",
           "Acesso por perfil"
-        ],
-        "bottomTag": "FUNCIONA EM: computador, tablet e celular"
+        ]
       },
       "right": {
-        "label": "{ Resultados }",
-        "source": "PILOTO: Terapias infantis",
+        "label": "(Resultados)",
+        "source": "Clínica piloto · terapias infantis",
         "stats": [
           {
             "value": "R$ 2,5 mil",
@@ -395,7 +384,7 @@
             "text": "Agenda, prontuário, documentos e financeiro juntos."
           }
         ],
-        "footnote": "NA PRÁTICA: menos tempo no WhatsApp, mais tempo com o paciente"
+        "footnote": "Funciona no computador, no tablet e no celular."
       }
     },
     {

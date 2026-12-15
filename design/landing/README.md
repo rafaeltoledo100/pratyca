@@ -8,3 +8,7 @@
 A fonte usada na página (Clash Grotesk, Fontshare/ITF) **não fica neste repositório**: a licença ITF FFL proíbe
 disponibilizar os arquivos da fonte em repositórios públicos. Baixe em https://www.fontshare.com/fonts/clash-grotesk
 e coloque os `.woff2` em `public/fonts/ClashGrotesk/` (pasta ignorada pelo git).
+
+## Canvas da página
+`canvas/Main.dc.html` é a versão mais recente do design da página de vendas
+(https://claude.ai/artifact/ThNiDQSkJ31UnD3oJ7mPe4). Roda dentro do canvas do Claude.
