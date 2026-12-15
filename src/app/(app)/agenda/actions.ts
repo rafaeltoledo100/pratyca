@@ -61,8 +61,8 @@ export async function createSessions(input: NewSessionInput): Promise<AgendaResu
   }
 
   const supabase = await createClient();
-  const { data: clinic } = await supabase.from("clinics").select("opening_hours").eq("id", ctx.clinicId).maybeSingle();
-  const hours = (clinic?.opening_hours ?? {}) as OpeningHours;
+  const { data: clinic } = await supabase.from("clinics").select("business_hours").eq("id", ctx.clinicId).maybeSingle();
+  const hours = (clinic?.business_hours ?? {}) as OpeningHours;
   const outside = v.sessions.find((s) => !fitsHours(hours, s.date, s.time, v.duration));
   if (outside) return { error: `${outside.date.split("-").reverse().join("/")} às ${outside.time} está fora do horário de funcionamento.` };
 

@@ -51,7 +51,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
   );
 
   async function ClinicTab({ clinicId }: { clinicId: string }) {
-    const { data: c } = await supabase.from("clinics").select("name, tagline, unit_name, cnpj, phone, email, address, session_minutes, opening_hours, logo_url").eq("id", clinicId).maybeSingle();
+    const { data: c } = await supabase.from("clinics").select("name, tagline, unit_name, cnpj, phone, email, address, session_minutes, business_hours, logo_url").eq("id", clinicId).maybeSingle();
     return (
       <ClinicForm
         initial={{
@@ -63,7 +63,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
           email: c?.email ?? "",
           address: c?.address ?? "",
           session_minutes: c?.session_minutes ?? 50,
-          opening_hours: (c?.opening_hours ?? {}) as OpeningHours,
+          business_hours: (c?.business_hours ?? {}) as OpeningHours,
           logo_url: c?.logo_url ?? null,
         }}
       />

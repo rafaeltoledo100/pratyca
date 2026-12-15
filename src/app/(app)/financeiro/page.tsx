@@ -2,9 +2,10 @@ import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { requireMenu } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
-import { addDays, fmtDate, fmtMoney, todayISO, TZ_OFFSET } from "@/lib/format";
+import { addDays, fmtDate, fmtMoney, fmtTime, todayISO, TZ_OFFSET } from "@/lib/format";
 import { SPECIALTY_LABEL, type Specialty } from "@/lib/types";
 import { addEntry, copyFixed, deleteEntry, launchRepasse, markPaid } from "./actions";
+import { confirmPayment } from "../agenda/actions";
 
 export const metadata = { title: "Financeiro" };
 
@@ -39,11 +40,31 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
   const [from, to, label] = range(period, typeof sp.de === "string" ? sp.de : undefined, typeof sp.ate === "string" ? sp.ate : undefined);
   const supabase = await createClient();
 
-  const [{ data: entries }, { data: pros }, { data: done }] = await Promise.all([
+  const rx = sp.rx === "recebido" ? "recebido" : "aberto";
+  const [{ data: entries }, { data: pros }, { data: done }, { data: sessEntries }] = await Promise.all([
     supabase.from("financial_entries").select("id, type, recurrence, category, description, amount, due_date, paid_at, professional_id").eq("clinic_id", ctx.clinicId).gte("due_date", from).lte("due_date", to).order("due_date", { ascending: false }),
     supabase.from("professionals").select("id, full_name, specialty, repasse_percent").eq("clinic_id", ctx.clinicId).order("full_name"),
     supabase.from("appointments").select("professional_id, price").eq("clinic_id", ctx.clinicId).eq("status", "realizada").gte("starts_at", `${from}T00:00:00${TZ_OFFSET}`).lte("starts_at", `${to}T23:59:59${TZ_OFFSET}`),
+    // Valores das sessões agendadas: em aberto (todas as datas até o fim do período) e recebidos no período.
+    supabase
+      .from("financial_entries")
+      .select("id, amount, due_date, paid_at, payment_method, appointment_id, patients(full_name), professionals(full_name), appointments(starts_at, status)")
+      .eq("clinic_id", ctx.clinicId)
+      .eq("type", "entrada")
+      .not("appointment_id", "is", null)
+      .lte("due_date", to)
+      .order("due_date"),
   ]);
+  const sess = (sessEntries ?? []).map((e) => ({
+    ...e,
+    patient: (e.patients as unknown as { full_name: string } | null)?.full_name ?? "Paciente",
+    pro: (e.professionals as unknown as { full_name: string } | null)?.full_name ?? "",
+    when: (e.appointments as unknown as { starts_at: string } | null)?.starts_at ?? null,
+  }));
+  const openRows = sess.filter((e) => !e.paid_at);
+  const paidRows = sess.filter((e) => e.paid_at && e.paid_at >= from);
+  const rxRows = rx === "aberto" ? openRows : paidRows;
+  const total = (l: { amount: number | string }[]) => l.reduce((a, e) => a + Number(e.amount), 0);
 
   const list = entries ?? [];
   const sum = (t: string) => list.filter((e) => e.type === t).reduce((s, e) => s + Number(e.amount), 0);
@@ -113,13 +134,13 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
         {[["Entradas", inSum, "sessões, convênios e pacotes"], ["Saídas", outSum, "fixas + pontuais"], ["Repasses", repSum, "aos profissionais"]].map(([l, v, n]) => (
           <div key={l as string} className="flex flex-[1_1_200px] flex-col gap-2.5 rounded-3xl bg-white p-5">
             <span className="text-[13px] font-semibold text-muted">{l}</span>
-            <span className="text-3xl font-extrabold tracking-tight">{fmtMoney(v as number)}</span>
+            <span className="text-3xl font-light tracking-tight">{fmtMoney(v as number)}</span>
             <span className="text-xs text-muted">{n}</span>
           </div>
         ))}
         <div className="flex flex-[1_1_200px] flex-col gap-2.5 rounded-3xl bg-ink p-5 text-white">
           <span className="text-[13px] font-semibold text-[#C9CBD1]">Resultado</span>
-          <span className="text-3xl font-extrabold tracking-tight">{fmtMoney(inSum - outSum - repSum)}</span>
+          <span className="text-3xl font-light tracking-tight">{fmtMoney(inSum - outSum - repSum)}</span>
           <span className="text-xs text-[#C9CBD1]">entradas − saídas − repasses</span>
         </div>
       </section>
@@ -127,7 +148,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
       <div className="flex flex-wrap gap-4">
         <section aria-label="Fluxo de caixa" className="card flex min-w-0 flex-[2_1_460px] flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold">Fluxo de caixa</h2>
+            <h2 className="text-lg font-light">Fluxo de caixa</h2>
             <div className="flex gap-3.5 text-xs text-body">
               <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-royal" />Entradas</span>
               <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-ink" />Saídas</span>
@@ -151,7 +172,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
         </section>
 
         <section aria-label="Saídas por categoria" className="card flex min-w-0 flex-[1_1_280px] flex-col gap-3.5">
-          <h2 className="text-lg font-bold">Saídas por categoria</h2>
+          <h2 className="text-lg font-light">Saídas por categoria</h2>
           {cats.length === 0 && <p className="text-sm text-muted">Nenhuma saída no período.</p>}
           {cats.map(([name, c]) => (
             <div key={name} className="flex flex-col gap-1.5">
@@ -162,10 +183,64 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
         </section>
       </div>
 
+      <section aria-label="Valores das sessões" className="card flex flex-col gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <span className="flex max-w-2xl flex-col gap-1">
+            <h2 className="text-lg font-light">Sessões agendadas: em aberto e recebidas</h2>
+            <span className="text-xs text-muted">Cada sessão agendada gera um valor em aberto. Quando a secretária confirma o pagamento, a sessão fica confirmada (tag verde) e o valor passa para recebido.</span>
+          </span>
+          <div role="group" aria-label="Situação" className="flex gap-1 rounded-full border border-line p-1">
+            {(["aberto", "recebido"] as const).map((t) => (
+              <Link key={t} href={`/financeiro?${new URLSearchParams({ ...(period !== "mes" ? { p: period } : {}), ...(period === "periodo" ? { de: from, ate: to } : {}), rx: t })}`} aria-current={rx === t ? "true" : undefined} className={`flex h-9 items-center rounded-full px-3.5 text-[13px] font-semibold ${rx === t ? "bg-ink text-white" : "text-body"}`}>
+                {t === "aberto" ? "Em aberto" : "Recebidos"}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <div className="flex flex-[1_1_200px] flex-col gap-1 rounded-2xl bg-[#FFF1E6] p-4"><span className="text-xs text-[#B54708]">Em aberto</span><span className="text-2xl font-light">{fmtMoney(total(openRows))}</span><span className="text-xs text-body">{openRows.length} {openRows.length === 1 ? "sessão" : "sessões"}</span></div>
+          <div className="flex flex-[1_1_200px] flex-col gap-1 rounded-2xl bg-[#DDF5E4] p-4"><span className="text-xs text-[#146C2E]">Recebido no período</span><span className="text-2xl font-light">{fmtMoney(total(paidRows))}</span><span className="text-xs text-body">{paidRows.length} {paidRows.length === 1 ? "sessão" : "sessões"}</span></div>
+        </div>
+        {rxRows.length === 0 ? (
+          <span className="text-sm text-muted">Nada por aqui.</span>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] border-separate border-spacing-0 text-[13px]">
+              <thead>
+                <tr className="text-left text-xs text-muted">
+                  {["Paciente", "Sessão", "Profissional", "Forma de pagamento", "Valor", rx === "aberto" ? "Ação" : "Recebido em"].map((h) => <th key={h} scope="col" className="border-b border-line px-3 py-3 font-semibold">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {rxRows.map((r) => (
+                  <tr key={r.id}>
+                    <th scope="row" className="border-b border-[#EEF0F3] px-3 py-2.5 text-left font-semibold">{r.patient}</th>
+                    <td className="border-b border-[#EEF0F3] px-3 py-2.5 text-body">{r.when ? `${fmtDate(r.when, { day: "2-digit", month: "2-digit" })} · ${fmtTime(r.when)}` : fmtDate(r.due_date)}</td>
+                    <td className="border-b border-[#EEF0F3] px-3 py-2.5 text-body">{r.pro}</td>
+                    <td className="border-b border-[#EEF0F3] px-3 py-2.5 text-body">{r.payment_method ?? "—"}</td>
+                    <td className="border-b border-[#EEF0F3] px-3 py-2.5">{fmtMoney(r.amount)}</td>
+                    <td className="border-b border-[#EEF0F3] px-3 py-2.5">
+                      {rx === "aberto" ? (
+                        <form action={confirmPayment}>
+                          <input type="hidden" name="id" value={r.appointment_id!} />
+                          <button className="min-h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Confirmar pagamento</button>
+                        </form>
+                      ) : (
+                        <span className="text-xs text-[#146C2E]">{fmtDate(r.paid_at!)}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       <div className="flex flex-wrap items-start gap-4">
         <section aria-label="Lançamentos" className="card flex min-w-0 flex-[3_1_540px] flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold">Lançamentos</h2>
+            <h2 className="text-lg font-light">Lançamentos</h2>
             <form action={copyFixed}><button className="btn-ghost min-h-9 px-4 text-xs">Copiar despesas fixas do mês anterior</button></form>
           </div>
           <div className="overflow-x-auto">
@@ -208,7 +283,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
 
         <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-4">
           <section aria-label="Repasses aos profissionais" className="card flex flex-col gap-3">
-            <h2 className="text-lg font-bold">Repasses do período</h2>
+            <h2 className="text-lg font-light">Repasses do período</h2>
             <p className="text-xs text-muted">Calculado sobre as sessões marcadas como realizadas, com o percentual de cada profissional.</p>
             {repasses.length === 0 && <p className="text-sm text-muted">Nenhuma sessão realizada com valor no período.</p>}
             {repasses.map((r) => (
@@ -234,7 +309,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
           </section>
 
           <form action={addEntry} className="card flex flex-col gap-3" aria-label="Novo lançamento">
-            <h2 className="text-lg font-bold">Novo lançamento</h2>
+            <h2 className="text-lg font-light">Novo lançamento</h2>
             <div className="grid grid-cols-2 gap-3">
               <label className="field">Tipo
                 <select name="type" className="input"><option value="entrada">Entrada</option><option value="saida">Saída</option><option value="repasse">Repasse</option></select>

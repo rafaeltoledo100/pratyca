@@ -55,7 +55,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
   }
 
   const [{ data: clinic }, { data: appts }, { data: pros }, { data: rooms }, { data: patients }, pendQ] = await Promise.all([
-    supabase.from("clinics").select("opening_hours, session_minutes").eq("id", ctx.clinicId).maybeSingle(),
+    supabase.from("clinics").select("business_hours, session_minutes").eq("id", ctx.clinicId).maybeSingle(),
     supabase
       .from("appointments")
       .select("id, starts_at, ends_at, status, professional_id, room_id, modality, price, payment_method, installments, first_due_date, paid_at, series_id, patients(id, full_name)")
@@ -75,7 +75,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
       .lte("starts_at", `${addDays(todayISO(), 1)}T23:59:59${TZ_OFFSET}`),
   ]);
 
-  const hours = (clinic?.opening_hours ?? {}) as OpeningHours;
+  const hours = (clinic?.business_hours ?? {}) as OpeningHours;
   const isPro = ctx.role === "profissional";
   const allPros = (pros ?? []).filter((p) => !isPro || ctx.professionalIds.includes(p.id));
   const proById = new Map((pros ?? []).map((p) => [p.id, p]));

@@ -27,7 +27,7 @@ const ClinicSchema = z.object({
   email: z.string().trim(),
   address: z.string().trim(),
   session_minutes: z.number().int().min(10).max(240),
-  opening_hours: z.record(z.string().regex(/^[0-6]$/), z.tuple([z.string().regex(HHMM), z.string().regex(HHMM)])),
+  business_hours: z.record(z.string().regex(/^[0-6]$/), z.tuple([z.string().regex(HHMM), z.string().regex(HHMM)])),
 });
 
 export async function saveClinic(input: z.input<typeof ClinicSchema>): Promise<{ error?: string; ok?: boolean }> {
@@ -35,7 +35,7 @@ export async function saveClinic(input: z.input<typeof ClinicSchema>): Promise<{
   const parsed = ClinicSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   const v = parsed.data;
-  const bad = Object.values(v.opening_hours).find(([a, b]) => a >= b);
+  const bad = Object.values(v.business_hours).find(([a, b]) => a >= b);
   if (bad) return { error: "Em cada dia aberto, o horário de fechamento precisa ser depois da abertura." };
   const blank = (s: string) => s || null;
   const supabase = await createClient();
@@ -50,7 +50,7 @@ export async function saveClinic(input: z.input<typeof ClinicSchema>): Promise<{
       email: blank(v.email),
       address: blank(v.address),
       session_minutes: v.session_minutes,
-      opening_hours: v.opening_hours as OpeningHours,
+      business_hours: v.business_hours as OpeningHours,
     })
     .eq("id", ctx.clinicId);
   if (error) return { error: "Não foi possível salvar." };

@@ -14,7 +14,7 @@ type Clinic = {
   email: string;
   address: string;
   session_minutes: number;
-  opening_hours: OpeningHours;
+  business_hours: OpeningHours;
   logo_url: string | null;
 };
 
@@ -28,17 +28,17 @@ export function ClinicForm({ initial }: { initial: Clinic }) {
   const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
   const [pending, start] = useTransition();
   const set = (k: keyof Clinic) => (e: React.ChangeEvent<HTMLInputElement>) => setC({ ...c, [k]: e.target.value });
-  const hours = c.opening_hours;
+  const hours = c.business_hours;
   const setDay = (d: number, v: [string, string] | null) => {
     const next = { ...hours } as Record<string, [string, string]>;
     if (v) next[String(d)] = v;
     else delete next[String(d)];
-    setC({ ...c, opening_hours: next as OpeningHours });
+    setC({ ...c, business_hours: next as OpeningHours });
   };
 
   const save = () =>
     start(async () => {
-      const r = await saveClinic({ ...c, opening_hours: hours as Record<string, [string, string]> });
+      const r = await saveClinic({ ...c, business_hours: hours as Record<string, [string, string]> });
       setMsg(r.error ? { err: r.error } : { ok: "Dados da clínica salvos." });
     });
 

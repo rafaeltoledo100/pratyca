@@ -29,7 +29,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
 
   // As políticas do banco já limitam o profissional às próprias sessões e pacientes.
   const [clinicQ, prosQ, roomsQ, todayQ, weekQ, last30Q, patientsQ, newPatientsQ, tomorrowQ, finQ, prevFinQ, myRecordsQ] = await Promise.all([
-    supabase.from("clinics").select("name, tagline, unit_name, opening_hours").eq("id", ctx.clinicId).maybeSingle(),
+    supabase.from("clinics").select("name, tagline, unit_name, business_hours").eq("id", ctx.clinicId).maybeSingle(),
     supabase.from("professionals").select("id, specialty, repasse_percent").eq("clinic_id", ctx.clinicId).eq("active", true),
     supabase.from("rooms").select("id", { count: "exact", head: true }).eq("clinic_id", ctx.clinicId).eq("active", true),
     supabase
@@ -95,7 +95,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
   }
 
   // Ocupação da semana: sessões não canceladas / horários disponíveis (horário de funcionamento × profissionais).
-  const hours = (clinic?.opening_hours ?? {}) as OpeningHours;
+  const hours = (clinic?.business_hours ?? {}) as OpeningHours;
   const slotsPerPro = Array.from({ length: 7 }, (_, i) => slotsInDay(hours, addDays(wStart, i)).length).reduce((a, b) => a + b, 0);
   const proSpec = new Map(pros.map((p) => [p.id, p.specialty as Specialty]));
   const specs = (Object.keys(SPECIALTY_LABEL) as Specialty[])

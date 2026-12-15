@@ -63,10 +63,11 @@ alter table public.clinics
   add column if not exists unit_name text,               -- ex.: Unidade Centro
   add column if not exists email text,
   add column if not exists logo_url text,
-  add column if not exists opening_hours jsonb not null default
+  -- business_hours também é criada pela migração da assistente Vi (20261214); aqui fica idempotente.
+  add column if not exists business_hours jsonb not null default
     '{"1":["08:00","18:00"],"2":["08:00","18:00"],"3":["08:00","18:00"],"4":["08:00","18:00"],"5":["08:00","18:00"]}'::jsonb,
   add column if not exists session_minutes int not null default 50 check (session_minutes between 10 and 240);
--- opening_hours: chave = dia da semana (0 domingo … 6 sábado), valor = [abre, fecha]. Dia ausente = fechado.
+-- business_hours: chave = dia da semana (0 domingo … 6 sábado), valor = [abre, fecha]. Dia ausente = fechado.
 
 -- ---------------------------------------------------------------------------
 -- Profissionais: contato
@@ -197,17 +198,20 @@ alter table public.clinical_templates
 update public.clinical_templates set is_default = true where clinic_id is null and kind = 'evolucao';
 
 -- ---------------------------------------------------------------------------
--- Agente IA (Vi): configuração por clínica
+-- Agente IA (Vi): configuração por clínica em vi_config (mesma tabela da migração 20261214;
+-- aqui fica idempotente). Quem tem o menu Assistente IA edita.
 -- ---------------------------------------------------------------------------
-create table if not exists public.agent_settings (
+create table if not exists public.vi_config (
   clinic_id uuid primary key references public.clinics (id) on delete cascade,
   config jsonb not null default '{}'::jsonb,
-  updated_by uuid references auth.users (id) default auth.uid(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  updated_by uuid references auth.users (id) default auth.uid()
 );
-alter table public.agent_settings enable row level security;
-create policy agent_settings_select on public.agent_settings for select using (public.has_menu(clinic_id, 'agente'));
-create policy agent_settings_write on public.agent_settings for all
+alter table public.vi_config enable row level security;
+drop policy if exists vi_config_select on public.vi_config;
+drop policy if exists vi_config_write on public.vi_config;
+create policy vi_config_select on public.vi_config for select using (public.is_member(clinic_id));
+create policy vi_config_write on public.vi_config for all
   using (public.has_menu(clinic_id, 'agente')) with check (public.has_menu(clinic_id, 'agente'));
 
 -- ---------------------------------------------------------------------------
