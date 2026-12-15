@@ -26,8 +26,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 details[open] .plus{transform:rotate(45deg)}
 
 .fx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.fx-card{position:relative;overflow:hidden;background:#fff;border-radius:24px;padding:60px 22px 12px;display:flex;flex-direction:column;gap:6px;height:300px;box-sizing:border-box;outline:none;transition:background-color .25s ease,color .25s ease}
-.fx-num{position:absolute;left:18px;top:-4px;font-size:72px;line-height:1;font-weight:200;letter-spacing:-.04em;color:#DCE4FB;transition:color .25s ease}
+.fx-card{position:relative;overflow:hidden;background:#fff;border-radius:24px;padding:110px 22px 12px;display:flex;flex-direction:column;gap:6px;height:352px;box-sizing:border-box;outline:none;transition:background-color .25s ease,color .25s ease}
+.fx-num{position:absolute;left:22px;top:32px;font-size:72px;line-height:.9;font-weight:200;letter-spacing:-.04em;color:#DCE4FB;transition:color .25s ease}
 .fx-brand{position:absolute;right:18px;top:16px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.06em;color:#9AA3BD;padding-top:34px;border-top:0;transition:color .25s ease}
 .fx-brand::before{content:"";position:absolute;top:0;left:50%;width:1px;height:26px;background:currentColor}
 .fx-ico{width:36px;height:36px;border-radius:12px;background:#EEF2FE;color:#1F5BFF;display:flex;align-items:center;justify-content:center;flex:none;transition:background-color .25s ease,color .25s ease}
@@ -45,7 +45,7 @@ details[open] .plus{transform:rotate(45deg)}
 .fx-card:hover .fx-text,.fx-card:focus-within .fx-text,.fx-card:hover .fx-link,.fx-card:focus-within .fx-link,.fx-card:hover .fx-tag,.fx-card:focus-within .fx-tag{color:#fff}
 .fx-card:focus-visible{box-shadow:0 0 0 3px #0E0E10}
 @media (max-width:1100px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.fx-grid{grid-template-columns:1fr}.fx-card{height:auto;min-height:300px}.fx-photo{grid-column:auto}.fx-text{padding-left:0}}
+@media (max-width:620px){.fx-grid{grid-template-columns:1fr}.fx-card{height:auto;min-height:352px}.fx-photo{grid-column:auto}.fx-text{padding-left:0}}
 @media (prefers-reduced-motion:reduce){.fx-card,.fx-card *{transition:none!important}}
 
 .sw{opacity:clamp(.14,calc(var(--p,1) * (var(--n) + 3) - var(--i)),1);transition:opacity .15s linear}
