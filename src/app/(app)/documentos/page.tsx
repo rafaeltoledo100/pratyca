@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
-import { canSeeClinical, getClinicContext } from "@/lib/clinic";
+import { requireMenu } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { fmtDate } from "@/lib/format";
 import { SPECIALTY_LABEL, type Specialty } from "@/lib/types";
@@ -15,8 +14,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 export default async function DocumentsPage({ searchParams }: PageProps<"/documentos">) {
-  const ctx = await getClinicContext();
-  if (!canSeeClinical(ctx.role)) redirect("/");
+  const ctx = await requireMenu("documentos");
   const { paciente } = await searchParams;
   const supabase = await createClient();
 

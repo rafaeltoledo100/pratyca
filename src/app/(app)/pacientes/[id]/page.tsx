@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusChip } from "@/components/page-header";
-import { getClinicContext, canSeeClinical } from "@/lib/clinic";
+import { getClinicContext, can } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { ageFrom, fmtDate, fmtTime, initials } from "@/lib/format";
 import { RECORD_KIND_LABEL, SPECIALTY_LABEL, type RecordKind, type Specialty, type TemplateField } from "@/lib/types";
@@ -12,7 +12,7 @@ export default async function PatientPage({ params }: PageProps<"/pacientes/[id]
   const { id } = await params;
   const ctx = await getClinicContext();
   const supabase = await createClient();
-  const clinical = canSeeClinical(ctx.role);
+  const clinical = can(ctx, "prontuario");
 
   const [{ data: patient }, { data: guardians }, { data: appts }, records, templates, docs] = await Promise.all([
     supabase.from("patients").select("*").eq("id", id).eq("clinic_id", ctx.clinicId).maybeSingle(),

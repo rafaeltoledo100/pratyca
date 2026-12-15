@@ -78,12 +78,39 @@ do $$ begin
   assert (select count(*) from public.patients where full_name = 'Invasor') = 0, 'B gravou em A';
 end $$;
 
--- Recepção de A vê pacientes e agenda, mas não prontuário nem financeiro
+-- Recepção de A (menus padrão: tudo menos Financeiro) vê pacientes, agenda e prontuário, mas não o financeiro
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 do $$ begin
   assert (select count(*) from public.patients) = 1, 'recepção deveria ver pacientes';
   assert (select count(*) from public.appointments) = 1, 'recepção deveria ver agenda';
-  assert (select count(*) from public.clinical_records) = 0, 'recepção viu prontuário';
+  assert (select count(*) from public.clinical_records) = 1, 'recepção deveria ver prontuário';
+  assert not public.has_menu((select id from public.clinics limit 1), 'financeiro'), 'recepção com menu financeiro';
+end $$;
+
+-- Admin tira o menu Prontuário da recepção: deixa de ver o prontuário
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+update public.memberships set menus = array['agenda','pacientes'] where user_id = '00000000-0000-0000-0000-00000000000c';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+do $$ begin
+  assert (select count(*) from public.clinical_records) = 0, 'recepção sem menu viu prontuário';
+end $$;
+
+-- Profissional só vê os próprios pacientes e sessões
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+reset role;
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000d', 'pro.a@teste');
+set role authenticated;
+insert into public.memberships (clinic_id, user_id, role) values (:'clinic_a', '00000000-0000-0000-0000-00000000000d', 'profissional');
+insert into public.professionals (clinic_id, user_id, full_name, specialty)
+  values (:'clinic_a', '00000000-0000-0000-0000-00000000000d', 'Paulo Mendes', 'psicologia') returning id as prof_b \gset
+insert into public.patients (clinic_id, full_name) values (:'clinic_a', 'Paciente do Paulo') returning id as patient_b \gset
+insert into public.patient_professionals (clinic_id, patient_id, professional_id) values (:'clinic_a', :'patient_b', :'prof_b');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d');
+do $$ begin
+  assert (select count(*) from public.patients) = 1, 'profissional deveria ver só o próprio paciente';
+  assert (select full_name from public.patients) = 'Paciente do Paulo', 'profissional viu paciente errado';
+  assert (select count(*) from public.appointments) = 0, 'profissional viu sessão de outro';
+  assert (select count(*) from public.clinical_records) = 0, 'profissional viu prontuário de outro';
 end $$;
 
 -- Auditoria registrou a criação do paciente e do prontuário
@@ -93,14 +120,24 @@ do $$ begin
   assert (select count(*) from public.clinical_templates where clinic_id is null) = 12, 'modelos padrão ausentes';
 end $$;
 
--- Sessão realizada com valor gera entrada no financeiro (visível ao admin)
-update public.appointments set price = 200, status = 'realizada';
+-- Sessão agendada com valor gera valor em aberto no financeiro (visível ao admin)
+update public.appointments set price = 200, payment_method = 'pix_parcelado', installments = 2, installment_due_day = 15;
 do $$ begin
-  assert (select count(*) from public.financial_entries where type = 'entrada' and amount = 200) = 1, 'entrada automática não criada';
+  assert (select count(*) from public.financial_entries where type = 'entrada' and amount = 200 and paid_at is null) = 1, 'valor em aberto não criado';
+  assert (select payment_method from public.financial_entries where type = 'entrada') = 'Pix parcelado · 2x · venc. dia 15', 'forma de pagamento errada';
 end $$;
-update public.appointments set status = 'falta';
+-- Baixa do pagamento confirma a sessão
+select public.confirm_payment((select id from public.appointments limit 1));
 do $$ begin
-  assert (select count(*) from public.financial_entries where type = 'entrada') = 0, 'entrada não removida ao desfazer';
+  assert (select status from public.appointments limit 1) = 'confirmada', 'sessão não confirmada após pagamento';
+  assert (select count(*) from public.financial_entries where type = 'entrada' and paid_at is not null) = 1, 'baixa não registrada';
+end $$;
+-- Sessão cancelada sem pagamento sai do financeiro
+insert into public.appointments (clinic_id, patient_id, professional_id, starts_at, ends_at, price)
+  select clinic_id, patient_id, professional_id, '2026-12-12 09:00-03', '2026-12-12 09:50-03', 150 from public.appointments limit 1;
+update public.appointments set status = 'cancelada' where price = 150;
+do $$ begin
+  assert (select count(*) from public.financial_entries where amount = 150) = 0, 'entrada não removida ao cancelar';
 end $$;
 
 reset role;

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { canSeeFinance, getClinicContext } from "@/lib/clinic";
+import { can, getClinicContext } from "@/lib/clinic";
 import { todayISO } from "@/lib/format";
 
 function money(v: FormDataEntryValue | null) {
@@ -12,7 +12,7 @@ function money(v: FormDataEntryValue | null) {
 
 export async function addEntry(formData: FormData) {
   const ctx = await getClinicContext();
-  if (!canSeeFinance(ctx.role)) return;
+  if (!can(ctx, "financeiro")) return;
   const amount = money(formData.get("amount"));
   const description = String(formData.get("description") ?? "").trim();
   if (!amount || !description) return;
@@ -47,7 +47,7 @@ export async function deleteEntry(formData: FormData) {
 
 export async function launchRepasse(formData: FormData) {
   const ctx = await getClinicContext();
-  if (!canSeeFinance(ctx.role)) return;
+  if (!can(ctx, "financeiro")) return;
   const amount = money(formData.get("amount"));
   if (!amount) return;
   const supabase = await createClient();
@@ -67,7 +67,7 @@ export async function launchRepasse(formData: FormData) {
 // Copia as despesas fixas do mês anterior para o mês atual (uma vez por mês).
 export async function copyFixed() {
   const ctx = await getClinicContext();
-  if (!canSeeFinance(ctx.role)) return;
+  if (!can(ctx, "financeiro")) return;
   const today = todayISO();
   const [y, m] = today.split("-").map(Number);
   const prev = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
-import { canSeeFinance, getClinicContext } from "@/lib/clinic";
+import { requireMenu } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, fmtDate, fmtMoney, todayISO, TZ_OFFSET } from "@/lib/format";
 import { SPECIALTY_LABEL, type Specialty } from "@/lib/types";
@@ -34,8 +33,7 @@ function daysBetween(a: string, b: string) {
 }
 
 export default async function FinancePage({ searchParams }: PageProps<"/financeiro">) {
-  const ctx = await getClinicContext();
-  if (!canSeeFinance(ctx.role)) redirect("/");
+  const ctx = await requireMenu("financeiro");
   const sp = await searchParams;
   const period: Period = sp.p === "semana" || sp.p === "periodo" ? sp.p : "mes";
   const [from, to, label] = range(period, typeof sp.de === "string" ? sp.de : undefined, typeof sp.ate === "string" ? sp.ate : undefined);
