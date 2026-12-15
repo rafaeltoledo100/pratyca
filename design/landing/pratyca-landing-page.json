@@ -1,0 +1,613 @@
+{
+  "page": {
+    "name": "Prátyca — página de vendas",
+    "lang": "pt-BR",
+    "version": "v2 (2026-12-14)",
+    "route": "/",
+    "loginRoute": "/login",
+    "designCanvas": "https://claude.ai/artifact/ThNiDQSkJ31UnD3oJ7mPe4"
+  },
+  "theme": {
+    "fonts": {
+      "family": "Clash Grotesk",
+      "source": "Fontshare (ITF Free Font License, self-host)",
+      "files": "pratyca-assets/fonts/ClashGrotesk/",
+      "weights": {
+        "extralight": 200,
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+      }
+    },
+    "colors": {
+      "primary": "#1F5BFF",
+      "primaryHover": "#0E3FD1",
+      "dark": "#0E0E10",
+      "background": "#EEF2FE",
+      "surface": "#FFFFFF",
+      "surfaceTint": "#E3E9FC",
+      "border": "#C9D3F2",
+      "textMuted": "#3F4558",
+      "textOnPrimaryMuted": "#F3F6FF",
+      "numberLight": "#C9D3F2",
+      "whatsappBubble": "#D9FDD3",
+      "whatsappBg": "#ECE5DD",
+      "successBg": "#E5F7EA",
+      "successText": "#14532D"
+    },
+    "radius": {
+      "section": 40,
+      "card": 28,
+      "cardSmall": 22,
+      "pill": 999
+    },
+    "type": {
+      "h1": "clamp(56px,7.4vw,108px) / 500 / -0.04em / lh .92",
+      "h2": "clamp(36px,4.4vw,60px) / 500 + segunda linha 300 / -0.03em / lh 1",
+      "bigNumber": "64px / 200",
+      "body": "16-18px / 400 / lh 1.5",
+      "label": "14px, entre parênteses, ex.: (Funcionalidades)"
+    },
+    "layout": {
+      "maxWidth": 1280,
+      "gutter": 24,
+      "sectionPaddingY": 40,
+      "breakpointMobile": 900
+    },
+    "accessibility": [
+      "contraste mínimo 4.5:1",
+      "foco visível (outline 3px)",
+      "alvos de toque ≥ 44px",
+      "respeita prefers-reduced-motion",
+      "ícones em SVG, sem emoji"
+    ]
+  },
+  "sections": [
+    {
+      "id": "topo",
+      "type": "header",
+      "sticky": true,
+      "logo": {
+        "text": "Prátyca",
+        "mark": "P (provisório)"
+      },
+      "nav": [
+        {
+          "label": "Funcionalidades",
+          "href": "#funcionalidades"
+        },
+        {
+          "label": "WhatsApp",
+          "href": "#whatsapp"
+        },
+        {
+          "label": "Por que",
+          "href": "#por-que"
+        },
+        {
+          "label": "Planos",
+          "href": "#planos"
+        },
+        {
+          "label": "Dúvidas",
+          "href": "#duvidas"
+        }
+      ],
+      "actions": [
+        {
+          "type": "iconButton",
+          "icon": "whatsapp",
+          "ariaLabel": "Falar pelo WhatsApp",
+          "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca."
+        },
+        {
+          "type": "button",
+          "label": "Entrar",
+          "href": "/login",
+          "variant": "primary",
+          "icon": "arrow-up-right"
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "type": "hero",
+      "layout": "card branco com 2 colunas",
+      "left": {
+        "title": "Clínica no automático.",
+        "text": "Agenda, prontuário e financeiro num lugar só, e um atendimento no WhatsApp que marca e confirma sessões sozinho.",
+        "cta": {
+          "type": "button",
+          "label": "Agende sua demonstração",
+          "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+          "variant": "primary",
+          "icon": "arrow-up-right"
+        },
+        "statsCard": {
+          "label": "Resultados que comprovam",
+          "stats": [
+            {
+              "value": "R$ 2,5 mil",
+              "label": "de economia/mês"
+            },
+            {
+              "value": "-70%",
+              "label": "de faltas"
+            },
+            {
+              "value": "24h",
+              "label": "de atendimento"
+            }
+          ]
+        }
+      },
+      "right": {
+        "background": "primary",
+        "title": "Atendimento no WhatsApp",
+        "text": "Responde, agenda e confirma presença 24 horas por dia, no número que a clínica já usa.",
+        "image": {
+          "slot": "Foto da profissional (fundo recortado)"
+        },
+        "floatingTags": [
+          "Agenda",
+          "Prontuário",
+          "Financeiro"
+        ],
+        "socialProof": {
+          "label": "Quem usa recomenda",
+          "href": "#depoimentos",
+          "avatars": 3
+        }
+      }
+    },
+    {
+      "id": "problema",
+      "type": "statement",
+      "label": "(O dia a dia sem o Prátyca)",
+      "title": "Você estudou para cuidar de pessoas, mas passa o dia [ícone WhatsApp] respondendo mensagens, remarcando sessões e correndo atrás de pagamento.",
+      "bold": [
+        "cuidar de pessoas",
+        "correndo atrás de pagamento"
+      ],
+      "chips": [
+        "Faltas sem aviso",
+        "WhatsApp lotado",
+        "Agenda no papel ou planilha",
+        "Prontuário espalhado",
+        "Sem saber quem pagou"
+      ],
+      "cta": {
+        "type": "button",
+        "label": "Veja como resolver",
+        "href": "#funcionalidades",
+        "variant": "primary",
+        "icon": "arrow-up-right"
+      }
+    },
+    {
+      "id": "para-quem",
+      "type": "audience",
+      "title": "Para quem cuida de pessoas",
+      "label": "(Para quem é)",
+      "specialties": [
+        "Psicologia",
+        "Fonoaudiologia",
+        "Terapia ocupacional",
+        "Psiquiatria",
+        "Terapias infantis"
+      ],
+      "cards": [
+        {
+          "num": "01",
+          "title": "Profissional independente",
+          "text": "Você atende e o sistema cuida do resto: agenda cheia, pacientes confirmados e financeiro em dia, sem precisar de secretária.",
+          "style": "white"
+        },
+        {
+          "num": "02",
+          "title": "Clínica",
+          "text": "Equipe, salas e pacientes juntos. Cada profissional vê a sua agenda, a recepção organiza o dia e a gestão acompanha o financeiro.",
+          "style": "dark"
+        }
+      ]
+    },
+    {
+      "id": "funcionalidades",
+      "type": "featureGrid",
+      "title": "Tudo o que a clínica usa",
+      "label": "(Funcionalidades)",
+      "text": "Do primeiro contato do paciente ao repasse do profissional, num sistema só.",
+      "items": [
+        {
+          "num": "01",
+          "icon": "calendar",
+          "title": "Agenda",
+          "text": "Por profissional e por sala, com sessões semanais, cores por profissional e status de presença e pagamento."
+        },
+        {
+          "num": "02",
+          "icon": "users",
+          "title": "Pacientes",
+          "text": "Cadastro completo, com responsável para menores e os profissionais de cada paciente."
+        },
+        {
+          "num": "03",
+          "icon": "file-text",
+          "title": "Prontuário",
+          "text": "Anamnese, evolução por sessão e plano terapêutico, com modelos para cada especialidade."
+        },
+        {
+          "num": "04",
+          "icon": "file",
+          "title": "Documentos",
+          "text": "Laudo, atestado e pedido de exame em poucos cliques, com os modelos da sua clínica."
+        },
+        {
+          "num": "05",
+          "icon": "chart",
+          "title": "Financeiro",
+          "text": "Entradas, saídas, repasses e gráficos por semana, mês ou período. Você sabe quem pagou."
+        },
+        {
+          "num": "06",
+          "icon": "team",
+          "title": "Equipe",
+          "text": "Cada profissional com sua carteira de pacientes e um acesso só com o que precisa."
+        },
+        {
+          "num": "07",
+          "icon": "shield",
+          "title": "Acesso seguro",
+          "text": "Dados guardados no Brasil e a recepção organiza a agenda sem abrir o prontuário."
+        }
+      ],
+      "brandCard": {
+        "title": "Prátyca",
+        "text": "E mais: o atendimento automático no WhatsApp, que opera tudo isso sozinho."
+      }
+    },
+    {
+      "id": "whatsapp",
+      "type": "highlightBand",
+      "background": "primary",
+      "label": "(Atendimento automático no WhatsApp)",
+      "title": "Ele conversa com o paciente. Depois, opera o sistema sozinho.",
+      "text": "No número que a clínica já usa. A equipe assume a conversa quando quiser, e tudo o que ele faz é configurado pela clínica.",
+      "tags": [
+        "Atende 24h",
+        "Mesmo número da clínica",
+        "A equipe assume quando quiser"
+      ],
+      "phoneMockup": {
+        "contact": "Clínica",
+        "messages": [
+          {
+            "from": "patient",
+            "text": "Oi! Quero marcar fono para meu filho com a Dra. Ana."
+          },
+          {
+            "from": "agent",
+            "text": "Claro! A Dra. Ana tem estes horários livres: ter 14h, qua 9h, qui 16h."
+          },
+          {
+            "from": "patient",
+            "text": "Quarta às 9h"
+          },
+          {
+            "from": "agent",
+            "text": "Pronto, agendado. Vou pedir sua confirmação na véspera."
+          }
+        ],
+        "floatingCard": {
+          "label": "Agenda · qua 9h",
+          "title": "Sessão de fono",
+          "badge": "Agendada sozinha"
+        }
+      },
+      "steps": [
+        {
+          "n": "01",
+          "where": "WhatsApp",
+          "title": "O paciente pede um horário",
+          "text": "Pelo WhatsApp da clínica, a qualquer hora."
+        },
+        {
+          "n": "02",
+          "where": "WhatsApp",
+          "title": "Recebe os horários livres",
+          "text": "O agente consulta a agenda e responde na hora."
+        },
+        {
+          "n": "03",
+          "where": "Sistema",
+          "title": "A sessão entra na agenda",
+          "text": "Sem ninguém da equipe digitar nada."
+        },
+        {
+          "n": "04",
+          "where": "Sistema",
+          "title": "Confirma ou libera o horário",
+          "text": "Sem confirmação até 60 min antes, o horário fica livre."
+        },
+        {
+          "n": "05",
+          "where": "WhatsApp",
+          "title": "Avisa pagamento em atraso",
+          "text": "E informa as formas de pagar."
+        },
+        {
+          "n": "06",
+          "where": "Equipe",
+          "title": "Chama a secretária",
+          "text": "Quando o caso precisa de uma pessoa."
+        }
+      ]
+    },
+    {
+      "id": "por-que",
+      "type": "whyUs",
+      "left": {
+        "title": "Por que o Prátyca",
+        "label": "(Feito para terapias)",
+        "image": {
+          "slot": "Foto da equipe (fundo recortado)"
+        },
+        "tags": [
+          "Prontuário por especialidade",
+          "Dados guardados no Brasil",
+          "Acesso por perfil"
+        ]
+      },
+      "right": {
+        "label": "(Resultados)",
+        "source": "Clínica piloto · terapias infantis",
+        "stats": [
+          {
+            "value": "R$ 2,5 mil",
+            "title": "Economia por mês",
+            "text": "Menos horas de secretária com mensagens e remarcações."
+          },
+          {
+            "value": "70%",
+            "title": "Menos faltas, no mínimo",
+            "text": "O paciente confirma pelo WhatsApp e o horário vago é liberado."
+          },
+          {
+            "value": "24h",
+            "title": "Atendimento disponível",
+            "text": "Inclusive à noite e no fim de semana."
+          },
+          {
+            "value": "1x",
+            "title": "Um sistema só",
+            "text": "Agenda, prontuário, documentos e financeiro juntos."
+          }
+        ],
+        "footnote": "Funciona no computador, no tablet e no celular."
+      }
+    },
+    {
+      "id": "como-funciona",
+      "type": "steps",
+      "title": "A gente implanta com você",
+      "label": "(Como funciona)",
+      "items": [
+        {
+          "num": "01",
+          "text": "Cadastramos a clínica e a equipe"
+        },
+        {
+          "num": "02",
+          "text": "Trazemos seus pacientes para o sistema"
+        },
+        {
+          "num": "03",
+          "text": "Conectamos o WhatsApp e configuramos o atendimento"
+        },
+        {
+          "num": "04",
+          "text": "Sua clínica começa a usar",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "id": "depoimentos",
+      "type": "testimonialCarousel",
+      "title": "Quem usa, conta",
+      "label": "(Depoimentos)",
+      "perView": {
+        "desktop": 3,
+        "mobile": 1
+      },
+      "autoplayMs": 6000,
+      "pauseOnHoverFocus": true,
+      "controls": [
+        "prev",
+        "next",
+        "dots",
+        "pause"
+      ],
+      "note": "Depoimentos ilustrativos, para trocar pelos reais antes de publicar.",
+      "items": [
+        {
+          "name": "Mariana Lopes",
+          "role": "Psicóloga · Campinas (SP)",
+          "quote": "Eu passava a noite respondendo WhatsApp para remarcar sessão. Hoje o atendimento automático cuida disso e eu só abro a agenda já confirmada.",
+          "photo": "therapist office portrait"
+        },
+        {
+          "name": "Rafael Mendes",
+          "role": "Fonoaudiólogo · Belo Horizonte (MG)",
+          "quote": "As faltas caíram muito desde que o paciente passou a confirmar pelo WhatsApp. Horário vago vira horário de outro paciente.",
+          "photo": "speech therapist portrait"
+        },
+        {
+          "name": "Juliana Prado",
+          "role": "Sócia de clínica infantil · Curitiba (PR)",
+          "quote": "Com seis profissionais, a agenda era um caos. Agora cada um vê seus pacientes, a recepção vê a agenda e eu vejo o financeiro no mesmo lugar.",
+          "photo": "clinic owner portrait",
+          "style": "primary"
+        },
+        {
+          "name": "Camila Torres",
+          "role": "Terapeuta ocupacional · Recife (PE)",
+          "quote": "Escrevo a evolução logo depois da sessão, com o modelo da minha especialidade. Não perco mais tempo procurando papel.",
+          "photo": "occupational therapist tablet"
+        },
+        {
+          "name": "Patrícia Alves",
+          "role": "Secretária de clínica · São Paulo (SP)",
+          "quote": "O WhatsApp parou de explodir. Eu só entro na conversa quando o paciente precisa de mim, e o resto já está na agenda.",
+          "photo": "medical receptionist smiling"
+        }
+      ]
+    },
+    {
+      "id": "planos",
+      "type": "pricing",
+      "title": "Um plano para cada jeito de atender",
+      "label": "(Planos)",
+      "text": "As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.",
+      "currency": "BRL",
+      "plans": [
+        {
+          "num": "01",
+          "name": "Profissional independente",
+          "subtitle": "Para quem atende sozinho.",
+          "monthly": 149.9,
+          "setup": 1200,
+          "features": [
+            "Agenda, pacientes e prontuário",
+            "Documentos e financeiro",
+            "Atendimento automático no WhatsApp",
+            "Implantação feita pela nossa equipe"
+          ],
+          "cta": {
+            "type": "button",
+            "label": "Agende sua demonstração",
+            "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+            "variant": "dark",
+            "icon": "arrow-up-right"
+          },
+          "style": "light"
+        },
+        {
+          "num": "02",
+          "name": "Clínica",
+          "subtitle": "Para equipes com vários profissionais.",
+          "monthly": 250.0,
+          "setup": 2500,
+          "features": [
+            "As mesmas funcionalidades",
+            "Vários profissionais e salas",
+            "Perfis de acesso para a equipe",
+            "Implantação feita pela nossa equipe"
+          ],
+          "cta": {
+            "type": "button",
+            "label": "Agende sua demonstração",
+            "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+            "variant": "white",
+            "icon": "arrow-up-right"
+          },
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "id": "duvidas",
+      "type": "faq",
+      "title": "Dúvidas frequentes",
+      "items": [
+        {
+          "q": "Qual a diferença entre o plano profissional e o de clínica?",
+          "a": "As funcionalidades são as mesmas. O plano profissional é a opção mais acessível para quem atende sozinho; o de clínica é para equipes com vários profissionais."
+        },
+        {
+          "q": "O que está incluído na implantação?",
+          "a": "Cadastramos a clínica e a equipe, trazemos seus pacientes, conectamos o WhatsApp e configuramos o atendimento automático do jeito da sua clínica."
+        },
+        {
+          "q": "Preciso trocar meu número de WhatsApp?",
+          "a": "Não. O atendimento automático funciona no número que a clínica já usa, e a equipe pode assumir qualquer conversa."
+        },
+        {
+          "q": "O atendimento automático fala de pagamento?",
+          "a": "Ele avisa sobre pagamentos em atraso e informa as formas de pagamento. Qualquer outra conversa sobre pagamento vai para a secretária."
+        },
+        {
+          "q": "Meus dados e os dos pacientes ficam seguros?",
+          "a": "Sim. Os dados ficam guardados no Brasil, e cada perfil vê só o que precisa. A recepção, por exemplo, não abre o prontuário."
+        },
+        {
+          "q": "Funciona no celular?",
+          "a": "Sim. O Prátyca funciona no computador, no tablet e no celular."
+        }
+      ]
+    },
+    {
+      "id": "chamada-final",
+      "type": "finalCta",
+      "title": "A organização começa no sistema, mas o cuidado começa na confiança",
+      "bold": [
+        "começa no sistema",
+        "começa na confiança"
+      ],
+      "inlineImage": {
+        "slot": "Foto pequena dentro do texto"
+      },
+      "cta": {
+        "type": "button",
+        "label": "Agende sua demonstração pelo WhatsApp",
+        "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+        "variant": "primary",
+        "icon": "arrow-up-right"
+      }
+    },
+    {
+      "id": "rodape",
+      "type": "footer",
+      "logo": "Prátyca",
+      "links": [
+        {
+          "label": "WhatsApp",
+          "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca."
+        },
+        {
+          "label": "contato@pratyca.com.br",
+          "href": "mailto:contato@pratyca.com.br",
+          "placeholder": true
+        },
+        {
+          "label": "Instagram",
+          "href": "#",
+          "placeholder": true
+        },
+        {
+          "label": "Entrar",
+          "href": "/login"
+        },
+        {
+          "label": "Política de privacidade",
+          "href": "#",
+          "placeholder": true
+        },
+        {
+          "label": "Termos de uso",
+          "href": "#",
+          "placeholder": true
+        }
+      ],
+      "copyright": "© 2026 Prátyca"
+    }
+  ],
+  "pending": [
+    "Número real do WhatsApp (hoje 5500000000000)",
+    "Fotos: profissional (hero), equipe (por que), foto pequena (chamada final), 5 depoimentos",
+    "Depoimentos reais com autorização",
+    "E-mail, Instagram, política e termos",
+    "Logo definitivo"
+  ]
+}
