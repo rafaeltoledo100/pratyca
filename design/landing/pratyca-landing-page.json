@@ -159,6 +159,11 @@
           "href": "#depoimentos",
           "avatars": 3
         }
+      },
+      "acesso_painel": {
+        "label": "Acesse o seu Painel",
+        "href": "/login",
+        "posicao": "canto superior direito da hero (substitui os 3 ícones)"
       }
     },
     {
