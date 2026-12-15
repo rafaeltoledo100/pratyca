@@ -356,7 +356,7 @@
       "id": "por-que",
       "type": "whyUs",
       "left": {
-        "title": "Por que o Prátyca",
+        "title": "Por que a Prátyca?",
         "label": "FEITO PARA: Terapias (acima do título)",
         "image": {
           "src": "imagens/por-que-medicos.png",
@@ -371,7 +371,7 @@
         "bottomTag": "FUNCIONA EM: computador, tablet e celular"
       },
       "right": {
-        "label": "{ Resultados }",
+        "label": "Resultados",
         "source": "PILOTO: Terapias infantis",
         "stats": [
           {
@@ -396,6 +396,11 @@
           }
         ],
         "footnote": "NA PRÁTICA: menos tempo no WhatsApp, mais tempo com o paciente"
+      },
+      "animation": {
+        "tags": "pílulas surgem do transparente, uma após a outra, quando a seção entra na tela",
+        "stats": "números contam do zero até o valor (1,8 s, mesma curva da hero) quando a seção entra na tela",
+        "reducedMotion": "sem animação"
       }
     },
     {
