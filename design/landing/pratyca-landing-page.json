@@ -488,7 +488,19 @@
           "quote": "O WhatsApp parou de explodir. Eu só entro na conversa quando o paciente precisa de mim, e o resto já está na agenda.",
           "photo": "medical receptionist smiling"
         }
-      ]
+      ],
+      "cardStyle": {
+        "model": "card branco centralizado, borda cinza clara, sombra suave, raio 16px",
+        "avatar": "foto redonda 96px sobreposta ao topo do card",
+        "content": "nome, função · cidade, depoimento centralizado em cinza, 5 estrelas laranja (#FF532E)",
+        "photos": {
+          "Mariana Lopes": "imagens/avatar-esquerda.png",
+          "Rafael Mendes": "imagens/avatar-centro.png",
+          "Juliana Prado": "imagens/avatar-direita.png",
+          "Camila Torres": "pendente",
+          "Patrícia Alves": "pendente"
+        }
+      }
     },
     {
       "id": "planos",
