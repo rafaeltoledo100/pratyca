@@ -1,7 +1,8 @@
 # Página de vendas do Prátyca (landing)
 
 - `pratyca-landing-page.json`: estrutura, textos, cores e seções da página de vendas (rota `/`, botão Entrar → `/login`).
-- `imagens/`: fotos usadas na página (hero, avatares dos depoimentos, foto da equipe).
+- `imagens/`: fotos usadas na página (hero, avatares dos depoimentos, foto da equipe, médicos da seção "Por que o Prátyca").
+- `canvas/Main.dc.html`: código-fonte atual do design no canvas (referência visual para o Next.js; as imagens e a fonte aparecem lá como `/_blob/...`).
 
 ## Fonte Clash Grotesk
 A fonte usada na página (Clash Grotesk, Fontshare/ITF) **não fica neste repositório**: a licença ITF FFL proíbe
