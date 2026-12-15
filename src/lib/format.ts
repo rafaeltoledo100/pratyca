@@ -44,3 +44,16 @@ export function addDays(isoDay: string, n: number): string {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
+
+/** Idade em anos completos na data de hoje (fuso de São Paulo). */
+export function ageYears(birth: string): number {
+  const t = todayISO();
+  let age = Number(t.slice(0, 4)) - Number(birth.slice(0, 4));
+  if (t.slice(5) < birth.slice(5)) age--;
+  return age;
+}
+
+/** Menor de 18 anos pela data de nascimento: responsável obrigatório. */
+export function isMinor(birth: string | null | undefined): boolean {
+  return !!birth && /^\d{4}-\d{2}-\d{2}$/.test(birth) && ageYears(birth) < 18;
+}
