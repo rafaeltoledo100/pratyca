@@ -279,7 +279,7 @@
       "id": "whatsapp",
       "type": "highlightBand",
       "background": "primary",
-      "label": "(Atendimento automático no WhatsApp)",
+      "label": "Um agente que não só atende. Ele organiza seu negócio.",
       "title": "Ele conversa com o paciente. Depois, opera o sistema sozinho.",
       "text": "No número que a clínica já usa. A equipe assume a conversa quando quiser, e tudo o que ele faz é configurado pela clínica.",
       "tags": [
@@ -287,32 +287,6 @@
         "Mesmo número da clínica",
         "A equipe assume quando quiser"
       ],
-      "phoneMockup": {
-        "contact": "Clínica",
-        "messages": [
-          {
-            "from": "patient",
-            "text": "Oi! Quero marcar fono para meu filho com a Dra. Ana."
-          },
-          {
-            "from": "agent",
-            "text": "Claro! A Dra. Ana tem estes horários livres: ter 14h, qua 9h, qui 16h."
-          },
-          {
-            "from": "patient",
-            "text": "Quarta às 9h"
-          },
-          {
-            "from": "agent",
-            "text": "Pronto, agendado. Vou pedir sua confirmação na véspera."
-          }
-        ],
-        "floatingCard": {
-          "label": "Agenda · qua 9h",
-          "title": "Sessão de fono",
-          "badge": "Agendada sozinha"
-        }
-      },
       "steps": [
         {
           "n": "01",
@@ -350,7 +324,30 @@
           "title": "Chama a secretária",
           "text": "Quando o caso precisa de uma pessoa."
         }
-      ]
+      ],
+      "layout": {
+        "left": "texto, pílulas e etapas (grade 3x2)",
+        "right": "celular com borda preta, alinhado à direita"
+      },
+      "phoneVideo": {
+        "src": "videos/agente-whatsapp.mp4",
+        "poster": "videos/agente-poster.webp",
+        "autoplay": true,
+        "muted": true,
+        "loop": true,
+        "playsInline": true,
+        "size": "540x960 (9:16)"
+      },
+      "floatCard": {
+        "meta": "Agenda · qui 10h",
+        "title": "Sessão de fono",
+        "tag": "Pré-agendada pelo agente"
+      },
+      "stepCards": {
+        "style": "mesma regra das Funcionalidades: card branco, número grande claro, título e texto",
+        "heightPx": 190,
+        "hover": "card fica preto (#0E0E10), título maior, texto branco"
+      }
     },
     {
       "id": "por-que",

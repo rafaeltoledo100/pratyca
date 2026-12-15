@@ -2,6 +2,7 @@
 
 - `pratyca-landing-page.json`: estrutura, textos, cores e seções da página de vendas (rota `/`, botão Entrar → `/login`).
 - `imagens/`: fotos usadas na página (hero, avatares dos depoimentos, foto da equipe, médicos da seção "Por que o Prátyca").
+- `videos/`: vídeo em loop da simulação de atendimento no WhatsApp (seção do agente) e imagem de capa.
 - `canvas/Main.dc.html`: código-fonte atual do design no canvas (referência visual para o Next.js; as imagens e a fonte aparecem lá como `/_blob/...`).
 
 ## Fonte Clash Grotesk
