@@ -564,7 +564,7 @@
     {
       "id": "duvidas",
       "type": "faq",
-      "title": "Dúvidas frequentes",
+      "title": "Procurando uma resposta?",
       "items": [
         {
           "q": "Qual a diferença entre o plano profissional e o de clínica?",
@@ -590,7 +590,15 @@
           "q": "Funciona no celular?",
           "a": "Sim. O Prátyca funciona no computador, no tablet e no celular."
         }
-      ]
+      ],
+      "label": "Dúvidas frequentes",
+      "text": "Reunimos o que as clínicas mais perguntam antes de começar. Se a sua dúvida não estiver aqui, fale com a gente pelo WhatsApp.",
+      "layout": {
+        "model": "FAQ sections (21st.dev): foto à esquerda, perguntas à direita",
+        "image": "imagens/hero-profissional.png (provisória, trocar por foto própria)",
+        "accordion": "uma pergunta aberta por vez, primeira aberta ao carregar, seta gira 180°, resposta desliza e aparece",
+        "font": "Clash Grotesk (Poppins do modelo não usada)"
+      }
     },
     {
       "id": "chamada-final",
