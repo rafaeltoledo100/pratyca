@@ -108,7 +108,7 @@ details[open] .plus{transform:rotate(45deg)}
 .vg-water span:nth-child(3){left:30%;bottom:-25%;animation-duration:26s;animation-delay:-12s}
 @keyframes vgDrift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(8%,6%) rotate(40deg) scale(1.12)}100%{transform:translate(-6%,10%) rotate(80deg) scale(.95)}}
 .vg-content{position:relative;padding:clamp(28px,5vw,72px)}
-.vg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;perspective:1200px}
+.vg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),420px));justify-content:center;gap:24px;perspective:1200px}
 .vg-card{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;position:relative;border-radius:32px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 30px 60px rgba(6,14,50,.35),inset 0 1px 0 rgba(255,255,255,.45)}
 .vg-card.is-tilting{transition:transform .08s linear}
 .vg-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from 210deg,rgba(255,255,255,.75),rgba(160,200,255,.55),rgba(255,170,230,.45),rgba(170,255,230,.45),rgba(255,255,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
