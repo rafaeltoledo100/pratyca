@@ -93,7 +93,7 @@ details[open] .plus{transform:rotate(45deg)}
 .ag-phone{position:relative;width:300px;background:#0E0E10;border-radius:46px;padding:10px;box-shadow:0 30px 60px rgba(8,20,70,.35)}
 .ag-screen{border-radius:36px;overflow:hidden;aspect-ratio:9/16;background:#E9EEEA}
 .ag-float{position:absolute;left:-84px;top:150px;background:#fff;color:#0E0E10;border-radius:18px;padding:12px 14px;width:max-content;min-width:178px;box-shadow:0 20px 40px rgba(8,20,70,.25)}
-@media (max-width:900px){.ag-grid{grid-template-columns:1fr}.ag-phone-wrap{justify-content:center}}
+@media (max-width:900px){.ag-grid{grid-template-columns:minmax(0,1fr)}.ag-phone-wrap{justify-content:center}}
 @media (max-width:560px){.ag-steps .ag-card{flex-basis:78%}}
 @media (prefers-reduced-motion:reduce){.ag-card,.ag-card *{transition:none!important}.ag-steps{scroll-behavior:auto}}
 
@@ -261,6 +261,40 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,91,255,.1
 @media (min-width:1101px) and (max-width:1400px){.pq-photo{left:auto!important;right:0;height:66%}.pq-pill[style*="left: 544px"]{left:auto!important;right:24px}}
 .pl-mark{display:none}
 .pl-full,.pl-mark{flex:none}
+/* ===== MOBILE (revisão 2026-12-15) ===== */
+@media (max-width:900px){
+.hero{padding-top:104px !important}
+.hero .hero-left h1{width:auto !important;font-size:clamp(32px,8.6vw,44px) !important;letter-spacing:-.04em !important}
+.hero .hero-photo{width:auto !important;max-width:100%;height:400px !important;object-fit:contain}
+.gm-head{margin:0 10px;gap:8px}
+}
+@media (max-width:620px){
+.gm-head{transform:translateY(22px)}
+.gm-head.is-stuck{transform:translateY(8px);padding:4px 4px 4px 8px}
+.gm-bar{padding:3px;border-radius:16px}
+.gm-face{padding:9px 6px !important}
+.gm-bar ul{gap:0}
+.gm-logo .pl-mark{width:34px;height:34px}
+.gm-cta span{width:40px;height:40px}
+.hero{padding:96px 16px 0 !important;gap:20px !important;border-radius:28px !important}
+.hero .hero-stats{padding:14px 16px !important;border-radius:22px !important}
+.hero .hero-stats > a{display:none !important}
+.hero .hero-stats div[style*="repeat(3"]{grid-template-columns:1fr 1fr !important;row-gap:12px !important}
+.hero .hero-stats div[style*="repeat(3"] > div:first-child{grid-column:1/-1}
+.hero .hero-right,.hero .hero-proof{border-radius:22px;padding:20px}
+.fx-card{min-height:0}
+.pq-photo{left:50% !important;right:auto;transform:translateX(-50%);height:56% !important}
+.pq-left{min-height:560px}
+.pq-pill{font-size:13px;padding:8px 12px}
+.pq-pill:nth-of-type(1){left:16px !important;top:250px !important}
+.pq-pill:nth-of-type(2){left:auto !important;right:16px !important;top:330px !important}
+.pq-pill:nth-of-type(3){left:24px !important;top:410px !important}
+.pq-left .pq-tag{white-space:normal;right:20px;font-size:12px;background:rgba(14,14,16,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:transparent !important}
+.vg-inner > div:first-child{flex-wrap:wrap;gap:10px}
+.pq-num{font-size:36px}
+.vg-badge{font-size:11px;padding:5px 10px}
+section[id]{scroll-margin-top:80px}
+}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
 
