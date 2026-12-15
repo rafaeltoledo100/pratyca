@@ -96,6 +96,48 @@ details[open] .plus{transform:rotate(45deg)}
 @media (max-width:900px){.ag-grid{grid-template-columns:1fr}.ag-phone-wrap{justify-content:center}}
 @media (max-width:560px){.ag-steps .ag-card{flex-basis:78%}}
 @media (prefers-reduced-motion:reduce){.ag-card,.ag-card *{transition:none!important}.ag-steps{scroll-behavior:auto}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vg{position:relative;overflow:hidden;border-radius:40px;color:#fff;isolation:isolate}
+.vg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+.vg-shade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(14,30,110,.78) 0%,rgba(31,91,255,.62) 45%,rgba(8,16,60,.85) 100%)}
+.vg-water{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.vg-water span{position:absolute;width:46%;aspect-ratio:1;border-radius:45% 55% 50% 50%;background:radial-gradient(circle at 40% 40%,rgba(140,190,255,.55),rgba(31,91,255,0) 65%);filter:blur(30px);animation:vgDrift 18s ease-in-out infinite alternate}
+.vg-water span:nth-child(1){left:-8%;top:-10%}
+.vg-water span:nth-child(2){right:-10%;top:20%;animation-duration:22s;animation-delay:-6s}
+.vg-water span:nth-child(3){left:30%;bottom:-25%;animation-duration:26s;animation-delay:-12s}
+@keyframes vgDrift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(8%,6%) rotate(40deg) scale(1.12)}100%{transform:translate(-6%,10%) rotate(80deg) scale(.95)}}
+.vg-content{position:relative;padding:clamp(28px,5vw,72px)}
+.vg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;perspective:1200px}
+.vg-card{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;position:relative;border-radius:32px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 30px 60px rgba(6,14,50,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.vg-card.is-tilting{transition:transform .08s linear}
+.vg-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from 210deg,rgba(255,255,255,.75),rgba(160,200,255,.55),rgba(255,170,230,.45),rgba(170,255,230,.45),rgba(255,255,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.vg-feat{background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(120,160,255,.12))}
+.vg-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.35),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .3s ease}
+.vg-card:hover .vg-glare{opacity:1}
+.vg-inner{position:relative;padding:32px;display:flex;flex-direction:column;gap:24px;height:100%;box-sizing:border-box}
+.vg-badge{flex:none;font-size:12px;font-weight:600;letter-spacing:.02em;padding:6px 12px;border-radius:999px;background:#fff;color:#1F5BFF}
+.vg-badge-soft{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.vg-price{margin:0;display:flex;align-items:baseline;font-size:60px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.odo{display:inline-flex;font-variant-numeric:tabular-nums}
+.odo-col{display:inline-block;height:1em;overflow:hidden;line-height:1;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.odo-strip{display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.odo-strip span{display:block;height:1em;line-height:1}
+.odo-arm .odo-strip{transform:translateY(0)}
+.odo-on .odo-strip{transform:translateY(calc(var(--d) * -1em))}
+.odo-col:nth-child(2) .odo-strip{transition-delay:.08s}.odo-col:nth-child(3) .odo-strip{transition-delay:.16s}.odo-col:nth-child(5) .odo-strip{transition-delay:.24s}.odo-col:nth-child(6) .odo-strip{transition-delay:.32s}
+.vg-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.vg-list li{display:flex;gap:10px;align-items:center}
+.vg-check{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.vg-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 24px;min-height:44px;border-radius:999px;background:#fff;color:#0E0E10;text-decoration:none;font-size:16px;font-weight:500;transition:background-color .2s ease}
+.vg-cta:hover{background:#E3E9FC}
+.vg-feat .vg-cta{background:#0E0E10;color:#fff}
+.vg-feat .vg-cta:hover{background:#1F2230}
+.vg-cta-ico{width:44px;height:44px;border-radius:50%;background:#1F5BFF;color:#fff;display:flex;align-items:center;justify-content:center}
+.vg-feat .vg-cta-ico{background:#fff;color:#0E0E10}
+.vg-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:620px){.vg-price{font-size:48px}.vg-inner{padding:24px}}
+@media (prefers-reduced-motion:reduce){.vg-water span{animation:none}.vg-card{transform:none!important;transition:none}.odo-strip{transition:none}}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:hidden">
 
@@ -403,30 +445,38 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </section>
 
-<!-- 10. PLANOS -->
+<!-- 10. PLANOS (modelo glass pricing: vidro sobre foto, inclinação com brilho, borda iridescente, preços em odômetro) -->
 <section id="planos" style="padding:40px 0">
 <div class="wrap">
-<div style="background:#fff;border-radius:40px;padding:clamp(24px,4vw,56px)">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px">
-<h2 style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1;font-weight:500;letter-spacing:-.03em">Um plano para<br><span style="font-weight:300">cada jeito de atender</span> <span style="font-size:14px;font-weight:400;letter-spacing:0;color:#3F4558;vertical-align:middle">(Planos)</span></h2>
-<p style="margin:0;font-size:16px;line-height:1.5;color:#3F4558;max-width:360px">As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.</p>
+<div class="vg {{odoCls}}">
+<img class="vg-bg" src="/_blob/6e9c576094a122eec9be721b5dbf7c96" alt="" aria-hidden="true">
+<div class="vg-shade" aria-hidden="true"></div>
+<div class="vg-water" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="vg-content">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)">
+<div><p style="display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:15px;color:rgba(255,255,255,.85)"><span aria-hidden="true" style="width:56px;height:1px;background:rgba(255,255,255,.6)"></span>Planos</p>
+<h2 style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1;font-weight:500;letter-spacing:-.03em">Um plano para<br><span style="font-weight:300">cada jeito de atender</span></h2></div>
+<p style="margin:0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:360px">As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px">
-<div style="background:#EEF2FE;border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Profissional independente</p><p style="margin:6px 0 0;font-size:15px;color:#3F4558">Para quem atende sozinho.</p></div><span style="font-size:56px;line-height:.8;font-weight:200;color:#C9D3F2">01</span></div>
-<div><p style="margin:0;font-size:60px;font-weight:500;letter-spacing:-.03em;line-height:1">R$ 149,90<span style="font-size:18px;font-weight:400;color:#3F4558;letter-spacing:0">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:#3F4558">+ R$ 1.200 de implantação</p></div>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px">
-<sc-for list="{{planA}}" as="it" hint-placeholder-count="4"><li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{it}}</li></sc-for>
-</ul>
-<a href="{{wa}}" class="pill-btn" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 24px;border-radius:999px;background:#0E0E10;color:#fff;text-decoration:none;font-size:16px;font-weight:500">Agende sua demonstração<span style="width:44px;height:44px;border-radius:50%;background:#fff;color:#0E0E10;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+<div class="vg-grid">
+<div class="vg-card">
+<span class="vg-glare" aria-hidden="true"></span>
+<div class="vg-inner">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Profissional independente</p><p style="margin:6px 0 0;font-size:15px;color:rgba(255,255,255,.82)">Para quem atende sozinho.</p></div><span class="vg-badge vg-badge-soft">Atende sozinho</span></div>
+<div><p class="vg-price"><span class="sr-only">R$ 149,90 por mês</span><span style="font-size:.45em;font-weight:400;margin-right:.15em" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><span class="odo-col"><span class="odo-strip" style="--d:1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-strip" style="--d:4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-strip" style="--d:9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-sep">,</span><span class="odo-col"><span class="odo-strip" style="--d:9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-strip" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span aria-hidden="true" style="font-size:18px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:0;margin-left:4px">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:rgba(255,255,255,.85)">+ R$ 1.200 de implantação</p></div>
+<ul class="vg-list"><sc-for list="{{planA}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
+<a href="{{wa}}" class="vg-cta">Agende sua demonstração<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </div>
-<div style="background:#1F5BFF;color:#fff;border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Clínica</p><p style="margin:6px 0 0;font-size:15px;color:#F3F6FF">Para equipes com vários profissionais.</p></div><span style="font-size:56px;line-height:.8;font-weight:200;color:#7FA2FF">02</span></div>
-<div><p style="margin:0;font-size:60px;font-weight:500;letter-spacing:-.03em;line-height:1">R$ 250<span style="font-size:18px;font-weight:400;color:#F3F6FF;letter-spacing:0">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:#F3F6FF">+ R$ 2.500 de implantação</p></div>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px">
-<sc-for list="{{planB}}" as="it" hint-placeholder-count="4"><li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{it}}</li></sc-for>
-</ul>
-<a href="{{wa}}" class="pill-btn" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 24px;border-radius:999px;background:#fff;color:#1F5BFF;text-decoration:none;font-size:16px;font-weight:500">Agende sua demonstração<span style="width:44px;height:44px;border-radius:50%;background:#1F5BFF;color:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+</div>
+<div class="vg-card vg-feat">
+<span class="vg-glare" aria-hidden="true"></span>
+<div class="vg-inner">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Clínica</p><p style="margin:6px 0 0;font-size:15px;color:rgba(255,255,255,.82)">Para equipes com vários profissionais.</p></div><span class="vg-badge">Para equipes</span></div>
+<div><p class="vg-price"><span class="sr-only">R$ 250 por mês</span><span style="font-size:.45em;font-weight:400;margin-right:.15em" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><span class="odo-col"><span class="odo-strip" style="--d:2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-strip" style="--d:5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-strip" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span aria-hidden="true" style="font-size:18px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:0;margin-left:4px">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:rgba(255,255,255,.85)">+ R$ 2.500 de implantação</p></div>
+<ul class="vg-list"><sc-for list="{{planB}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
+<a href="{{wa}}" class="vg-cta">Agende sua demonstração<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -474,7 +524,7 @@ details[open] .plus{transform:rotate(45deg)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"whatsapp":{"editor":"text","default":"5500000000000"},"$preview":{"width":1440,"height":7400}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "" }; }
+  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "", odoCls: "odo-on" }; }
   componentDidMount() {
     this.reveal = () => {
       const el = document.getElementById('problema-frase');
@@ -495,10 +545,31 @@ class Component extends DCLogic {
     };
     const motionOk = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!motionOk) this.pqStill = true;
-    this.onScroll = () => { cancelAnimationFrame(this.rv); this.rv = requestAnimationFrame(() => { this.reveal(); this.pqCheck(); }); };
+    this.odoCheck = () => {
+      if (this.odoDone) return;
+      const box = document.querySelector('#planos .vg');
+      if (!box) return;
+      const r = box.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (r.top < vh * 0.8 && r.bottom > 0) { this.odoDone = true; this.setState({ odoCls: 'odo-on' }); }
+    };
+    if (motionOk) this.setState({ odoCls: 'odo-arm' }); else this.odoDone = true;
+    this.tilt = (e) => {
+      const c = e.currentTarget, b = c.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      c.classList.add('is-tilting');
+      c.style.setProperty('--ry', ((x - .5) * 22).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * 22).toFixed(2) + 'deg');
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    };
+    this.untilt = (e) => { const c = e.currentTarget; c.classList.remove('is-tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
+    this.vgCards = motionOk ? Array.from(document.querySelectorAll('#planos .vg-card')) : [];
+    this.vgCards.forEach((c) => { c.addEventListener('pointermove', this.tilt); c.addEventListener('pointerleave', this.untilt); });
+    this.onScroll = () => { cancelAnimationFrame(this.rv); this.rv = requestAnimationFrame(() => { this.reveal(); this.pqCheck(); this.odoCheck(); }); };
     window.addEventListener('scroll', this.onScroll, true);
     window.addEventListener('resize', this.onScroll);
-    setTimeout(() => { this.reveal(); this.pqCheck(); }, 50);
+    setTimeout(() => { this.reveal(); this.pqCheck(); this.odoCheck(); }, 50);
+    this.odoFallback = setTimeout(() => { if (!this.odoDone) { this.odoDone = true; this.setState({ odoCls: 'odo-on' }); } }, 6000);
     const pqBox = document.querySelector('#por-que .pq');
     if (pqBox && 'IntersectionObserver' in window) {
       this.pqIO = new IntersectionObserver(() => this.onScroll(), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
@@ -524,7 +595,7 @@ class Component extends DCLogic {
   copy() { return ['Cuidar da sua clínica é um desafio. ', 'Na Pratyca é mais fácil!', 'Um sistema completo', ' para o gerenciamento da sua clínica ', 'com tudo que você precisa.']; }
   start() { clearInterval(this.t); this.t = setInterval(() => this.go(this.state.i + 1), 6000); this.setState({ running: true }); }
   halt() { clearInterval(this.t); if (this.state.running) this.setState({ running: false }); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rv); cancelAnimationFrame(this.pqRaf); if (this.pqIO) this.pqIO.disconnect(); clearInterval(this.t); clearInterval(this.typer); cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { clearTimeout(this.odoFallback); (this.vgCards || []).forEach((c) => { c.removeEventListener('pointermove', this.tilt); c.removeEventListener('pointerleave', this.untilt); }); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rv); cancelAnimationFrame(this.pqRaf); if (this.pqIO) this.pqIO.disconnect(); clearInterval(this.t); clearInterval(this.typer); cancelAnimationFrame(this.raf); }
   per() { return (typeof window !== 'undefined' && window.innerWidth <= 900) ? 1 : 3; }
   go(n) { const max = 5 - this.per(); this.setState({ i: n > max ? 0 : (n < 0 ? max : n) }); }
   agScroll(dir) {
@@ -548,7 +619,7 @@ class Component extends DCLogic {
       tA: c[0], tB: c[1], sA: c[2], sB: c[3], sC: c[4],
       h1a: cut[0], h1b: cut[1], s1: cut[2], s2: cut[3], s3: cut[4],
       caretA: typing && !done[0], caretB: typing && done[0] && !done[1], caretS: typing && done[1],
-      q1: (2.5 * this.state.pq).toFixed(1).replace('.', ','), q2: Math.round(70 * this.state.pq), q3: Math.round(24 * this.state.pq), q4: Math.round(1 * this.state.pq), pqCls: this.state.pqCls,
+      q1: (2.5 * this.state.pq).toFixed(1).replace('.', ','), q2: Math.round(70 * this.state.pq), q3: Math.round(24 * this.state.pq), q4: Math.round(1 * this.state.pq), pqCls: this.state.pqCls, odoCls: this.state.odoCls,
       n1: 'R$ ' + (2.5 * k).toFixed(1).replace('.', ',') + 'k',
       n2: '-' + Math.round(70 * k) + '%',
       n3: Math.round(24 * k) + 'h'

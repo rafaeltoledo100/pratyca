@@ -487,7 +487,7 @@
       "id": "planos",
       "type": "pricing",
       "title": "Um plano para cada jeito de atender",
-      "label": "(Planos)",
+      "label": "Planos",
       "text": "As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.",
       "currency": "BRL",
       "plans": [
@@ -533,7 +533,14 @@
           },
           "style": "primary"
         }
-      ]
+      ],
+      "style": {
+        "model": "Vitra glass pricing (21st.dev @codeandchill), refeito à mão",
+        "background": "foto da equipe (imagens/funcionalidades-equipe.png) com camada azul e brilho de água animado",
+        "cards": "vidro fosco (backdrop blur), borda iridescente, inclinação até 11° com brilho seguindo o mouse",
+        "prices": "odômetro: dígitos rolam até o valor quando a seção entra na tela",
+        "toggleMensalAnual": "não usado (sem preço anual definido)"
+      }
     },
     {
       "id": "duvidas",
