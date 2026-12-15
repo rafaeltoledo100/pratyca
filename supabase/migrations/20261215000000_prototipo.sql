@@ -73,7 +73,8 @@ alter table public.clinics
 -- ---------------------------------------------------------------------------
 alter table public.professionals
   add column if not exists phone text,
-  add column if not exists email text;
+  add column if not exists email text,
+  add column if not exists cpf text;
 
 -- ---------------------------------------------------------------------------
 -- Pacientes: RG, vários telefones e endereço completo
@@ -281,6 +282,21 @@ create policy financial_select on public.financial_entries for select using (pub
 drop policy if exists financial_write on public.financial_entries;
 create policy financial_write on public.financial_entries for all
   using (public.has_menu(clinic_id, 'financeiro')) with check (public.has_menu(clinic_id, 'financeiro'));
+
+-- ---------------------------------------------------------------------------
+-- Logo da clínica (bucket público "logos", pasta = id da clínica)
+-- ---------------------------------------------------------------------------
+do $$ begin
+  if exists (select 1 from information_schema.schemata where schema_name = 'storage') then
+    insert into storage.buckets (id, name, public) values ('logos', 'logos', true) on conflict (id) do nothing;
+    execute $p$create policy logos_write on storage.objects for insert to authenticated
+      with check (bucket_id = 'logos' and public.has_menu(((storage.foldername(name))[1])::uuid, 'config'))$p$;
+    execute $p$create policy logos_update on storage.objects for update to authenticated
+      using (bucket_id = 'logos' and public.has_menu(((storage.foldername(name))[1])::uuid, 'config'))$p$;
+    execute $p$create policy logos_delete on storage.objects for delete to authenticated
+      using (bucket_id = 'logos' and public.has_menu(((storage.foldername(name))[1])::uuid, 'config'))$p$;
+  end if;
+end $$;
 
 -- ---------------------------------------------------------------------------
 -- Permissões das funções novas

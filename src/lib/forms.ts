@@ -24,7 +24,7 @@ export async function loadForms(supabase: SupabaseClient, clinicId: string): Pro
     .order("name");
   const rows = (data ?? []) as (ClinicalForm & { active: boolean })[];
   const own = rows.filter((r) => r.clinic_id === clinicId);
-  const overridden = new Set(own.map((r) => r.based_on).filter(Boolean));
+  const overridden = new Set(own.filter((r) => r.active).map((r) => r.based_on).filter(Boolean));
   const list = [...own.filter((r) => r.active), ...rows.filter((r) => r.clinic_id === null && r.kind !== "plano_terapeutico" && !overridden.has(r.id))];
   // Se a clínica escolheu um padrão para a especialidade, o padrão global deixa de ser padrão.
   const ownDefault = new Set(own.filter((r) => r.active && r.is_default).map((r) => r.specialty));
