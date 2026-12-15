@@ -619,7 +619,8 @@
         "image": "imagens/hero-profissional.png (provisória, trocar por foto própria)",
         "accordion": "uma pergunta aberta por vez, primeira aberta ao carregar, seta gira 180°, resposta desliza e aparece",
         "font": "Clash Grotesk (Poppins do modelo não usada)"
-      }
+      },
+      "foto": "imagens/duvidas-sessao.png (fonoaudióloga com cartão de patinho e menino; recorte cover)"
     },
     {
       "id": "chamada-final",
