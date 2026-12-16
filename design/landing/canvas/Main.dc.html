@@ -367,8 +367,9 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 }
 /* ===== MOBILE: depoimentos mais estreitos (Graci, 2026-12-15) ===== */
 @media (max-width:620px){
-.tm-view{width:82%;max-width:300px;margin-left:auto !important;margin-right:auto !important}
+.tm-view{width:calc(100vw - 95px);max-width:none;box-sizing:border-box;margin-left:auto !important;margin-right:auto !important}
 .tm-card{padding:48px 20px 22px !important}
+.fq-photo{width:calc(100vw - 103px);max-width:100%;margin-left:auto;margin-right:auto}
 }
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
