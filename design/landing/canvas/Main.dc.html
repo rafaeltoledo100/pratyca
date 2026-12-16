@@ -360,6 +360,11 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 .gm-item:hover .gm-front,.gm-item:focus-visible .gm-front{transform:none;opacity:1}
 .gm-item:hover .gm-glow,.gm-item.is-active .gm-glow{transform:scale(1)}
 }
+/* ===== MOBILE: título do Por que em uma linha (Graci, 2026-12-15) ===== */
+@media (max-width:620px){
+.pq-left h2 br{display:none}
+.pq-left h2{white-space:nowrap;font-size:clamp(26px,8.6vw,36px) !important}
+}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
 
@@ -570,7 +575,7 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 <div class="pq-blue" aria-hidden="true"></div>
 <div style="position:relative;z-index:1;padding:clamp(28px,4vw,56px);color:#fff">
 <p style="margin:0 0 18px;font-size:14px;letter-spacing:.02em;color:#F3F6FF"><span style="font-weight: 300">O que muda no seu negócio</span></p>
-<h2 style="margin:0;font-size:clamp(44px,5vw,76px);line-height:.92;font-weight:400;letter-spacing:-.035em">Por que<br>a Prátyca?</h2>
+<h2 style="margin:0;font-size:clamp(44px,5vw,76px);line-height:.92;font-weight:400;letter-spacing:-.035em">Por que<br><span class="pq-sp"> </span>a Prátyca?</h2>
 </div>
 <img loading="lazy" decoding="async" class="pq-photo" src="/_blob/dba46f61e44ec9418ad9200ff5c8aea4" alt="Dois profissionais de saúde de jaleco sorrindo" style="left: 190px; bottom: 0px; position: absolute">
 <span class="pq-pill" style="left: 163px; top: 345px; position: absolute">Prontuário por especialidade<span class="pq-dot" aria-hidden="true"></span></span>
