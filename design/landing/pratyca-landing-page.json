@@ -566,7 +566,11 @@
             "semestral": 357,
             "anual": 317
           },
-          "setup": 990,
+          "setup": {
+            "mensal": 990,
+            "semestral": 792,
+            "anual": 693
+          },
           "features": [
             "As mesmas funcionalidades",
             "Até 5 profissionais e várias salas",
@@ -591,7 +595,11 @@
             "semestral": 627,
             "anual": 557
           },
-          "setup": 1990,
+          "setup": {
+            "mensal": 1990,
+            "semestral": 1592,
+            "anual": 1393
+          },
           "features": [
             "As mesmas funcionalidades",
             "De 6 a 12 profissionais",
@@ -654,7 +662,7 @@
           "discount": 0.2
         }
       ],
-      "setupDiscount": "nenhum desconto na implantação (Graci, 2026-12-16)",
+      "setupDiscount": "Clínica e Clínica Plus: -20% no semestral, -30% no anual; Profissional: isenta só no anual (Graci, 2026-12-16)",
       "source": "https://claude.ai/artifact/4gUQuCHXgZausbLqrDeSJA"
     },
     {

@@ -753,7 +753,7 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 <span class="vg-glare" aria-hidden="true"></span>
 <div class="vg-inner">
 <div class="vg-head"><div><p class="vg-name">Rede</p><p class="vg-desc">Mais de 12 profissionais ou várias unidades.</p></div><span class="vg-badge vg-badge-soft">Sob medida</span></div>
-<div><p class="vg-price vg-price-txt">Sob consulta</p><p class="vg-cyc-note">Proposta feita para a sua rede</p><p class="vg-impl">Implantação sob medida</p></div>
+<div><p class="vg-price vg-price-txt">Sob consulta</p><p class="vg-cyc-note">Proposta feita para a sua rede</p><p class="vg-impl">Implantação: sob medida</p></div>
 <ul class="vg-list"><sc-for list="{{planD}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
 <a href="{{wa}}" class="vg-cta">Fale com a gente<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </div>
@@ -974,9 +974,9 @@ class Component extends DCLogic {
       v[k + 'i'] = i.split(''); v[k + 'c'] = ce ? ce.split('') : [];
       v[k + 'Sr'] = 'R$ ' + P[k][c] + ' por mês';
     }
-    v.pPImpl = c === 2 ? 'Implantação isenta no plano anual' : '+ R$ 250 de implantação';
-    v.pCImpl = '+ R$ 990 de implantação';
-    v.pXImpl = '+ R$ 1.990 de implantação';
+    v.pPImpl = c === 2 ? 'Implantação isenta no anual' : 'Implantação: R$ 250';
+    v.pCImpl = ['Implantação: R$ 990', 'Implantação: R$ 792 (−20%)', 'Implantação: R$ 693 (−30%)'][c];
+    v.pXImpl = ['Implantação: R$ 1.990', 'Implantação: R$ 1.592 (−20%)', 'Implantação: R$ 1.393 (−30%)'][c];
     v.cycNote = ['Cobrança mensal', 'Plano semestral, 10% de desconto', 'Plano anual, 20% de desconto'][c];
     v.cycOpts = [['Mensal', ''], ['Semestral', '-10%'], ['Anual', '-20%']].map(([label, off], k) => ({ label, off, cls: k === c ? 'is-on' : '', on: k === c ? 'true' : 'false', pick: () => this.setState({ cyc: k }) }));
     return v;
