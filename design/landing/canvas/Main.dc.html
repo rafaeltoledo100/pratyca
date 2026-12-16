@@ -388,6 +388,30 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 }
 /* ===== DESKTOP: botão de menu só no celular; logo alinhado à esquerda (Graci, 2026-12-16) ===== */
 @media (min-width:621px){.gm-head > .gm-burger{display:none !important}}
+/* ===== PLANOS: 4 planos + ciclo de cobrança (Graci, 2026-12-16) ===== */
+.vg-cyc{display:flex;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto clamp(24px,3vw,36px);padding:5px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vg-cyc-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 18px;border-radius:999px;font-size:15px;color:#fff;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s}
+.vg-cyc-btn.is-on{background:#fff;color:#0E0E10}
+.vg-cyc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vg-cyc-off{font-size:12px;font-weight:600;color:#9FE7B4}
+.vg-cyc-off:empty{display:none}
+.vg-cyc-btn.is-on .vg-cyc-off{color:#1F5BFF}
+.vg-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:18px !important;justify-content:stretch !important}
+.vg-inner{padding:26px 22px !important;gap:20px !important}
+.vg-head{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
+.vg-name{margin:0;font-size:22px;font-weight:500}
+.vg-desc{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.82);min-height:2.8em}
+.vg-price{font-size:44px !important;flex-wrap:nowrap}
+.vg-cur{font-size:.45em;font-weight:400;margin-right:.15em}
+.vg-per{font-size:15px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:0;margin-left:4px}
+.vg-price-txt{font-size:34px !important;line-height:1.1 !important;min-height:44px;align-items:center}
+.vg-cyc-note{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.75)}
+.vg-impl{margin:4px 0 0;font-size:15px;color:#fff}
+.vg-list{font-size:14px !important;gap:10px !important}
+.vg-cta{font-size:14.5px !important;padding-left:18px !important;white-space:nowrap;gap:10px}
+.vg-cta-ico{flex:none}
+@media (max-width:1180px){.vg-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:620px){.vg-grid{grid-template-columns:minmax(0,1fr) !important}.vg-cyc{gap:2px;padding:4px}.vg-cyc-btn{padding:10px 9px;font-size:13px;gap:5px}.vg-cyc-off{font-size:11px}.vg-price{font-size:44px !important}.vg-cta{font-size:13.5px !important;padding-left:16px !important;gap:6px}.vg-cta-ico{width:40px !important;height:40px !important}}
 </style></helmet>
 <div style="position:relative;font-family:'Clash Grotesk',system-ui,sans-serif;color:#0E0E10;background:#EEF2FE;width:100%;overflow:clip">
 
@@ -694,14 +718,15 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)">
 <div><p style="display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:15px;color:rgba(255,255,255,.85)"><span aria-hidden="true" style="width:56px;height:1px;background:rgba(255,255,255,.6)"></span>Planos</p>
 <h2 style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1;font-weight:500;letter-spacing:-.03em">Um plano para<br><span style="font-weight:300">cada jeito de atender</span></h2></div>
-<p style="margin:0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:360px">As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.</p>
+<p style="margin:0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:360px">As mesmas funcionalidades em todos os planos, incluindo o atendimento automático no WhatsApp. O que muda é o tamanho da equipe.</p>
 </div>
+<div class="vg-cyc" role="radiogroup" aria-label="Ciclo de cobrança"><sc-for list="{{cycOpts}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="vg-cyc-btn {{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}<span class="vg-cyc-off">{{o.off}}</span></button></sc-for></div>
 <div class="vg-grid">
 <div class="vg-card">
 <span class="vg-glare" aria-hidden="true"></span>
 <div class="vg-inner">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Profissional independente</p><p style="margin:6px 0 0;font-size:15px;color:rgba(255,255,255,.82)">Para quem atende sozinho.</p></div><span class="vg-badge vg-badge-soft">Atende sozinho</span></div>
-<div><p class="vg-price"><span class="sr-only">R$ 149,90 por mês</span><span style="font-size:.45em;font-weight:400;margin-right:.15em" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><span class="odo-col"><span class="odo-size">1</span><span class="odo-strip" style="--d:1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-size">4</span><span class="odo-strip" style="--d:4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-size">9</span><span class="odo-strip" style="--d:9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-sep">,</span><span class="odo-col"><span class="odo-size">9</span><span class="odo-strip" style="--d:9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-size">0</span><span class="odo-strip" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span aria-hidden="true" style="font-size:18px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:0;margin-left:4px">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:rgba(255,255,255,.85)">+ R$ 1.200 de implantação</p></div>
+<div class="vg-head"><div><p class="vg-name">Profissional</p><p class="vg-desc">Para quem atende sozinho.</p></div><span class="vg-badge vg-badge-soft">Atende sozinho</span></div>
+<div><p class="vg-price"><span class="sr-only">{{pPSr}}</span><span class="vg-cur" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><sc-for list="{{pPi}}" as="c" hint-placeholder-count="3"><span class="odo-col"><span class="odo-size">{{c}}</span><span class="odo-strip" style="--d:{{c}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for><span class="odo-sep">,</span><sc-for list="{{pPc}}" as="c" hint-placeholder-count="3"><span class="odo-col"><span class="odo-size">{{c}}</span><span class="odo-strip" style="--d:{{c}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for></span><span class="vg-per" aria-hidden="true">/mês</span></p><p class="vg-cyc-note">{{cycNote}}</p><p class="vg-impl">{{pPImpl}}</p></div>
 <ul class="vg-list"><sc-for list="{{planA}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
 <a href="{{wa}}" class="vg-cta">Agende sua demonstração<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </div>
@@ -709,10 +734,28 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 <div class="vg-card vg-feat">
 <span class="vg-glare" aria-hidden="true"></span>
 <div class="vg-inner">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="margin:0;font-size:24px;font-weight:500">Clínica</p><p style="margin:6px 0 0;font-size:15px;color:rgba(255,255,255,.82)">Para equipes com vários profissionais.</p></div><span class="vg-badge">Para equipes</span></div>
-<div><p class="vg-price"><span class="sr-only">R$ 250 por mês</span><span style="font-size:.45em;font-weight:400;margin-right:.15em" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><span class="odo-col"><span class="odo-size">2</span><span class="odo-strip" style="--d:2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-size">5</span><span class="odo-strip" style="--d:5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-col"><span class="odo-size">0</span><span class="odo-strip" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span aria-hidden="true" style="font-size:18px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:0;margin-left:4px">/mês</span></p><p style="margin:10px 0 0;font-size:16px;color:rgba(255,255,255,.85)">+ R$ 2.500 de implantação</p></div>
+<div class="vg-head"><div><p class="vg-name">Clínica</p><p class="vg-desc">Até 5 profissionais.</p></div><span class="vg-badge">Para equipes</span></div>
+<div><p class="vg-price"><span class="sr-only">{{pCSr}}</span><span class="vg-cur" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><sc-for list="{{pCi}}" as="c" hint-placeholder-count="3"><span class="odo-col"><span class="odo-size">{{c}}</span><span class="odo-strip" style="--d:{{c}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for></span><span class="vg-per" aria-hidden="true">/mês</span></p><p class="vg-cyc-note">{{cycNote}}</p><p class="vg-impl">{{pCImpl}}</p></div>
 <ul class="vg-list"><sc-for list="{{planB}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
 <a href="{{wa}}" class="vg-cta">Agende sua demonstração<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+<div class="vg-card">
+<span class="vg-glare" aria-hidden="true"></span>
+<div class="vg-inner">
+<div class="vg-head"><div><p class="vg-name">Clínica Plus</p><p class="vg-desc">De 6 a 12 profissionais.</p></div><span class="vg-badge vg-badge-soft">Equipes maiores</span></div>
+<div><p class="vg-price"><span class="sr-only">{{pXSr}}</span><span class="vg-cur" aria-hidden="true">R$</span><span class="odo" aria-hidden="true"><sc-for list="{{pXi}}" as="c" hint-placeholder-count="3"><span class="odo-col"><span class="odo-size">{{c}}</span><span class="odo-strip" style="--d:{{c}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for></span><span class="vg-per" aria-hidden="true">/mês</span></p><p class="vg-cyc-note">{{cycNote}}</p><p class="vg-impl">{{pXImpl}}</p></div>
+<ul class="vg-list"><sc-for list="{{planC}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
+<a href="{{wa}}" class="vg-cta">Agende sua demonstração<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+<div class="vg-card">
+<span class="vg-glare" aria-hidden="true"></span>
+<div class="vg-inner">
+<div class="vg-head"><div><p class="vg-name">Rede</p><p class="vg-desc">Mais de 12 profissionais ou várias unidades.</p></div><span class="vg-badge vg-badge-soft">Sob medida</span></div>
+<div><p class="vg-price vg-price-txt">Sob consulta</p><p class="vg-cyc-note">Proposta feita para a sua rede</p><p class="vg-impl">Implantação sob medida</p></div>
+<ul class="vg-list"><sc-for list="{{planD}}" as="it" hint-placeholder-count="4"><li><span class="vg-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</li></sc-for></ul>
+<a href="{{wa}}" class="vg-cta">Fale com a gente<span class="vg-cta-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </div>
 </div>
 </div>
@@ -775,7 +818,7 @@ section[id] div[style*="space-between"][style*="wrap"] > div{width:100%}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"whatsapp":{"editor":"text","default":"5500000000000"},"$preview":{"width":1440,"height":7400}}'>
 const FAQ_LIST = [
-        { q: 'Qual a diferença entre o plano profissional e o de clínica?', a: 'As funcionalidades são as mesmas. O plano profissional é a opção mais acessível para quem atende sozinho; o de clínica é para equipes com vários profissionais.' },
+        { q: 'Qual a diferença entre os planos?', a: 'As funcionalidades são as mesmas em todos. O que muda é o tamanho da equipe: Profissional para quem atende sozinho, Clínica até 5 profissionais, Clínica Plus de 6 a 12 e Rede para mais de 12 ou várias unidades. No semestral você economiza 10% e no anual, 20%.' },
         { q: 'O que está incluído na implantação?', a: 'Cadastramos a clínica e a equipe, trazemos seus pacientes, conectamos o WhatsApp e configuramos o atendimento automático do jeito da sua clínica.' },
         { q: 'Preciso trocar meu número de WhatsApp?', a: 'Não. O atendimento automático funciona no número que a clínica já usa, e a equipe pode assumir qualquer conversa.' },
         { q: 'O atendimento automático fala de pagamento?', a: 'Ele avisa sobre pagamentos em atraso e informa as formas de pagamento. Qualquer outra conversa sobre pagamento vai para a secretária.' },
@@ -783,7 +826,7 @@ const FAQ_LIST = [
         { q: 'Funciona no celular?', a: 'Sim. O Prátyca funciona no computador, no tablet e no celular.' }
       ];
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "", odoCls: "odo-on", agFloatCls: "", faqOpen: 0, gmStuck: false, gmSec: 'topo', gmOpen: false }; }
+  constructor(p) { super(p); this.state = { i: 0, running: false, typed: 0, count: 0, pq: 0, pqCls: "", odoCls: "odo-on", agFloatCls: "", faqOpen: 0, gmStuck: false, gmSec: 'topo', gmOpen: false, cyc: 0 }; }
   componentDidMount() {
     this.reveal = () => {
       const el = document.getElementById('problema-frase');
@@ -922,6 +965,22 @@ class Component extends DCLogic {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
+  priceVals() {
+    const c = this.state.cyc;
+    const P = { pP: ['149,90', '134,90', '119,90'], pC: ['397', '357', '317'], pX: ['697', '627', '557'] };
+    const v = {};
+    for (const k in P) {
+      const [i, ce] = P[k][c].split(',');
+      v[k + 'i'] = i.split(''); v[k + 'c'] = ce ? ce.split('') : [];
+      v[k + 'Sr'] = 'R$ ' + P[k][c] + ' por mês';
+    }
+    v.pPImpl = c === 2 ? 'Implantação isenta no plano anual' : '+ R$ 250 de implantação';
+    v.pCImpl = '+ R$ 990 de implantação';
+    v.pXImpl = '+ R$ 1.990 de implantação';
+    v.cycNote = ['Cobrança mensal', 'Plano semestral, 10% de desconto', 'Plano anual, 20% de desconto'][c];
+    v.cycOpts = [['Mensal', ''], ['Semestral', '-10%'], ['Anual', '-20%']].map(([label, off], k) => ({ label, off, cls: k === c ? 'is-on' : '', on: k === c ? 'true' : 'false', pick: () => this.setState({ cyc: k }) }));
+    return v;
+  }
   gmVals() {
     const open = this.state.gmOpen;
     const v = { gmHeadCls: (this.state.gmStuck ? 'is-stuck' : '') + (open ? ' is-open' : ''), gmGo_topo: () => { this.setState({ gmOpen: false }); this.goSec('topo'); },
@@ -958,7 +1017,10 @@ class Component extends DCLogic {
       toggleLabel: this.state.running ? 'Pausar depoimentos' : 'Tocar depoimentos',
       position: 'Depoimentos ' + (i + 1) + (this.per() > 1 ? ' a ' + (i + this.per()) : '') + ' de 5',
       planA: ['Agenda, pacientes e prontuário', 'Documentos e financeiro', 'Atendimento automático no WhatsApp', 'Implantação feita pela nossa equipe'],
-      planB: ['As mesmas funcionalidades', 'Vários profissionais e salas', 'Perfis de acesso para a equipe', 'Implantação feita pela nossa equipe'],
+      planB: ['As mesmas funcionalidades', 'Até 5 profissionais e várias salas', 'Perfis de acesso para a equipe', 'Implantação feita pela nossa equipe'],
+      planC: ['As mesmas funcionalidades', 'De 6 a 12 profissionais', 'Perfis de acesso para a equipe', 'Implantação feita pela nossa equipe'],
+      planD: ['As mesmas funcionalidades', 'Várias unidades no mesmo sistema', 'Condições sob medida', 'Implantação feita pela nossa equipe'],
+      ...this.priceVals(),
       features: [
         { num: '01', title: 'Agenda', text: 'Toda a sua agenda ou toda a agenda da sua clínica no mesmo painel organizado por datas, profissionais ou especialidades.', icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' },
         { num: '02', title: 'Pacientes', text: 'Cadastro completo, com responsável para menores e os profissionais de cada paciente.', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' },

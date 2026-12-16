@@ -528,15 +528,19 @@
       "type": "pricing",
       "title": "Um plano para cada jeito de atender",
       "label": "Planos",
-      "text": "As mesmas funcionalidades nos dois planos, incluindo o atendimento automático no WhatsApp.",
+      "text": "As mesmas funcionalidades em todos os planos, incluindo o atendimento automático no WhatsApp. O que muda é o tamanho da equipe.",
       "currency": "BRL",
       "plans": [
         {
           "num": "01",
-          "name": "Profissional independente",
+          "name": "Profissional",
           "subtitle": "Para quem atende sozinho.",
-          "monthly": 149.9,
-          "setup": 1200,
+          "pricePerMonth": {
+            "mensal": 149.9,
+            "semestral": 134.9,
+            "anual": 119.9
+          },
+          "setup": 250,
           "features": [
             "Agenda, pacientes e prontuário",
             "Documentos e financeiro",
@@ -550,17 +554,22 @@
             "variant": "dark",
             "icon": "arrow-up-right"
           },
-          "style": "light"
+          "style": "glass",
+          "setupNote": "isenta no plano anual"
         },
         {
           "num": "02",
           "name": "Clínica",
-          "subtitle": "Para equipes com vários profissionais.",
-          "monthly": 250.0,
-          "setup": 2500,
+          "subtitle": "Até 5 profissionais.",
+          "pricePerMonth": {
+            "mensal": 397,
+            "semestral": 357,
+            "anual": 317
+          },
+          "setup": 990,
           "features": [
             "As mesmas funcionalidades",
-            "Vários profissionais e salas",
+            "Até 5 profissionais e várias salas",
             "Perfis de acesso para a equipe",
             "Implantação feita pela nossa equipe"
           ],
@@ -568,10 +577,57 @@
             "type": "button",
             "label": "Agende sua demonstração",
             "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
-            "variant": "white",
+            "variant": "dark",
             "icon": "arrow-up-right"
           },
-          "style": "primary"
+          "style": "featured"
+        },
+        {
+          "num": "03",
+          "name": "Clínica Plus",
+          "subtitle": "De 6 a 12 profissionais.",
+          "pricePerMonth": {
+            "mensal": 697,
+            "semestral": 627,
+            "anual": 557
+          },
+          "setup": 1990,
+          "features": [
+            "As mesmas funcionalidades",
+            "De 6 a 12 profissionais",
+            "Perfis de acesso para a equipe",
+            "Implantação feita pela nossa equipe"
+          ],
+          "cta": {
+            "type": "button",
+            "label": "Agende sua demonstração",
+            "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+            "variant": "dark",
+            "icon": "arrow-up-right"
+          },
+          "style": "glass"
+        },
+        {
+          "num": "04",
+          "name": "Rede",
+          "subtitle": "Mais de 12 profissionais ou várias unidades.",
+          "pricePerMonth": null,
+          "setup": null,
+          "features": [
+            "As mesmas funcionalidades",
+            "Várias unidades no mesmo sistema",
+            "Condições sob medida",
+            "Implantação feita pela nossa equipe"
+          ],
+          "cta": {
+            "type": "button",
+            "label": "Fale com a gente",
+            "href": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pr%C3%A1tyca.",
+            "variant": "dark",
+            "icon": "arrow-up-right"
+          },
+          "style": "glass",
+          "priceLabel": "Sob consulta"
         }
       ],
       "style": {
@@ -580,7 +636,26 @@
         "cards": "vidro fosco (backdrop blur), borda iridescente, inclinação até 11° com brilho seguindo o mouse",
         "prices": "odômetro: dígitos rolam até o valor quando a seção entra na tela",
         "toggleMensalAnual": "não usado (sem preço anual definido)"
-      }
+      },
+      "billingCycles": [
+        {
+          "id": "mensal",
+          "label": "Mensal",
+          "discount": 0
+        },
+        {
+          "id": "semestral",
+          "label": "Semestral",
+          "discount": 0.1
+        },
+        {
+          "id": "anual",
+          "label": "Anual",
+          "discount": 0.2
+        }
+      ],
+      "setupDiscount": "nenhum desconto na implantação (Graci, 2026-12-16)",
+      "source": "https://claude.ai/artifact/4gUQuCHXgZausbLqrDeSJA"
     },
     {
       "id": "duvidas",
@@ -588,8 +663,8 @@
       "title": "Procurando uma resposta?",
       "items": [
         {
-          "q": "Qual a diferença entre o plano profissional e o de clínica?",
-          "a": "As funcionalidades são as mesmas. O plano profissional é a opção mais acessível para quem atende sozinho; o de clínica é para equipes com vários profissionais."
+          "q": "Qual a diferença entre os planos?",
+          "a": "As funcionalidades são as mesmas em todos. O que muda é o tamanho da equipe: Profissional para quem atende sozinho, Clínica até 5 profissionais, Clínica Plus de 6 a 12 e Rede para mais de 12 ou várias unidades. No semestral você economiza 10% e no anual, 20%."
         },
         {
           "q": "O que está incluído na implantação?",
